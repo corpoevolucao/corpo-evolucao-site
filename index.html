@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -252,7 +253,7 @@ let gruposSelecionados={};
 let lembreteAguaTimer=null;
 
 const diasSemana=["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"];
-const diasUteis=["Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira"];
+const diasUteis=["Segunda-feira","Terça-feira","Quarta-feira"];
 
 /* TEMAS AUTOMÁTICOS */
 function aplicarTema(){
@@ -346,82 +347,130 @@ function abrirAba(nome,botao){
   if(nome==="metas")montarMetas();
 }
 
-/* AVATARES ILUSTRADOS — CONTINUA NA PARTE 2 */const avataresPerfil=[
-  {id:"m1",sexo:"masculino",nome:"Atleta vermelho",roupa:"#d9414e",cabelo:"#30201b",pele:"#bd805d",tipo:1},
-  {id:"m2",sexo:"masculino",nome:"Atleta azul",roupa:"#287caa",cabelo:"#211b19",pele:"#e0aa83",tipo:2},
-  {id:"m3",sexo:"masculino",nome:"Atleta grafite",roupa:"#6c7180",cabelo:"#3b2920",pele:"#986447",tipo:3},
-  {id:"f1",sexo:"feminino",nome:"Atleta rosa",roupa:"#d85ca8",cabelo:"#30201d",pele:"#d9a17d",tipo:1},
-  {id:"f2",sexo:"feminino",nome:"Atleta lilás",roupa:"#8d68c8",cabelo:"#211917",pele:"#f0c09c",tipo:2},
-  {id:"f3",sexo:"feminino",nome:"Atleta turquesa",roupa:"#43a6a0",cabelo:"#59321e",pele:"#ad7556",tipo:3}
+/* AVATARES ILUSTRADOS — CONTINUA NA PARTE 2 */
+</script>
+</body>
+</html>
+const diasUteis=["Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira"];
+/* AVATARES FITNESS ILUSTRADOS */
+const avataresPerfil=[
+  {id:"m1",sexo:"masculino",nome:"Fone esportivo",pele:"#bd805d",cabelo:"#30201b",roupa:"#d9414e",estilo:"fone"},
+  {id:"m2",sexo:"masculino",nome:"Boné atleta",pele:"#e0aa83",cabelo:"#211b19",roupa:"#287caa",estilo:"bone"},
+  {id:"m3",sexo:"masculino",nome:"Moicano fitness",pele:"#986447",cabelo:"#211916",roupa:"#6c7180",estilo:"moicano"},
+  {id:"f1",sexo:"feminino",nome:"Cabelo longo liso",pele:"#d9a17d",cabelo:"#30201d",roupa:"#d85ca8",estilo:"liso"},
+  {id:"f2",sexo:"feminino",nome:"Cabelo cacheado",pele:"#f0c09c",cabelo:"#211917",roupa:"#8d68c8",estilo:"cacheado"},
+  {id:"f3",sexo:"feminino",nome:"Cabelo curto",pele:"#ad7556",cabelo:"#59321e",roupa:"#43a6a0",estilo:"curto"}
 ];
 
 function desenhoAvatar(a){
+  const id=a.id;
   const feminino=a.sexo==="feminino";
-  const cabelo=a.cabelo,pele=a.pele,roupa=a.roupa;
-  const cabeloExtra=feminino
-    ? `<path d="M29 49 Q20 9 51 9 Q82 8 76 49 L73 90 Q65 76 68 45 Q51 27 34 45 L34 88 Q24 77 29 49Z" fill="${cabelo}"/>`
-    : `<path d="M29 40 Q28 12 51 12 Q76 12 74 40 Q56 27 31 39Z" fill="${cabelo}"/>`;
+  const pele=a.pele, cabelo=a.cabelo, roupa=a.roupa;
+  let cabeloSVG="";
 
-  const cabeca=`
-    <ellipse cx="51" cy="48" rx="20" ry="25" fill="${pele}"/>
-    ${cabeloExtra}
-    <path d="M43 48h3 M57 48h3" stroke="#34231f" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M46 60 Q51 64 57 60" fill="none" stroke="#8b5146" stroke-width="2" stroke-linecap="round"/>`;
-
-  const pernas=`
-    <path d="M29 125 L73 125 L69 170 L54 170 L51 140 L47 170 L33 170Z" fill="#222c3a"/>
-    <path d="M32 167 L50 167 L49 181 L26 181Z M54 167 L71 167 L78 181 L53 181Z" fill="#e5e8ee"/>`;
-
-  let tronco="";
-  if(a.tipo===1){
-    tronco=`
-      <path d="M35 75 Q51 68 67 75 L77 126 Q51 138 25 126Z" fill="${roupa}"/>
-      <path d="M36 77 L42 91 L51 84 L60 91 L66 77" fill="none" stroke="#f5d7d0" stroke-width="3"/>
-      <path d="M31 119 Q51 126 72 119" stroke="#f4d8dc" stroke-width="2" fill="none"/>`;
-  }else if(a.tipo===2){
-    tronco=`
-      <path d="M34 74 Q51 67 68 74 L78 129 L24 129Z" fill="${roupa}"/>
-      <path d="M38 79 L51 91 L64 79" fill="none" stroke="#dce8f2" stroke-width="3"/>
-      <path d="M34 105 H68" stroke="#ffffff" stroke-width="2" opacity=".6"/>`;
+  if(a.estilo==="fone"){
+    cabeloSVG=`
+      <path d="M30 57 Q22 18 50 14 Q78 16 72 57 L68 42 Q51 27 34 43Z" fill="${cabelo}"/>
+      <path d="M29 43 Q24 18 50 15 Q77 17 73 43" fill="none" stroke="#15131a" stroke-width="7"/>
+      <path d="M27 39 Q21 45 25 57 M75 39 Q81 45 77 57" fill="none" stroke="#dce5f2" stroke-width="5" stroke-linecap="round"/>
+      <rect x="22" y="48" width="8" height="18" rx="4" fill="#242b3b"/>
+      <rect x="72" y="48" width="8" height="18" rx="4" fill="#242b3b"/>`;
+  }else if(a.estilo==="bone"){
+    cabeloSVG=`
+      <path d="M31 47 Q27 22 50 20 Q73 22 70 48 L66 39 Q50 31 35 42Z" fill="${cabelo}"/>
+      <path d="M26 35 Q50 16 75 35 L73 43 Q50 34 28 44Z" fill="#202a43"/>
+      <path d="M25 42 Q49 35 78 44 Q66 53 40 49Z" fill="#354765"/>
+      <path d="M45 34 H57" stroke="#e7bd58" stroke-width="2"/>`;
+  }else if(a.estilo==="moicano"){
+    cabeloSVG=`
+      <path d="M32 43 Q30 25 39 28 L43 12 L49 26 L55 8 L60 26 L68 20 Q75 31 69 46Z" fill="${cabelo}"/>
+      <path d="M34 34 Q50 28 67 35" fill="none" stroke="#4b342a" stroke-width="3"/>`;
+  }else if(a.estilo==="liso"){
+    cabeloSVG=`
+      <path d="M28 55 Q19 8 51 9 Q83 8 75 56 L76 137 Q68 151 66 111 L67 48 Q51 29 34 48 L35 111 Q31 148 25 135Z" fill="${cabelo}"/>
+      <path d="M31 39 Q34 10 55 13 Q70 15 72 38 Q55 27 31 39Z" fill="${cabelo}"/>`;
+  }else if(a.estilo==="cacheado"){
+    cabeloSVG=`
+      <g fill="${cabelo}">
+        <circle cx="31" cy="30" r="12"/><circle cx="40" cy="19" r="13"/>
+        <circle cx="54" cy="17" r="14"/><circle cx="67" cy="25" r="13"/>
+        <circle cx="73" cy="40" r="11"/><circle cx="28" cy="44" r="10"/>
+        <circle cx="27" cy="70" r="9"/><circle cx="74" cy="70" r="9"/>
+        <circle cx="27" cy="91" r="8"/><circle cx="75" cy="91" r="8"/>
+      </g>`;
   }else{
-    tronco=`
-      <path d="M33 74 Q51 67 69 74 L80 130 L22 130Z" fill="${roupa}"/>
-      <path d="M51 77 V128" stroke="#d8dce5" stroke-width="3"/>
-      <path d="M37 84 L51 96 L65 84" fill="none" stroke="#d8dce5" stroke-width="2"/>
-      <path d="M28 111 H74" stroke="#ffffff" stroke-width="2" opacity=".5"/>`;
+    cabeloSVG=`
+      <path d="M29 48 Q24 14 51 13 Q77 14 73 48 L68 39 Q50 28 34 42Z" fill="${cabelo}"/>
+      <path d="M29 39 Q21 48 29 59 L34 48 M72 39 Q80 48 72 59 L68 48" fill="${cabelo}"/>`;
   }
 
-  const bracos=`
-    <path d="M35 81 Q23 88 20 105 L14 116" fill="none" stroke="${pele}" stroke-width="10" stroke-linecap="round"/>
-    <path d="M67 81 Q79 88 82 105 L88 116" fill="none" stroke="${pele}" stroke-width="10" stroke-linecap="round"/>
-    <circle cx="14" cy="116" r="5" fill="${pele}"/>
-    <circle cx="88" cy="116" r="5" fill="${pele}"/>`;
-
-  const pesos=`
-    <g stroke="#d8dce5" stroke-width="3" stroke-linecap="round">
-      <path d="M5 116 H23 M79 116 H97"/>
-      <path d="M8 108 V124 M20 108 V124 M82 108 V124 M94 108 V124"/>
-    </g>`;
-
   const acessorio=feminino
-    ? `<path d="M31 42 Q51 29 71 42" fill="none" stroke="${roupa}" stroke-width="5"/>`
-    : `<path d="M34 34 Q51 25 68 34" fill="none" stroke="${roupa}" stroke-width="3"/>`;
+    ? `<path d="M31 42 Q50 31 70 42" fill="none" stroke="${roupa}" stroke-width="3" opacity=".9"/>`
+    : "";
 
-  return `<svg viewBox="0 0 102 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Personagem fitness treinando">
+  return `
+  <svg viewBox="0 0 100 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${a.nome}, personagem fitness com halteres">
     <defs>
-      <linearGradient id="fundo${a.id}" x1="0" y1="0" x2="1" y2="1">
-        <stop stop-color="#424b62"/><stop offset="1" stop-color="#171d2b"/>
+      <linearGradient id="bg${id}" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="${roupa}" stop-opacity=".55"/>
+        <stop offset="1" stop-color="#111522"/>
       </linearGradient>
+      <linearGradient id="shirt${id}" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="${roupa}"/>
+        <stop offset="1" stop-color="#171a28"/>
+      </linearGradient>
+      <linearGradient id="skin${id}" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#f2c5a4"/>
+        <stop offset="1" stop-color="${pele}"/>
+      </linearGradient>
+      <filter id="shadow${id}" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="2"/>
+      </filter>
     </defs>
-    <rect width="102" height="190" rx="14" fill="url(#fundo${a.id})"/>
-    <circle cx="51" cy="91" r="42" fill="${roupa}" opacity=".13"/>
-    ${pernas}
-    ${bracos}
-    ${pesos}
-    ${tronco}
-    ${cabeca}
+    <rect width="100" height="170" rx="15" fill="url(#bg${id})"/>
+    <circle cx="50" cy="67" r="39" fill="${roupa}" opacity=".13"/>
+    <ellipse cx="50" cy="158" rx="35" ry="5" fill="#05070d" opacity=".55" filter="url(#shadow${id})"/>
+
+    <!-- pernas e tênis -->
+    <path d="M34 119 L49 119 L46 151 L32 151Z" fill="#202637"/>
+    <path d="M51 119 L66 119 L69 151 L54 151Z" fill="#202637"/>
+    <path d="M32 146 L46 146 L46 157 L24 160 Q21 154 32 146Z" fill="#e9edf4"/>
+    <path d="M55 146 L69 146 L78 158 Q78 162 52 160Z" fill="#e9edf4"/>
+    <path d="M26 159 H45 M54 159 H76" stroke="${roupa}" stroke-width="3"/>
+
+    <!-- braços musculares e mãos -->
+    <path d="M34 76 Q24 76 20 91 L15 109" fill="none" stroke="url(#skin${id})" stroke-width="11" stroke-linecap="round"/>
+    <path d="M66 76 Q76 76 80 91 L85 109" fill="none" stroke="url(#skin${id})" stroke-width="11" stroke-linecap="round"/>
+    <path d="M15 107 L15 113 M85 107 L85 113" stroke="${pele}" stroke-width="9" stroke-linecap="round"/>
+
+    <!-- halteres nas mãos -->
+    <g fill="#dce2ed" stroke="#747f93" stroke-width="1.5">
+      <rect x="3" y="104" width="24" height="4" rx="2"/>
+      <rect x="3" y="98" width="6" height="16" rx="2"/>
+      <rect x="21" y="98" width="6" height="16" rx="2"/>
+      <rect x="73" y="104" width="24" height="4" rx="2"/>
+      <rect x="73" y="98" width="6" height="16" rx="2"/>
+      <rect x="91" y="98" width="6" height="16" rx="2"/>
+    </g>
+
+    <!-- roupa esportiva -->
+    <path d="M35 70 Q50 64 65 70 L75 119 Q50 128 25 119Z" fill="url(#shirt${id})" stroke="#ffffff" stroke-opacity=".15"/>
+    <path d="M37 73 L50 85 L63 73" fill="none" stroke="#ffffff" stroke-opacity=".65" stroke-width="3"/>
+    <path d="M32 96 Q50 103 68 96" fill="none" stroke="#ffffff" stroke-opacity=".25" stroke-width="2"/>
+    <path d="M31 118 Q50 124 69 118" fill="none" stroke="${roupa}" stroke-width="3"/>
+    <path d="M40 78 L44 90 M60 78 L56 90" stroke="#ffffff" stroke-opacity=".25" stroke-width="2"/>
+
+    <!-- pescoço e rosto -->
+    <path d="M43 63 L43 74 Q50 81 57 74 L57 63Z" fill="url(#skin${id})"/>
+    <ellipse cx="50" cy="43" rx="20" ry="25" fill="url(#skin${id})"/>
+    ${cabeloSVG}
+    <path d="M41 45 Q45 43 47 45 M54 45 Q58 43 61 45" fill="none" stroke="#35231e" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="44" cy="49" rx="2" ry="2.5" fill="#241a18"/>
+    <ellipse cx="57" cy="49" rx="2" ry="2.5" fill="#241a18"/>
+    <path d="M50 50 L48 57 L52 57" fill="none" stroke="#9b6250" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M44 62 Q50 66 56 62" fill="none" stroke="#8e4e49" stroke-width="2" stroke-linecap="round"/>
     ${acessorio}
-    <path d="M15 184 H87" stroke="#e7bd58" stroke-width="2" opacity=".7"/>
+    <path d="M9 166 H91" stroke="#ffffff" stroke-opacity=".35" stroke-width="1"/>
   </svg>`;
 }
 
@@ -681,7 +730,9 @@ function mostrarDiaDieta(){
   });
 }
 
-/* CONTINUA NA PARTE 3 *//* ÁGUA */
+/* CONTINUA NA PARTE 3 */
+
+/* ÁGUA */
 function metaDiariaAgua(){return Math.round((Number(perfil?.peso)||70)*35);}
 
 function salvarAgua(valor){
