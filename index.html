@@ -2,1368 +2,1340 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10131c">
 <title>Corpo & Evolução</title>
+
 <style>
-:root{--bg:#10131c;--panel:#1b2030;--sub:#252c3e;--text:#fff;--muted:#b8c0d2;--gold:#e7bd58;--accent:#3189ed}
+:root{
+  --bg:#10131c;
+  --panel:#1b2030;
+  --sub:#252c3e;
+  --text:#fff;
+  --muted:#b8c0d2;
+  --gold:#e7bd58;
+  --accent:#5b9cff;
+  --green:#35c98a;
+  --red:#ff647c;
+  --border:rgba(255,255,255,.09);
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-body.feminino{--accent:#ed65a4;--gold:#f5b5d2}
-header{text-align:center;background:#090c13;padding:22px;border-bottom:2px solid var(--gold)}
-header h1{margin:0;color:var(--gold)}
-main{max-width:1000px;margin:auto;padding:15px}
-.card{background:var(--panel);border:1px solid #343d52;border-radius:13px;padding:16px;margin:13px 0}
-h2,h3{color:var(--gold)}
-label{display:block;margin:12px 0 6px;color:var(--muted)}
-input,select{width:100%;padding:12px;border-radius:8px;border:1px solid #343d52;background:#111725;color:white}
-button{padding:12px;border:0;border-radius:8px;background:var(--accent);color:white;font-weight:bold;cursor:pointer}
-button.secondary{background:var(--sub);border:1px solid #343d52}
-button.gold{background:var(--gold);color:#171717}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
-.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0}
-.tabs button{font-size:13px;padding:11px 3px}
-.tabcontent{display:none}.tabcontent.active{display:block}
-.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(75px,1fr));gap:6px}
-.days button{padding:10px 2px;font-size:13px}
-.days button.active{background:var(--gold);color:#171717}
-.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
-.checks label{background:var(--sub);padding:10px;border-radius:8px;margin:0;color:white}
-.checks input,.series input{width:auto;margin-right:7px}
-.exercise{background:var(--sub);padding:13px;border-radius:10px;margin:10px 0}
-.exercise h3{color:white;margin:0 0 8px}
-.muted{color:var(--muted);font-size:13px}
-.demo{background:#151b29;border:1px dashed #65718a;padding:12px;border-radius:8px;margin-top:10px;color:var(--muted);font-size:13px}
-.demo-images{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
-.demo-images figure{margin:0;text-align:center;background:#20283a;border-radius:8px;padding:8px}
-.demo-images img{width:100%;max-width:230px;aspect-ratio:1/1;object-fit:contain;border-radius:6px;background:#fff}
-.demo-images figcaption{font-size:12px;color:var(--muted);margin-top:6px}
-.exercise-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:12px}
-.option-card{background:#20283a;border:2px solid #343d52;border-radius:10px;padding:9px;min-width:0}
-.option-card.selected{border-color:var(--gold);background:#303044}
-.option-card label{display:flex;align-items:center;gap:7px;margin:0 0 8px;color:white;font-weight:bold;cursor:pointer}
-.option-card input{width:auto;margin:0}
-.option-card img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff;border-radius:7px}
-.option-card .muted{margin:7px 0 0}
-.counter{font-weight:bold;color:var(--gold)}
-.group-picker{border:1px solid #414b63;background:#151b29;border-radius:10px;padding:13px;margin:15px 0}
-.group-picker h3{margin:0 0 5px}
-.group-picker .exercise-options{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-.final-exercise{background:var(--sub);padding:13px;border-radius:10px;margin:12px 0}
-.final-exercise h3{color:white}
-.final-exercise img{width:100%;max-width:170px;aspect-ratio:1/1;object-fit:contain;background:white;border-radius:8px}
-.series{display:flex;gap:12px;flex-wrap:wrap}
-.series label{margin:5px 0;color:white}
-.series input{width:auto}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.5;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.container{
+  width:min(100% - 24px,1000px);
+  margin:0 auto;
+  padding:18px 0 45px;
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:20px;
+}
+.logo{
+  color:var(--gold);
+  font-size:22px;
+  font-weight:900;
+}
+.logo small{
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:400;
+  letter-spacing:2px;
+}
+.panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:18px;
+  margin-bottom:16px;
+}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:25px}
+h2{font-size:20px}
+h3{font-size:16px}
+.muted{color:var(--muted)}
+.gold{color:var(--gold)}
+label{
+  display:block;
+  margin:12px 0 6px;
+  color:var(--muted);
+  font-size:13px;
+}
+input,select,textarea{
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:var(--sub);
+  color:white;
+  outline:none;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--gold);
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.btn{
+  border:0;
+  border-radius:10px;
+  padding:12px 16px;
+  background:var(--gold);
+  color:#171717;
+  font-weight:800;
+}
+.btn-sec{
+  background:var(--sub);
+  color:white;
+  border:1px solid var(--border);
+}
+.btn-blue{background:var(--accent);color:#08111f}
+.btn-green{background:var(--green);color:#061a12}
+.btn-danger{background:var(--red);color:#240710}
+.btn-block{width:100%;margin-top:14px}
 .hidden{display:none!important}
-.stat{font-size:24px;color:var(--gold);font-weight:bold}
-.meal-card{background:var(--sub);padding:12px;border-radius:9px;margin:10px 0}
-.meal-card h3{margin:0 0 8px}
-.meal-card p{line-height:1.5;margin:6px 0}
-.meal-card label{color:white}
-.meal-card input{width:auto;margin-right:7px}
-.water-progress{height:18px;background:#343d52;border-radius:20px;overflow:hidden;margin:12px 0}
-.water-progress div{height:100%;width:0;background:#3189ed;border-radius:20px;transition:width .3s}
-.water-chart{display:flex;align-items:flex-end;gap:5px;height:180px;padding:12px 4px 25px;border-bottom:1px solid #65718a;overflow-x:auto}
-.water-bar-wrap{height:100%;min-width:25px;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
-.water-bar{width:70%;min-width:10px;background:#3189ed;border-radius:5px 5px 0 0}
-.water-bar.today{background:var(--gold)}
-.water-bar-label{font-size:10px;color:var(--muted);position:absolute;bottom:-21px;white-space:nowrap}
-.water-legend{font-size:11px;color:var(--muted);text-align:center;margin-top:10px}
-.water-summary{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
-.water-summary div{background:var(--sub);padding:12px;border-radius:9px}
-.water-summary strong{display:block;color:var(--gold);font-size:20px;margin-top:5px}
-footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
-footer a{color:var(--gold)}
-@media(max-width:500px){.tabs button{font-size:11px}.days{grid-template-columns:repeat(4,1fr)}.group-picker .exercise-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tabs{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:4px 0 12px;
+  margin-bottom:12px;
+}
+.tab{
+  white-space:nowrap;
+  padding:10px 14px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:var(--muted);
+}
+.tab.active{
+  color:#171717;
+  background:var(--gold);
+  font-weight:800;
+}
+.stat-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.stat{
+  background:var(--sub);
+  border-radius:12px;
+  padding:13px;
+}
+.stat strong{
+  display:block;
+  font-size:21px;
+  color:var(--gold);
+}
+.progress{
+  width:100%;
+  height:10px;
+  background:var(--sub);
+  border-radius:20px;
+  overflow:hidden;
+}
+.progress span{
+  display:block;
+  height:100%;
+  width:0;
+  background:var(--green);
+  border-radius:20px;
+}
+.item{
+  padding:13px;
+  background:var(--sub);
+  border-radius:12px;
+  margin:10px 0;
+}
+.row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.small{font-size:12px}
+.exercise-img{
+  width:100%;
+  max-width:220px;
+  display:block;
+  border-radius:12px;
+  margin:10px auto;
+}
+.day-btn{
+  border:1px solid var(--border);
+  background:var(--sub);
+  color:white;
+  padding:9px 12px;
+  border-radius:9px;
+  margin:3px;
+}
+.day-btn.active{
+  background:var(--gold);
+  color:#171717;
+}
+.meal-done{
+  accent-color:var(--green);
+  width:auto;
+}
+canvas{
+  max-width:100%;
+}
+.notice{
+  padding:12px;
+  border-radius:10px;
+  background:rgba(91,156,255,.12);
+  color:#cfe2ff;
+  font-size:13px;
+}
+
+/* PERFIL E AVATARES */
+.ce-perfil-topo{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.ce-foto-perfil{
+  width:76px;
+  height:76px;
+  border-radius:50%;
+  border:3px solid var(--gold);
+  background:var(--sub);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:37px;
+  overflow:hidden;
+  flex-shrink:0;
+}
+.ce-foto-perfil img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.ce-perfil-info{flex:1;min-width:150px}
+.ce-perfil-info strong{font-size:18px}
+.ce-avatares{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:9px;
+  margin-top:12px;
+}
+.ce-avatar-opcao{
+  min-height:72px;
+  border:2px solid var(--border);
+  border-radius:12px;
+  background:var(--sub);
+  color:white;
+  font-size:32px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+}
+.ce-avatar-opcao small{
+  font-size:10px;
+  color:var(--muted);
+}
+.ce-avatar-opcao.selecionado{
+  border-color:var(--gold);
+  background:rgba(231,189,88,.12);
+}
+.ce-perfil-acoes{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:12px;
+}
+.ce-perfil-acoes button{flex:1;min-width:130px}
+@media(max-width:520px){
+  .grid{grid-template-columns:1fr}
+  .ce-avatares{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .panel{padding:14px}
+}
 </style>
 </head>
+
 <body>
+<div class="container">
+
 <header>
-<h1>Corpo & Evolução</h1>
-<p>Seu caminho para uma vida mais saudável</p>
+  <div class="logo">
+    CORPO & EVOLUÇÃO
+    <small>SUA MELHOR VERSÃO COMEÇA AQUI</small>
+  </div>
 </header>
 
-<main>
-<section id="cadastro" class="card">
-<h2>Seu cadastro</h2>
-<label>Nome</label><input id="nome" placeholder="Seu nome">
-<label>Idade</label><input id="idade" type="number" min="18" placeholder="Idade">
-<label>Sexo</label>
-<select id="sexo"><option value="masculino">Masculino</option><option value="feminino">Feminino</option></select>
-<label>Objetivo</label>
-<select id="objetivo">
-<option value="emagrecer">Emagrecer</option>
-<option value="definir">Definir</option>
-<option value="ganhar massa">Ganhar massa muscular</option>
-</select>
-<div class="grid">
-<div><label>Peso atual (kg)</label><input id="peso" type="number" step=".1"></div>
-<div><label>Altura (cm)</label><input id="altura" type="number"></div>
-</div>
-<label>Peso desejado (kg)</label><input id="pesoMeta" type="number" step=".1">
-<label>Local de treino</label>
-<select id="local">
-<option value="basica">Academia básica</option>
-<option value="moderna">Academia moderna</option>
-<option value="casa">Em casa</option>
-</select>
-<button class="gold" style="width:100%;margin-top:15px" onclick="salvarCadastro()">Salvar cadastro</button>
+<section id="cadastro" class="panel">
+  <h1>Vamos começar?</h1>
+  <p class="muted">Preencha seus dados para montar seu planejamento de treino e alimentação.</p>
+
+  <label for="nome">Seu nome</label>
+  <input id="nome" type="text" placeholder="Digite seu nome">
+
+  <div class="grid">
+    <div>
+      <label for="idade">Idade</label>
+      <input id="idade" type="number" min="18" max="100" placeholder="Ex.: 25">
+    </div>
+    <div>
+      <label for="sexo">Sexo para cálculo das estimativas</label>
+      <select id="sexo">
+        <option value="">Selecione</option>
+        <option value="masculino">Masculino</option>
+        <option value="feminino">Feminino</option>
+      </select>
+    </div>
+  </div>
+
+  <label for="objetivo">Qual é seu objetivo?</label>
+  <select id="objetivo">
+    <option value="ganhar massa">Ganhar massa muscular</option>
+    <option value="definir">Definir o corpo</option>
+    <option value="emagrecer">Emagrecer</option>
+  </select>
+
+  <div class="grid">
+    <div>
+      <label for="peso">Peso atual (kg)</label>
+      <input id="peso" type="number" min="1" step="0.1" placeholder="Ex.: 75">
+    </div>
+    <div>
+      <label for="altura">Altura (cm)</label>
+      <input id="altura" type="number" min="1" placeholder="Ex.: 175">
+    </div>
+  </div>
+
+  <label for="pesoAlvo">Peso desejado (kg)</label>
+  <input id="pesoAlvo" type="number" min="1" step="0.1" placeholder="Opcional">
+
+  <label for="localTreino">Onde você treina?</label>
+  <select id="localTreino">
+    <option value="academia">Academia</option>
+    <option value="casa">Em casa</option>
+    <option value="ambos">Academia e casa</option>
+  </select>
+
+  <button class="btn btn-block" onclick="salvarCadastro()">CRIAR MEU PLANEJAMENTO</button>
+  <p class="muted small" style="margin-top:12px">
+    O aplicativo é destinado a adultos. As sugestões de alimentação são estimativas educativas e não substituem orientação profissional.
+  </p>
 </section>
 
 <section id="app" class="hidden">
-<div class="card">
-<h2 id="boasVindas">Olá!</h2>
-<p id="resumo" class="muted"></p>
-<button class="secondary" onclick="editarPerfil()">Editar cadastro</button>
-</div>
 
-<div class="tabs">
-<button onclick="abrirAba('treinos')">Treinos</button>
-<button onclick="abrirAba('dieta')">Dieta</button>
-<button onclick="abrirAba('agua')">Água</button>
-<button onclick="abrirAba('metas')">Metas</button>
-<button onclick="abrirAba('progresso')">Progresso</button>
-</div>
+  <section id="cePainelPerfil" class="panel">
+    <div class="ce-perfil-topo">
+      <div class="ce-foto-perfil" id="ceFotoMostrada">🏋️</div>
+      <div class="ce-perfil-info">
+        <strong id="ceNomeMostrado">Olá!</strong>
+        <div class="muted small">Seu espaço de evolução</div>
+        <button class="btn btn-sec" style="margin-top:8px" onclick="ceAbrirEscolhaPerfil()">Personalizar perfil</button>
+      </div>
+    </div>
 
-<section id="treinos" class="tabcontent active">
-<div class="card">
-<h2>Treino da semana</h2>
-<p class="muted">Escolha o dia e os grupos musculares que deseja treinar.</p>
-<div class="days" id="dias"></div>
-<h3 id="diaTitulo">Segunda-feira</h3>
-<div class="checks" id="grupos"></div>
-<button style="width:100%;margin-top:15px" onclick="gerarTreino()">ESCOLHER EXERCÍCIOS DO DIA</button>
-</div>
-<div class="card" id="areaEscolha">
-<h2>Escolha seus exercícios</h2>
-<div id="listaExercicios"><p class="muted">Escolha os grupos musculares e clique no botão acima.</p></div>
-</div>
-<div class="card hidden" id="areaTreinoFinal">
-<h2>Meu treino do dia</h2>
-<p class="muted">Marque as séries concluídas e registre a carga utilizada.</p>
-<div id="treinoFinal"></div>
-</div>
+    <div id="ceEscolhaPerfil" class="hidden">
+      <div class="divider"></div>
+      <h3 style="margin-top:15px">Escolha sua foto de perfil</h3>
+      <p class="muted small">Você pode usar um avatar fitness ou uma foto sua.</p>
+
+      <div class="ce-avatares" id="ceListaAvatares"></div>
+
+      <div class="ce-perfil-acoes">
+        <button class="btn btn-sec" onclick="document.getElementById('ceFotoArquivo').click()">Escolher foto</button>
+        <button class="btn btn-sec" onclick="document.getElementById('ceFotoCamera').click()">Tirar foto</button>
+        <button class="btn btn-sec" onclick="ceVoltarAvatar()">Usar avatar</button>
+      </div>
+      <input id="ceFotoArquivo" class="hidden" type="file" accept="image/*">
+      <input id="ceFotoCamera" class="hidden" type="file" accept="image/*" capture="user">
+    </div>
+  </section>
+
+  <section class="panel" id="boasVindas">
+    <h2>Bem-vindo ao Corpo & Evolução!</h2>
+    <p class="muted">Seu progresso começa com constância. Vamos evoluir um dia de cada vez.</p>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab active" onclick="abrirAba('treinos',this)">Treinos</button>
+    <button class="tab" onclick="abrirAba('dieta',this)">Dieta</button>
+    <button class="tab" onclick="abrirAba('agua',this)">Água</button>
+    <button class="tab" onclick="abrirAba('metas',this)">Metas</button>
+    <button class="tab" onclick="abrirAba('progresso',this)">Progresso</button>
+  </nav>
+
+  <main id="conteudoApp">    <section id="aba-treinos" class="aba">
+      <div class="panel">
+        <h2>Meus treinos</h2>
+        <p class="muted">Escolha o dia e personalize os grupos musculares.</p>
+        <div id="diasTreino"></div>
+        <div id="gruposTreino"></div>
+        <div id="listaExercicios"></div>
+      </div>
+    </section>
+
+    <section id="aba-dieta" class="aba hidden">
+      <div class="panel">
+        <h2>Minha alimentação</h2>
+        <p class="muted">Sugestões de refeições para sua rotina. Ajuste as porções conforme sua necessidade.</p>
+        <div id="diasDieta"></div>
+        <div id="refeicoesDieta"></div>
+        <div id="cePainelNutricional"></div>
+      </div>
+    </section>
+
+    <section id="aba-agua" class="aba hidden">
+      <div class="panel">
+        <h2>Controle de água</h2>
+        <p class="muted">Acompanhe sua hidratação diária.</p>
+        <div class="stat-grid">
+          <div class="stat"><span class="muted small">Consumido hoje</span><strong id="aguaConsumida">0 ml</strong></div>
+          <div class="stat"><span class="muted small">Meta diária estimada</span><strong id="aguaMeta">0 ml</strong></div>
+        </div>
+        <div class="progress" style="margin:16px 0"><span id="barraAgua"></span></div>
+        <div class="row">
+          <button class="btn" onclick="adicionarAgua(250)">+ 250 ml</button>
+          <button class="btn" onclick="adicionarAgua(500)">+ 500 ml</button>
+          <button class="btn btn-sec" onclick="zerarAgua()">Zerar</button>
+        </div>
+        <p id="mensagemAgua" class="muted" style="margin-top:12px"></p>
+        <h3>Histórico dos últimos dias</h3>
+        <canvas id="graficoAgua" height="180"></canvas>
+        <button class="btn btn-sec btn-block" onclick="pedirPermissaoNotificacao()">Ativar lembretes de água</button>
+        <p class="muted small">Os lembretes deste arquivo funcionam enquanto o aplicativo estiver aberto.</p>
+      </div>
+    </section>
+
+    <section id="aba-metas" class="aba hidden">
+      <div class="panel">
+        <h2>Minhas metas</h2>
+        <div id="resumoMetas"></div>
+      </div>
+    </section>
+
+    <section id="aba-progresso" class="aba hidden">
+      <div class="panel">
+        <h2>Meu progresso</h2>
+        <label for="novoPeso">Registrar peso atual (kg)</label>
+        <input id="novoPeso" type="number" min="1" step="0.1" placeholder="Ex.: 74,5">
+        <button class="btn btn-block" onclick="registrarPeso()">Salvar peso</button>
+        <div id="historicoPeso" style="margin-top:16px"></div>
+      </div>
+    </section>
+  </main>
 </section>
-
-<section id="dieta" class="tabcontent">
-<div class="card">
-<h2>Minha alimentação semanal</h2>
-<p class="muted">Escolha um dia para consultar o cardápio e marcar suas refeições.</p>
-<div class="days" id="diasDieta"></div>
-<h3 id="tituloDiaDieta">Segunda-feira</h3>
-<p id="objetivoDieta" class="muted"></p>
-<div id="cardapioDia"></div>
 </div>
-<div class="card"><h2>Pré e pós-treino</h2><div id="prePosTreino"></div></div>
-<div class="card">
-<h2>Orientações alimentares</h2>
-<p>Varie os alimentos ao longo da semana. Inclua fontes de proteína, carboidratos, frutas, legumes e verduras.</p>
-<p>As sugestões não representam uma dieta calculada individualmente. Quantidades e restrições devem ser avaliadas por nutricionista.</p>
-</div>
-</section>
-
-<section id="agua" class="tabcontent">
-<div class="card">
-<h2>💧 Meu controle de água</h2>
-<p>Meta diária estimada: <span id="metaAgua" class="stat">0</span> ml</p>
-<p>Já consumido: <span id="totalAgua" class="stat">0</span> ml</p>
-<p>Falta para a meta: <span id="faltaAgua" class="stat">0</span> ml</p>
-<div class="water-progress"><div id="barraAgua"></div></div>
-<p id="porcentagemAgua" class="muted">0% da meta alcançada</p>
-<div class="grid">
-<button onclick="adicionarAgua(250)">💧 +250 ml</button>
-<button onclick="adicionarAgua(500)">💧 +500 ml</button>
-</div>
-<button class="secondary" style="width:100%;margin-top:10px" onclick="zerarAgua()">Zerar consumo de hoje</button>
-<p id="mensagemAgua" class="muted">Cada copo é um passo a mais! 💪</p>
-</div>
-
-<div class="card">
-<h2>🔔 Lembretes para beber água</h2>
-<p>Depois do primeiro registro, o aplicativo começa a contar o intervalo de 2 horas. Se você não registrar água nesse período, receberá um lembrete enquanto o aplicativo estiver aberto.</p>
-<p id="statusLembrete" class="muted">Faça seu primeiro registro para ativar os lembretes.</p>
-<button class="secondary" style="width:100%" onclick="ativarLembretesAgua()">Ativar notificações</button>
-</div>
-
-<div class="card">
-<h2>📊 Meu consumo de hoje</h2>
-<p class="muted">Registros de água feitos ao longo do dia.</p>
-<div id="graficoAguaDia"></div>
-</div>
-
-<div class="card">
-<h2>📅 Histórico dos últimos 30 dias</h2>
-<p class="muted">Acompanhe seu consumo e suas metas diárias.</p>
-<div id="graficoAguaMes"></div>
-<div class="water-summary">
-<div>Dias que atingiu a meta<strong id="diasMetaAgua">0</strong></div>
-<div>Média diária<strong id="mediaAguaMes">0 ml</strong></div>
-</div>
-<p id="resumoAguaMes" class="muted"></p>
-</div>
-</section>
-
-<section id="metas" class="tabcontent">
-<div class="card">
-<h2>Minhas metas</h2>
-<p id="objetivoTexto"></p>
-<label>Registrar peso (kg)</label>
-<input id="novoPeso" type="number" step=".1">
-<button style="width:100%;margin-top:10px" onclick="registrarPeso()">Registrar peso</button>
-</div>
-</section>
-
-<section id="progresso" class="tabcontent">
-<div class="card">
-<h2>Meu progresso</h2>
-<p>Peso inicial: <strong id="pesoInicial"></strong></p>
-<p>Último peso: <strong id="pesoAtual"></strong></p>
-<div id="historico"></div>
-</div>
-</section>
-</section>
-</main>
-
-<footer>
-<p>As demonstrações são ilustrações educativas. Procure orientação profissional para aprender a execução correta.</p>
-<p><a href="https://repdb.co" target="_blank" rel="nofollow noopener">Dados e demonstrações de exercícios por RepDB (repdb.co)</a></p>
-</footer>
 
 <script>
-const $=id=>document.getElementById(id);
-const dias=["Segunda","Terça","Quarta","Quinta","Sexta"];
-const diasCompletos=["Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado","Domingo"];
-const gruposMusculares=["Peito","Costas","Bíceps","Tríceps","Pernas","Glúteos","Ombros","Abdômen","Panturrilhas"];
-
-let perfil=null,diaAtual=0,selecoes={},historicoPeso=[],aguaHoje=0;
-let dadosRepDB=null,carregamentoRepDB=null;
-let diaDieta=0,refeicoesMarcadas=ler("ce_refeicoes_semana",{});
-let exerciciosDisponiveis={},escolhasExercicios={};
-
-let historicoAgua=ler("ce_agua_historico",{});
-let configuracaoAgua=ler("ce_agua_config",{ativo:false,ultimoRegistro:null,ultimoLembrete:null});
-let notificacaoMetaEnviada=ler("ce_agua_notificacoes_meta",{});
-
-function ler(k,p){
-try{let v=localStorage.getItem(k);return v===null?p:JSON.parse(v)}
-catch(e){return p}
-}
-function gravar(k,v){localStorage.setItem(k,JSON.stringify(v))}
-function hoje(){
-let d=new Date();
-return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-}
-function dataLocal(d){
-return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-}
-function chaveAgua(){
-return hoje();
-}
-function dadosAguaDia(data=hoje()){
-if(!historicoAgua[data])historicoAgua[data]={total:0,registros:[]};
-if(!Array.isArray(historicoAgua[data].registros))historicoAgua[data].registros=[];
-historicoAgua[data].total=Number(historicoAgua[data].total)||0;
-return historicoAgua[data];
-}
-function normalizarLocal(valor){
-let s=String(valor||"basica").toLowerCase();
-if(s.includes("casa"))return "casa";
-if(s.includes("moderna"))return "moderna";
-return "basica";
-}
-function normalizarPerfil(p){
-if(!p)return null;
-return {
-nome:p.nome||p.name||"Usuário",
-idade:Number(p.idade||p.age||25),
-sexo:String(p.sexo||p.genero||"masculino").toLowerCase().includes("fem")?"feminino":"masculino",
-objetivo:p.objetivo||p.meta||"ganhar massa",
-peso:Number(p.peso||p.pesoAtual||p.weight||70),
-altura:Number(p.altura||p.height||170),
-pesoMeta:Number(p.pesoMeta||p.pesoDesejado||0)||null,
-local:normalizarLocal(p.local||p.localTreino||p.academia||p.tipoAcademia)
-};
-}
-function salvarCadastro(){
-let nome=$("nome").value.trim(),idade=Number($("idade").value);
-let peso=Number($("peso").value),altura=Number($("altura").value);
-if(!nome||idade<18||!peso||!altura){
-alert("Preencha nome, idade a partir de 18 anos, peso e altura.");
-return;
-}
-perfil={
-nome,idade,sexo:$("sexo").value,objetivo:$("objetivo").value,
-peso,altura,pesoMeta:Number($("pesoMeta").value)||null,
-local:normalizarLocal($("local").value)
-};
-gravar("ce_perfil",perfil);
-if(!historicoPeso.length){
-historicoPeso=[{data:hoje(),peso}];
-gravar("ce_peso",historicoPeso);
-}
-iniciarApp();
-}
-function iniciarApp(){
-perfil=normalizarPerfil(ler("ce_perfil",null));
-if(!perfil){
-$("cadastro").classList.remove("hidden");
-$("app").classList.add("hidden");
-return;
-}
-gravar("ce_perfil",perfil);
-$("cadastro").classList.add("hidden");
-$("app").classList.remove("hidden");
-document.body.classList.toggle("feminino",perfil.sexo==="feminino");
-$("boasVindas").textContent="Olá, "+perfil.nome+"!";
-$("resumo").textContent="Objetivo: "+perfil.objetivo+" • Local: "+
-(perfil.local==="casa"?"Em casa":perfil.local==="moderna"?"Academia moderna":"Academia básica");
-$("objetivoTexto").textContent="Seu objetivo: "+perfil.objetivo+
-(perfil.pesoMeta?" • Peso desejado: "+perfil.pesoMeta+" kg":"");
-historicoPeso=ler("ce_peso",[]);
-let antigo=ler("ce_agua_dia",{data:hoje(),total:0});
-if(antigo.data===hoje()&&antigo.total&&!historicoAgua[hoje()]){
-historicoAgua[hoje()]={total:Number(antigo.total)||0,registros:[]};
-gravar("ce_agua_historico",historicoAgua);
-}
-aguaHoje=dadosAguaDia().total;
-atualizarAgua();
-montarDias();
-atualizarProgresso();
-montarDiasDieta();
-atualizarStatusLembrete();
-iniciarVerificacaoLembretes();
-}
-function editarPerfil(){
-$("cadastro").classList.remove("hidden");
-$("app").classList.add("hidden");
-$("nome").value=perfil.nome;
-$("idade").value=perfil.idade;
-$("sexo").value=perfil.sexo;
-$("objetivo").value=perfil.objetivo;
-$("peso").value=perfil.peso;
-$("altura").value=perfil.altura;
-$("pesoMeta").value=perfil.pesoMeta||"";
-$("local").value=perfil.local;
-}
-function abrirAba(id){
-document.querySelectorAll(".tabcontent").forEach(x=>x.classList.remove("active"));
-$(id).classList.add("active");
-if(id==="dieta"){montarDiasDieta();mostrarDiaDieta(diaDieta)}
-if(id==="agua"){atualizarAgua();desenharGraficosAgua()}
-}
-function recomendacao(d){
-return [
-["Peito","Tríceps"],
-["Costas","Bíceps"],
-["Pernas","Panturrilhas"],
-["Ombros","Abdômen"],
-["Glúteos","Abdômen"]
-][d];
-}
-function montarDias(){
-$("dias").innerHTML="";
-dias.forEach((d,i)=>{
-let b=document.createElement("button");
-b.textContent=d;
-b.className=i===diaAtual?"active":"secondary";
-b.onclick=()=>{
-diaAtual=i;
-montarDias();
-$("listaExercicios").innerHTML='<p class="muted">Clique em escolher exercícios para montar o treino deste dia.</p>';
-$("areaTreinoFinal").classList.add("hidden");
-};
-$("dias").appendChild(b);
-});
-montarGrupos();
-}
-function montarGrupos(){
-$("diaTitulo").textContent=diasCompletos[diaAtual];
-$("grupos").innerHTML="";
-let escolhidos=selecoes[diaAtual]||recomendacao(diaAtual);
-gruposMusculares.forEach(g=>{
-let l=document.createElement("label"),c=document.createElement("input");
-c.type="checkbox";c.checked=escolhidos.includes(g);
-c.onchange=()=>{
-let atual=(selecoes[diaAtual]||recomendacao(diaAtual)).slice();
-if(c.checked){if(!atual.includes(g))atual.push(g)}
-else{atual=atual.filter(x=>x!==g)}
-selecoes[diaAtual]=atual;
-};
-l.append(c,document.createTextNode(g));
-$("grupos").appendChild(l);
-});
-}
-
-/* Biblioteca de demonstrações */
-async function carregarRepDB(){
-if(dadosRepDB)return dadosRepDB;
-if(carregamentoRepDB)return carregamentoRepDB;
-carregamentoRepDB=fetch("https://exercise-dataset.com/exercises.json")
-.then(r=>{if(!r.ok)throw new Error("Não foi possível acessar a biblioteca");return r.json()})
-.then(j=>{dadosRepDB=Array.isArray(j.exercises)?j.exercises:[];return dadosRepDB})
-.catch(e=>{console.error("Biblioteca indisponível:",e);return null});
-return carregamentoRepDB;
-}
-function normalizarTexto(s){
-return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
-}
-function listaMusculos(ex){
-let p=ex.primary_muscles||[];
-if(!Array.isArray(p))p=[p];
-return p.map(normalizarTexto).join(" ");
-}
-const alvosMusculares={
-"Peito":["pectoralis","chest"],
-"Costas":["latissimus","rhomboid","trapezius","erector spinae","back"],
-"Bíceps":["biceps"],
-"Tríceps":["triceps"],
-"Pernas":["quadriceps","hamstring","adductor"],
-"Glúteos":["gluteus","glute"],
-"Ombros":["deltoid"],
-"Abdômen":["rectus abdominis","oblique","transverse abdominis","abdominal"],
-"Panturrilhas":["gastrocnemius","soleus","calf","calves"]
-};
-function pertenceAoGrupo(ex,grupo){
-let musculos=listaMusculos(ex);
-return (alvosMusculares[grupo]||[]).some(a=>musculos.includes(normalizarTexto(a)));
-}
-function temImagem(ex){
-let f=ex.images&&ex.images.flat;
-return !!(f&&(f.start||f.main||f.peak));
-}
-function urlImagem(caminho){
-if(!caminho)return "";
-if(/^https?:\/\//i.test(caminho))return caminho;
-return "https://raw.githubusercontent.com/RepDB/exercise-dataset/main/"+caminho.replace(/^\/+/,"");
-}
-const nomesPT={
-"barbell bench press":"Supino reto com barra","bench press":"Supino reto","incline barbell bench press":"Supino inclinado com barra","incline dumbbell bench press":"Supino inclinado com halteres","decline barbell bench press":"Supino declinado com barra","dumbbell bench press":"Supino reto com halteres","dumbbell fly":"Crucifixo com halteres","cable crossover":"Crossover na polia","cable chest fly":"Crucifixo na polia","machine chest press":"Supino na máquina","chest press machine":"Supino na máquina","pec deck":"Voador na máquina","push up":"Flexão de braços","push up on knees":"Flexão de braços com joelhos apoiados",
-"barbell bent over row":"Remada curvada com barra","bent over barbell row":"Remada curvada com barra","seated cable row":"Remada baixa na polia","cable row":"Remada baixa na polia","single arm dumbbell row":"Remada unilateral com halter","one arm dumbbell row":"Remada unilateral com halter","lat pulldown":"Puxada frontal na polia","wide grip lat pulldown":"Puxada frontal com pegada aberta","close grip lat pulldown":"Puxada frontal com pegada fechada","pull up":"Barra fixa","chin up":"Barra fixa com pegada supinada",
-"barbell curl":"Rosca direta com barra","standing barbell curl":"Rosca direta com barra","alternating dumbbell curl":"Rosca alternada com halteres","alternate dumbbell curl":"Rosca alternada com halteres","dumbbell alternate biceps curl":"Rosca alternada com halteres","dumbbell curl":"Rosca com halteres","hammer curl":"Rosca martelo","dumbbell hammer curl":"Rosca martelo com halteres","concentration curl":"Rosca concentrada","preacher curl":"Rosca Scott","cable curl":"Rosca na polia","cable biceps curl":"Rosca de bíceps na polia",
-"lying triceps extension":"Tríceps testa","skull crusher":"Tríceps testa","dumbbell overhead triceps extension":"Tríceps francês com halter","triceps rope pushdown":"Tríceps na corda","rope triceps pushdown":"Tríceps na corda","triceps pushdown":"Tríceps na polia","dumbbell triceps kickback":"Tríceps coice","close grip bench press":"Supino com pegada fechada",
-"barbell squat":"Agachamento com barra","bodyweight squat":"Agachamento livre","squat":"Agachamento","leg press":"Leg press","leg extension":"Cadeira extensora","lying leg curl":"Mesa flexora","seated leg curl":"Cadeira flexora","leg curl":"Flexão de pernas na máquina","smith machine squat":"Agachamento no Smith","dumbbell lunge":"Afundo com halteres","walking dumbbell lunge":"Afundo caminhando com halteres","dumbbell romanian deadlift":"Stiff com halteres","romanian deadlift":"Levantamento terra romeno","deadlift":"Levantamento terra",
-"barbell hip thrust":"Elevação pélvica com barra","hip thrust":"Elevação pélvica","glute bridge":"Ponte de glúteos","single leg glute bridge":"Ponte de glúteos unilateral","hip abduction machine":"Abdução de quadril na máquina","seated hip abduction":"Abdução de quadril sentada","cable glute kickback":"Coice de glúteo na polia","donkey kick":"Coice de glúteo","sumo squat":"Agachamento sumô",
-"dumbbell shoulder press":"Desenvolvimento com halteres","seated dumbbell shoulder press":"Desenvolvimento sentado com halteres","barbell overhead press":"Desenvolvimento com barra","standing military press":"Desenvolvimento militar","dumbbell lateral raise":"Elevação lateral com halteres","lateral raise":"Elevação lateral","dumbbell front raise":"Elevação frontal com halteres","front raise":"Elevação frontal","reverse dumbbell fly":"Crucifixo inverso com halteres","rear delt fly":"Crucifixo inverso",
-"crunch":"Abdominal curto","abdominal crunch":"Abdominal curto","plank":"Prancha","front plank":"Prancha frontal","lying leg raise":"Elevação de pernas deitado","leg raises":"Elevação de pernas","cable crunch":"Abdominal na polia","standing calf raise":"Panturrilha em pé","seated calf raise":"Panturrilha sentada","leg press calf raise":"Panturrilha no leg press","superman":"Extensão de costas no solo","bird dog":"Extensão alternada de braço e perna","dead bug":"Abdominal morto","side lying hip abduction":"Abdução de quadril deitado",
-"cable fly":"Crucifixo na polia","low cable crossover":"Crossover de baixo para cima na polia","high cable crossover":"Crossover de cima para baixo na polia","incline dumbbell fly":"Crucifixo inclinado com halteres","decline dumbbell fly":"Crucifixo declinado com halteres","chest dip":"Mergulho para peito","parallel bar dip":"Mergulho nas barras paralelas",
-"t bar row":"Remada cavalinho","t bar rowing":"Remada cavalinho","chest supported row":"Remada com apoio no peito","machine row":"Remada na máquina","straight arm pulldown":"Puxada com braços estendidos","straight arm cable pulldown":"Puxada de braços estendidos na polia","barbell shrug":"Encolhimento com barra","dumbbell shrug":"Encolhimento com halteres",
-"reverse grip barbell curl":"Rosca inversa com barra","ez bar curl":"Rosca direta com barra W","ez bar preacher curl":"Rosca Scott com barra W","incline dumbbell curl":"Rosca inclinada com halteres","spider curl":"Rosca aranha","zottman curl":"Rosca Zottman",
-"overhead cable triceps extension":"Tríceps francês na polia","cable overhead triceps extension":"Tríceps francês na polia","single arm cable pushdown":"Tríceps unilateral na polia","bench dip":"Mergulho no banco","triceps dip":"Mergulho para tríceps","diamond push up":"Flexão de braços fechada",
-"front squat":"Agachamento frontal","goblet squat":"Agachamento goblet","bulgarian split squat":"Agachamento búlgaro","split squat":"Agachamento dividido","hack squat":"Agachamento no hack","standing leg curl":"Flexão de pernas em pé","seated leg extension":"Cadeira extensora","good morning":"Bom dia com barra","stiff leg deadlift":"Levantamento terra com pernas estendidas","sumo deadlift":"Levantamento terra sumô","cable pull through":"Extensão de quadril na polia","cable kickback":"Coice de glúteo na polia","fire hydrant":"Abdução de quadril em quatro apoios","donkey calf raise":"Panturrilha no aparelho","calf raise":"Elevação de panturrilhas","standing dumbbell calf raise":"Panturrilha em pé com halteres",
-"arnold press":"Desenvolvimento Arnold","machine shoulder press":"Desenvolvimento na máquina","shoulder press":"Desenvolvimento de ombros","cable lateral raise":"Elevação lateral na polia","cable front raise":"Elevação frontal na polia","face pull":"Puxada para o rosto na polia","reverse pec deck":"Crucifixo inverso na máquina","upright row":"Remada alta","barbell front raise":"Elevação frontal com barra",
-"russian twist":"Abdominal russo","bicycle crunch":"Abdominal bicicleta","reverse crunch":"Abdominal reverso","sit up":"Abdominal completo","sit-up":"Abdominal completo","mountain climber":"Escalador","side plank":"Prancha lateral","heel touch":"Abdominal tocando os calcanhares","hanging leg raise":"Elevação de pernas suspenso","hanging knee raise":"Elevação de joelhos suspenso","ab wheel rollout":"Abdominal com roda","cable woodchopper":"Rotação de tronco na polia","woodchopper":"Rotação de tronco","reverse hyperextension":"Extensão lombar reversa","back extension":"Extensão lombar","hyperextension":"Extensão lombar"
-};
-function traduzirNome(nome){return nomesPT[normalizarTexto(nome)]||null}
-function nomeExercicio(ex){return traduzirNome(ex.name_en||"")||""}
-function imagensExercicio(ex){
-let f=ex.images&&ex.images.flat;if(!f)return [];
-let arr=[];
-if(f.start)arr.push({url:urlImagem(f.start),legenda:"Posição inicial"});
-if(f.peak)arr.push({url:urlImagem(f.peak),legenda:"Posição final"});
-if(!arr.length&&f.main)arr.push({url:urlImagem(f.main),legenda:"Demonstração"});
-return arr;
-}
-function filtrarBiblioteca(lista,grupo){
-return lista.filter(ex=>ex.category==="strength"&&temImagem(ex)&&traduzirNome(ex.name_en)&&pertenceAoGrupo(ex,grupo)).slice(0,15);
-}
-async function carregarExerciciosDoGrupo(grupo){
-if(exerciciosDisponiveis[grupo])return exerciciosDisponiveis[grupo];
-let lista=await carregarRepDB();if(!lista)return null;
-exerciciosDisponiveis[grupo]=filtrarBiblioteca(lista,grupo);
-return exerciciosDisponiveis[grupo];
-}
-function atualizarContador(grupo,contador){
-contador.textContent=(escolhasExercicios[grupo]||[]).length+"/4 selecionados";
-}
-function criarOpcao(ex,grupo,area,contador){
-let card=document.createElement("div");card.className="option-card";card.dataset.id=ex.id;
-let label=document.createElement("label"),check=document.createElement("input");
-check.type="checkbox";check.checked=(escolhasExercicios[grupo]||[]).some(x=>x.id===ex.id);
-let nome=document.createElement("span");nome.textContent=nomeExercicio(ex);label.append(check,nome);
-let imgBox=document.createElement("div"),figuras=imagensExercicio(ex);
-figuras.forEach(d=>{
-let img=document.createElement("img");img.src=d.url;img.alt="Demonstração ilustrativa de "+nomeExercicio(ex);img.loading="lazy";
-img.onerror=()=>{card.remove();let atual=escolhasExercicios[grupo]||[];if(atual.some(x=>x.id===ex.id))escolhasExercicios[grupo]=atual.filter(x=>x.id!==ex.id);atualizarContador(grupo,contador)};
-imgBox.appendChild(img);
-});
-let info=document.createElement("p");info.className="muted";info.textContent=figuras.length>1?"Duas posições do movimento":"Uma posição ilustrativa";
-card.append(label,imgBox,info);
-check.onchange=()=>{
-let atual=(escolhasExercicios[grupo]||[]).slice();
-if(check.checked){
-if(atual.length>=4){check.checked=false;alert("Você já escolheu 4 exercícios para "+grupo+".");return}
-if(!atual.some(x=>x.id===ex.id))atual.push(ex);card.classList.add("selected");
-}else{atual=atual.filter(x=>x.id!==ex.id);card.classList.remove("selected")}
-escolhasExercicios[grupo]=atual;atualizarContador(grupo,contador);
-};
-if(check.checked)card.classList.add("selected");
-area.appendChild(card);
-}
-async function montarOpcoesGrupo(grupo,container){
-let bloco=document.createElement("div");bloco.className="group-picker";
-let h=document.createElement("h3");h.textContent=grupo;
-let texto=document.createElement("p");texto.className="muted";texto.textContent="Escolha exatamente 4 exercícios deste grupo.";
-let contador=document.createElement("p");contador.className="counter";contador.textContent="Carregando opções...";
-let opcoes=document.createElement("div");opcoes.className="exercise-options";
-bloco.append(h,texto,contador,opcoes);container.appendChild(bloco);
-let lista=await carregarExerciciosDoGrupo(grupo);if(!bloco.isConnected)return;
-if(!lista){contador.textContent="Não foi possível carregar as demonstrações. Verifique sua conexão.";return}
-if(!lista.length){contador.textContent="Não encontramos exercícios traduzidos com demonstração para este grupo.";texto.textContent="Este grupo ainda não possui quatro opções disponíveis na biblioteca.";return}
-contador.textContent="0/4 selecionados";lista.forEach(ex=>criarOpcao(ex,grupo,opcoes,contador));
-if(lista.length<4){let aviso=document.createElement("p");aviso.className="muted";aviso.textContent="A biblioteca encontrou apenas "+lista.length+" exercícios disponíveis em português para este grupo.";bloco.appendChild(aviso)}
-}
-async function gerarTreino(){
-let escolhidos=(selecoes[diaAtual]||recomendacao(diaAtual)).filter(g=>gruposMusculares.includes(g));
-if(!escolhidos.length){alert("Marque pelo menos um grupo muscular.");return}
-$("listaExercicios").innerHTML="<p class='muted'>Carregando exercícios e demonstrações. Aguarde...</p>";
-$("areaTreinoFinal").classList.add("hidden");escolhasExercicios={};
-let area=$("listaExercicios");area.innerHTML="";
-for(let grupo of escolhidos)await montarOpcoesGrupo(grupo,area);
-let aviso=document.createElement("p");aviso.className="muted";aviso.textContent="Cada grupo muscular precisa ter 4 exercícios selecionados. Você pode escolher os exercícios de cada grupo separadamente.";area.appendChild(aviso);
-let botao=document.createElement("button");botao.className="gold";botao.style.width="100%";botao.textContent="CONFIRMAR MEU TREINO";botao.onclick=confirmarTreino;area.appendChild(botao);
-area.scrollIntoView({behavior:"smooth",block:"start"});
-}
-function confirmarTreino(){
-let escolhidos=(selecoes[diaAtual]||recomendacao(diaAtual)).filter(g=>gruposMusculares.includes(g));
-let faltando=escolhidos.filter(g=>(escolhasExercicios[g]||[]).length!==4);
-if(faltando.length){alert("Escolha exatamente 4 exercícios para cada grupo. Confira: "+faltando.join(", "));return}
-let final=$("treinoFinal");final.innerHTML="";
-escolhidos.forEach(grupo=>{
-let titulo=document.createElement("h2");titulo.textContent=grupo+" — 4 exercícios";final.appendChild(titulo);
-(escolhasExercicios[grupo]||[]).forEach(ex=>{
-let div=document.createElement("div");div.className="final-exercise";
-let h=document.createElement("h3");h.textContent=nomeExercicio(ex);
-let imagens=document.createElement("div");imagens.className="demo-images";
-imagensExercicio(ex).forEach(d=>{
-let fig=document.createElement("figure"),img=document.createElement("img");
-img.src=d.url;img.alt="Demonstração de "+nomeExercicio(ex);img.onerror=()=>fig.remove();
-let cap=document.createElement("figcaption");cap.textContent=d.legenda;fig.append(img,cap);imagens.appendChild(fig);
-});
-let info=document.createElement("p");info.className="muted";info.textContent="Sugestão inicial: 3 séries de 10 a 12 repetições. Ajuste conforme sua capacidade e orientação profissional.";
-let series=document.createElement("div");series.className="series";
-for(let n=1;n<=3;n++){let l=document.createElement("label"),c=document.createElement("input");c.type="checkbox";l.append(c,document.createTextNode(" Série "+n));series.appendChild(l)}
-let carga=document.createElement("input");carga.type="number";carga.step=".5";carga.placeholder="Carga utilizada (kg), se aplicável";
-div.append(h,imagens,info,series,carga);final.appendChild(div);
-});
-});
-$("areaTreinoFinal").classList.remove("hidden");$("areaTreinoFinal").scrollIntoView({behavior:"smooth",block:"start"});
-}
-
-/* CARDÁPIO */
-const cardapios=[
-{dia:"Segunda-feira",cafe:"Ovos mexidos, pão e uma fruta.",lanche:"Banana ou outra fruta da estação.",almoco:"Arroz, feijão, frango grelhado e salada.",tarde:"Iogurte natural com aveia.",jantar:"Omelete com legumes e arroz.",ceia:"Leite ou fruta, se sentir fome."},
-{dia:"Terça-feira",cafe:"Pão com ovo e mamão.",lanche:"Uma fruta e amendoim.",almoco:"Arroz, feijão, carne moída e legumes.",tarde:"Iogurte com banana.",jantar:"Frango desfiado, batata e salada.",ceia:"Iogurte natural, se desejar."},
-{dia:"Quarta-feira",cafe:"Aveia com leite e banana.",lanche:"Maçã ou fruta da estação.",almoco:"Arroz, feijão, ovos e salada.",tarde:"Pão com queijo.",jantar:"Peixe ou frango, arroz e legumes.",ceia:"Uma fruta, se sentir fome."},
-{dia:"Quinta-feira",cafe:"Pão integral com ovos e fruta.",lanche:"Banana com aveia.",almoco:"Arroz, feijão, frango e abóbora.",tarde:"Iogurte natural.",jantar:"Omelete com batata e salada.",ceia:"Leite, se desejar."},
-{dia:"Sexta-feira",cafe:"Cuscuz com ovos e fruta.",lanche:"Uma fruta da estação.",almoco:"Arroz, feijão, carne e salada.",tarde:"Vitamina de banana com leite.",jantar:"Frango desfiado com legumes e arroz.",ceia:"Iogurte, se sentir fome."},
-{dia:"Sábado",cafe:"Pão com queijo e fruta.",lanche:"Mamão ou banana.",almoco:"Arroz, feijão, frango e verduras.",tarde:"Ovos cozidos e fruta.",jantar:"Cuscuz com ovos e legumes.",ceia:"Leite ou fruta, se desejar."},
-{dia:"Domingo",cafe:"Ovos, pão e fruta.",lanche:"Fruta com aveia.",almoco:"Arroz, feijão, carne ou frango e salada.",tarde:"Iogurte ou vitamina de fruta.",jantar:"Sopa de legumes com frango.",ceia:"Uma fruta, se sentir fome."}
-];
-function textoObjetivo(){
-if(perfil.objetivo==="emagrecer")return "Objetivo selecionado: emagrecer. Prefira refeições variadas, inclua vegetais e evite dietas muito restritivas.";
-if(perfil.objetivo==="definir")return "Objetivo selecionado: definição. Combine alimentação variada, fontes de proteína e treino adequado.";
-return "Objetivo selecionado: ganhar massa muscular. Inclua fontes de proteína e energia nas refeições e mantenha regularidade.";
-}
-function montarDiasDieta(){
-const area=$("diasDieta");area.innerHTML="";
-diasCompletos.forEach((d,i)=>{
-let b=document.createElement("button");b.textContent=d.replace("-feira","");
-b.className=i===diaDieta?"active":"secondary";b.type="button";
-b.onclick=()=>{diaDieta=i;montarDiasDieta();mostrarDiaDieta(i)};
-area.appendChild(b);
-});
-mostrarDiaDieta(diaDieta);
-}
-function mostrarDiaDieta(i){
-diaDieta=i;$("tituloDiaDieta").textContent=diasCompletos[i];$("objetivoDieta").textContent=textoObjetivo();
-let dados=cardapios[i],marcados=refeicoesMarcadas[i]||[];
-let itens=[["Café da manhã",dados.cafe],["Lanche da manhã",dados.lanche],["Almoço",dados.almoco],["Lanche da tarde",dados.tarde],["Jantar",dados.jantar],["Ceia",dados.ceia]];
-$("cardapioDia").innerHTML="";
-itens.forEach((item,n)=>{
-let div=document.createElement("div");div.className="meal-card";
-let h=document.createElement("h3");h.textContent=item[0];
-let p=document.createElement("p");p.textContent=item[1];
-let l=document.createElement("label"),c=document.createElement("input");c.type="checkbox";c.checked=marcados.includes(n);
-c.onchange=()=>{
-let lista=refeicoesMarcadas[i]||[];
-if(c.checked){if(!lista.includes(n))lista.push(n)}else{lista=lista.filter(x=>x!==n)}
-refeicoesMarcadas[i]=lista;gravar("ce_refeicoes_semana",refeicoesMarcadas);
-};
-l.append(c,document.createTextNode(" Marcar refeição como realizada"));div.append(h,p,l);$("cardapioDia").appendChild(div);
-});
-$("prePosTreino").innerHTML="<div class='meal-card'><h3>Antes do treino</h3><p>Uma opção simples é banana com aveia, pão com ovo ou iogurte com fruta. Escolha algo que seja bem tolerado por você.</p></div><div class='meal-card'><h3>Depois do treino</h3><p>Uma refeição com proteína e carboidrato, como arroz com feijão e frango, ovos com pão ou iogurte com fruta.</p></div><p class='muted'>As opções variam conforme horário, preferência, rotina e necessidades individuais.</p>";
-}
-
-/* CONTROLE DE ÁGUA, GRÁFICOS E NOTIFICAÇÕES */
-function metaDiariaAgua(){
-return Math.round((Number(perfil&&perfil.peso)||70)*35);
-}
-function salvarAgua(){
-gravar("ce_agua_historico",historicoAgua);
-gravar("ce_agua_dia",{data:hoje(),total:aguaHoje});
-gravar("ce_agua_config",configuracaoAgua);
-}
-function mensagemAleatoria(lista){
-return lista[Math.floor(Math.random()*lista.length)];
-}
-function elogiarAgua(mensagem){
-$("mensagemAgua").textContent=mensagem;
-}
-function mostrarNotificacao(titulo,corpo){
-if("Notification" in window&&Notification.permission==="granted"){
-try{
-let n=new Notification(titulo,{body:corpo,icon:""});
-n.onclick=()=>{window.focus();n.close()};
-}catch(e){console.log("Notificação indisponível",e)}
-}
-}
-async function pedirPermissaoNotificacao(){
-if(!("Notification" in window)){
-alert("Este navegador não oferece suporte a notificações. Você ainda pode acompanhar os gráficos com o aplicativo aberto.");
-return false;
-}
-if(Notification.permission==="granted")return true;
-if(Notification.permission==="denied"){
-alert("As notificações estão bloqueadas no navegador. Altere a permissão do site nas configurações do navegador.");
-return false;
-}
-let permissao=await Notification.requestPermission();
-return permissao==="granted";
-}
-async function ativarLembretesAgua(){
-let permitido=await pedirPermissaoNotificacao();
-if(permitido){
-configuracaoAgua.ativo=true;
-if(!configuracaoAgua.ultimoRegistro&&aguaHoje>0)configuracaoAgua.ultimoRegistro=Date.now();
-gravar("ce_agua_config",configuracaoAgua);
-atualizarStatusLembrete();
-mostrarNotificacao("Corpo & Evolução 💧","Notificações ativadas! Vamos cuidar da sua hidratação juntos. 💙");
-}else{
-atualizarStatusLembrete();
-}
-}
-function ativarDepoisDoPrimeiroRegistro(){
-configuracaoAgua.ativo=true;
-configuracaoAgua.ultimoRegistro=Date.now();
-configuracaoAgua.ultimoLembrete=null;
-gravar("ce_agua_config",configuracaoAgua);
-if("Notification" in window&&Notification.permission==="default"){
-pedirPermissaoNotificacao().then(ok=>{
-if(ok){
-atualizarStatusLembrete();
-mostrarNotificacao("Vamos começar! 💧","Seus lembretes de hidratação estão ativados. Você consegue! 💪");
-}else atualizarStatusLembrete();
-});
-}else atualizarStatusLembrete();
-}
-function atualizarStatusLembrete(){
-let el=$("statusLembrete");
-if(!el)return;
-if(!configuracaoAgua.ativo){
-el.textContent="Faça seu primeiro registro de água para iniciar os lembretes. 💧";
-return;
-}
-if(!("Notification" in window)){
-el.textContent="Seu controle está ativo. Este navegador não oferece notificações.";
-return;
-}
-if(Notification.permission==="granted"){
-el.textContent="✅ Lembretes ativados! Você receberá um aviso a cada 2 horas sem registrar água, enquanto o aplicativo estiver aberto.";
-}else if(Notification.permission==="denied"){
-el.textContent="⚠️ Os lembretes estão configurados, mas o navegador bloqueou as notificações. Libere a permissão do site.";
-}else{
-el.textContent="Lembretes iniciados. Autorize as notificações no botão acima para receber os avisos.";
-}
-}
-function iniciarVerificacaoLembretes(){
-if(window.ceTimerAgua)clearInterval(window.ceTimerAgua);
-window.ceTimerAgua=setInterval(verificarLembreteAgua,60000);
-verificarLembreteAgua();
-}
-function verificarLembreteAgua(){
-if(!perfil||!configuracaoAgua.ativo||!configuracaoAgua.ultimoRegistro)return;
-if(!("Notification" in window)||Notification.permission!=="granted")return;
-let agora=Date.now();
-let ultimo=Number(configuracaoAgua.ultimoRegistro)||0;
-let ultimoAviso=Number(configuracaoAgua.ultimoLembrete)||0;
-let referencia=Math.max(ultimo,ultimoAviso);
-if(agora-referencia>=2*60*60*1000){
-mostrarNotificacao("Hora de beber água! 💧","Já faz um tempinho desde seu último registro. Faça uma pausa e hidrate-se! 🥰");
-configuracaoAgua.ultimoLembrete=agora;
-gravar("ce_agua_config",configuracaoAgua);
-}
-}
-function adicionarAgua(ml){
-let primeiroRegistro=!configuracaoAgua.ativo;
-let agora=Date.now();
-let dados=dadosAguaDia();
-dados.total+=ml;
-dados.registros.push({hora:new Date(agora).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}),ml:ml,instante:agora});
-aguaHoje=dados.total;
-configuracaoAgua.ativo=true;
-configuracaoAgua.ultimoRegistro=agora;
-configuracaoAgua.ultimoLembrete=null;
-salvarAgua();
-atualizarAgua();
-let meta=metaDiariaAgua(),percentual=Math.floor(aguaHoje/meta*100);
-let mensagem=mensagemAleatoria([
-"👏 Mandou bem! Mais um copo de água registrado! 💧",
-"🥰 Muito bem! Você está cuidando de você!",
-"💪 Cada gole conta! Continue assim!",
-"🌟 Excelente! Sua dedicação faz a diferença!",
-"💙 Parabéns por manter o foco na hidratação!"
-]);
-if(percentual>=100){
-mensagem="🏆 PARABÉNS! Você alcançou sua meta diária de água! 💧🎉";
-}else if(percentual>=75){
-mensagem="🔥 Quase lá! Você já alcançou "+percentual+"% da sua meta! Continue!";
-}else if(percentual>=50){
-mensagem="👏 Muito bom! Você já chegou à metade da sua meta diária!";
-}
-elogiarAgua(mensagem);
-if(primeiroRegistro){
-ativarDepoisDoPrimeiroRegistro();
-}else{
-mostrarNotificacao("Muito bem! 💧",mensagem);
-}
-verificarMarcoMeta();
-desenharGraficosAgua();
-}
-function verificarMarcoMeta(){
-let meta=metaDiariaAgua();
-let percentual=Math.floor(aguaHoje/meta*100);
-[50,75,100].forEach(marco=>{
-let chave=hoje()+"_"+marco;
-if(percentual>=marco&&!notificacaoMetaEnviada[chave]){
-notificacaoMetaEnviada[chave]=true;
-gravar("ce_agua_notificacoes_meta",notificacaoMetaEnviada);
-let texto=marco===100?"Você completou sua meta diária! Que conquista incrível! 🏆🎉":marco===75?"Você chegou a 75% da meta! Está quase lá! 🔥":"Você alcançou metade da sua meta! Continue firme! 👏";
-mostrarNotificacao("Parabéns! 💧",texto);
-}
-});
-}
-function zerarAgua(){
-if(!confirm("Deseja zerar os registros de água de hoje?"))return;
-aguaHoje=0;
-historicoAgua[hoje()]={total:0,registros:[]};
-salvarAgua();
-atualizarAgua();
-elogiarAgua("Tudo certo! Seu controle de hoje foi reiniciado. Amanhã é uma nova oportunidade! 🌅");
-}
-function atualizarAgua(){
-if(!perfil)return;
-let meta=metaDiariaAgua();
-let percentual=meta?Math.min(100,Math.round(aguaHoje/meta*100)):0;
-$("metaAgua").textContent=meta;
-$("totalAgua").textContent=aguaHoje;
-$("faltaAgua").textContent=Math.max(0,meta-aguaHoje);
-$("barraAgua").style.width=percentual+"%";
-$("porcentagemAgua").textContent=percentual+"% da meta alcançada";
-if(aguaHoje>=meta){
-$("mensagemAgua").textContent="🏆 Meta diária alcançada! Parabéns pelo cuidado com você! 🎉";
-}else if(aguaHoje===0){
-$("mensagemAgua").textContent="💧 Comece registrando seu primeiro copo de água!";
-}
-desenharGraficosAgua();
-}
-function desenharGraficoBarras(elemento,registros,meta,modo){
-elemento.innerHTML="";
-let maximo=Math.max(meta,...registros.map(x=>x.total),1);
-let grafico=document.createElement("div");grafico.className="water-chart";
-registros.forEach((item,i)=>{
-let wrap=document.createElement("div");wrap.className="water-bar-wrap";
-let barra=document.createElement("div");barra.className="water-bar";
-if(item.data===hoje())barra.classList.add("today");
-barra.style.height=Math.max(2,(item.total/maximo)*100)+"%";
-barra.title=item.rotulo+": "+item.total+" ml";
-let label=document.createElement("span");label.className="water-bar-label";label.textContent=item.rotulo;
-wrap.append(barra,label);grafico.appendChild(wrap);
-});
-elemento.appendChild(grafico);
-let legenda=document.createElement("p");legenda.className="water-legend";
-legenda.textContent="Meta diária: "+meta+" ml • Barra dourada: hoje";
-elemento.appendChild(legenda);
-}
-function desenharGraficosAgua(){
-if(!$("graficoAguaDia")||!perfil)return;
-let dados=dadosAguaDia();
-let porHora=Array.from({length:12},(_,i)=>({hora:i*2,total:0}));
-dados.registros.forEach(r=>{
-let hora=0;
-if(r.instante)hora=new Date(r.instante).getHours();
-else if(r.hora)hora=Number(String(r.hora).split(":")[0])||0;
-let indice=Math.min(11,Math.floor(hora/2));
-porHora[indice].total+=Number(r.ml)||0;
-});
-let registrosDia=porHora.map(x=>({data:hoje(),rotulo:String(x.hora).padStart(2,"0")+"h",total:x.total}));
-desenharGraficoBarras($("graficoAguaDia"),registrosDia,metaDiariaAgua(),"dia");
-
-let ultimos=[];
-for(let i=29;i>=0;i--){
-let d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-i);
-let chave=dataLocal(d);
-let registro=historicoAgua[chave]||{total:0};
-ultimos.push({data:chave,rotulo:String(d.getDate())+"/"+String(d.getMonth()+1),total:Number(registro.total)||0});
-}
-desenharGraficoBarras($("graficoAguaMes"),ultimos,metaDiariaAgua(),"mes");
-let diasAtingidos=ultimos.filter(x=>x.total>=metaDiariaAgua()).length;
-let soma=ultimos.reduce((s,x)=>s+x.total,0);
-let media=Math.round(soma/30);
-$("diasMetaAgua").textContent=diasAtingidos+" de 30";
-$("mediaAguaMes").textContent=media+" ml";
-$("resumoAguaMes").textContent="Nos últimos 30 dias, você atingiu sua meta em "+diasAtingidos+" dia(s). Continue construindo esse hábito! 💙";
-}
-
-/* PESO E PROGRESSO */
-function registrarPeso(){
-let p=Number($("novoPeso").value);
-if(!p){alert("Digite um peso válido.");return}
-historicoPeso.push({data:hoje(),peso:p});
-gravar("ce_peso",historicoPeso);$("novoPeso").value="";atualizarProgresso();
-}
-function atualizarProgresso(){
-let primeiro=historicoPeso.length?historicoPeso[0].peso:perfil.peso;
-let ultimo=historicoPeso.length?historicoPeso[historicoPeso.length-1].peso:perfil.peso;
-$("pesoInicial").textContent=primeiro+" kg";$("pesoAtual").textContent=ultimo+" kg";
-$("historico").innerHTML="<h3>Registros de peso</h3>";
-historicoPeso.slice().reverse().forEach(x=>{
-let p=document.createElement("p");p.textContent=x.data+" — "+x.peso+" kg";$("historico").appendChild(p);
-});
-}
-iniciarApp();
-</script>
-</body>
-  <style>
-.ce-nutri{background:#151b29;border:1px solid #343d52;border-radius:12px;padding:15px;margin:14px 0}
-.ce-nutri h2,.ce-nutri h3{color:var(--gold)}
-.ce-nutri .ce-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px}
-.ce-nutri input,.ce-nutri select{width:100%;padding:11px;margin:5px 0 9px;background:#111725;color:white;border:1px solid #343d52;border-radius:8px}
-.ce-nutri button{margin:4px 0}
-.ce-nutri .ce-numeros{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.ce-nutri .ce-numero{background:#252c3e;padding:12px;border-radius:8px}
-.ce-nutri .ce-numero strong{display:block;color:var(--gold);font-size:21px;margin-top:5px}
-.ce-nutri .ce-barra{height:10px;background:#343d52;border-radius:10px;overflow:hidden;margin:6px 0 13px}
-.ce-nutri .ce-barra div{height:100%;background:var(--accent)}
-.ce-nutri .ce-item{background:#252c3e;padding:11px;border-radius:8px;margin:8px 0}
-.ce-nutri .ce-grafico{height:150px;display:flex;align-items:flex-end;gap:5px;padding:8px 2px 22px;border-bottom:1px solid #65718a;overflow-x:auto}
-.ce-nutri .ce-coluna{position:relative;min-width:7px;flex:1;background:var(--accent);border-radius:4px 4px 0 0}
-.ce-nutri .ce-coluna small{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--muted)}
-.ce-nutri video{width:100%;max-height:260px;background:#000;border-radius:8px}
-</style>
-
-<script>
-(function(){
 "use strict";
 
-const cn$id=id=>document.getElementById(id);
-const cn$ler=(key,def)=>{
- try{
-  const value=localStorage.getItem(key);
-  return value===null?def:JSON.parse(value);
- }catch(e){return def}
+const $ = id => document.getElementById(id);
+const ler = (chave, padrao) => {
+  try {
+    const valor = localStorage.getItem(chave);
+    return valor === null ? padrao : JSON.parse(valor);
+  } catch(e) {
+    return padrao;
+  }
 };
-const cn$gravar=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
-const cn$hoje=()=>{
- const d=new Date();
- return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-};
+const gravar = (chave, valor) => localStorage.setItem(chave, JSON.stringify(valor));
 
-let cn$registros=cn$ler("ce_nutricao_registros",{});
-let cn$metas=cn$ler("ce_nutricao_metas",null);
-let cn$lembretes=cn$ler("ce_nutricao_lembretes",{});
-let cn$scanner=null;
-let cn$scannerAtivo=false;
+function hoje(){
+  const d = new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function dataLocal(d){
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function normalizarPerfil(p){
+  return p && typeof p === "object" ? p : null;
+}
+function normalizarLocal(v){
+  return String(v || "").trim().toLowerCase();
+}
 
-const cn$refeicoes=[
- ["Café da manhã","07:00"],
- ["Lanche da manhã","10:00"],
- ["Almoço","12:30"],
- ["Lanche da tarde","16:00"],
- ["Jantar","19:30"],
- ["Ceia","21:30"]
+let perfil = normalizarPerfil(ler("ce_perfil",null));
+let diaTreinoAtual = 0;
+let diaDietaAtual = new Date().getDay();
+let gruposSelecionados = {};
+let bibliotecaExercicios = [];
+let lembreteAguaTimer = null;
+
+const diasSemana = ["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"];
+const diasUteis = ["Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira"];
+
+function salvarCadastro(){
+  const nome = $("nome").value.trim();
+  const idade = Number($("idade").value);
+  const sexo = $("sexo").value;
+  const objetivo = $("objetivo").value;
+  const peso = Number($("peso").value);
+  const altura = Number($("altura").value);
+  const pesoAlvo = Number($("pesoAlvo").value || 0);
+  const localTreino = $("localTreino").value;
+
+  if(!nome || !idade || !sexo || !peso || !altura){
+    alert("Preencha nome, idade, sexo, peso e altura.");
+    return;
+  }
+  if(idade < 18){
+    alert("Este aplicativo é destinado a pessoas com 18 anos ou mais.");
+    return;
+  }
+  if(peso <= 0 || altura <= 0){
+    alert("Informe peso e altura válidos.");
+    return;
+  }
+
+  perfil = {nome,idade,sexo,objetivo,peso,altura,pesoAlvo,localTreino};
+  gravar("ce_perfil",perfil);
+  $("cadastro").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  iniciarApp();
+}
+
+function iniciarApp(){
+  perfil = normalizarPerfil(ler("ce_perfil",null));
+  if(!perfil){
+    $("cadastro").classList.remove("hidden");
+    $("app").classList.add("hidden");
+    return;
+  }
+  $("cadastro").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  $("boasVindas").innerHTML =
+    "<h2>Olá, "+escaparHTML(perfil.nome)+"!</h2>"+
+    "<p class='muted'>Seu objetivo: "+escaparHTML(perfil.objetivo)+". Vamos evoluir um dia de cada vez!</p>";
+
+  montarPerfilVisual();
+  montarDias();
+  montarDiasDieta();
+  atualizarAgua();
+  atualizarProgresso();
+  montarMetas();
+  iniciarVerificacaoLembretes();
+}
+
+function escaparHTML(valor){
+  return String(valor ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+function editarPerfil(){
+  if(!perfil) return;
+  $("app").classList.add("hidden");
+  $("cadastro").classList.remove("hidden");
+  $("nome").value = perfil.nome || "";
+  $("idade").value = perfil.idade || "";
+  $("sexo").value = perfil.sexo || "";
+  $("objetivo").value = perfil.objetivo || "ganhar massa";
+  $("peso").value = perfil.peso || "";
+  $("altura").value = perfil.altura || "";
+  $("pesoAlvo").value = perfil.pesoAlvo || "";
+  $("localTreino").value = perfil.localTreino || "academia";
+}
+
+function abrirAba(nome,botao){
+  document.querySelectorAll(".aba").forEach(el=>el.classList.add("hidden"));
+  const alvo = $("aba-"+nome);
+  if(alvo) alvo.classList.remove("hidden");
+  document.querySelectorAll(".tab").forEach(el=>el.classList.remove("active"));
+  if(botao) botao.classList.add("active");
+  if(nome==="agua") atualizarAgua();
+  if(nome==="progresso") atualizarProgresso();
+  if(nome==="metas") montarMetas();
+}
+
+/* PERFIL: AVATARES E FOTO PESSOAL */
+const avataresPerfil = [
+  {id:"m1",sexo:"masculino",emoji:"🏋️‍♂️",nome:"Treino"},
+  {id:"m2",sexo:"masculino",emoji:"💪",nome:"Força"},
+  {id:"m3",sexo:"masculino",emoji:"🧢",nome:"Atleta"},
+  {id:"m4",sexo:"masculino",emoji:"🥇",nome:"Campeão"},
+  {id:"f1",sexo:"feminino",emoji:"🏋️‍♀️",nome:"Treino"},
+  {id:"f2",sexo:"feminino",emoji:"💪",nome:"Força"},
+  {id:"f3",sexo:"feminino",emoji:"👟",nome:"Atleta"},
+  {id:"f4",sexo:"feminino",emoji:"🥇",nome:"Campeã"}
 ];
 
-function cn$perfil(){
- return cn$ler("ce_perfil",null);
+function ceAbrirEscolhaPerfil(){
+  $("ceEscolhaPerfil").classList.toggle("hidden");
+  montarListaAvatares();
 }
+function montarPerfilVisual(){
+  if(!$("cePainelPerfil")) return;
+  $("ceNomeMostrado").textContent = perfil ? perfil.nome : "Meu perfil";
+  const foto = ler("ce_foto_perfil","");
+  const avatar = ler("ce_avatar_perfil","");
+  const area = $("ceFotoMostrada");
 
-function cn$estimarMetas(){
- const p=cn$perfil();
- if(!p)return null;
- const peso=Number(p.peso)||70;
- const altura=Number(p.altura)||170;
- const idade=Number(p.idade)||25;
- const feminino=p.sexo==="feminino";
- const basal=10*peso+6.25*altura-5*idade+(feminino?-161:5);
- let calorias=basal*1.4;
- if(p.objetivo==="ganhar massa")calorias+=200;
- if(p.objetivo==="emagrecer")calorias-=250;
- calorias=Math.max(1200,Math.round(calorias));
- const proteina=Math.round(peso*1.8);
- const gordura=Math.round(calorias*.27/9);
- const carbo=Math.max(0,Math.round((calorias-proteina*4-gordura*9)/4));
- return {calorias,proteina,carbo,gordura};
-}
-
-function cn$iniciarMetas(){
- if(!cn$metas){
-  cn$metas=cn$estimarMetas();
-  if(cn$metas)cn$gravar("ce_nutricao_metas",cn$metas);
- }
-}
-
-function cn$dia(){
- if(!cn$registros[cn$hoje()])cn$registros[cn$hoje()]=[];
- return cn$registros[cn$hoje()];
-}
-
-function cn$total(){
- return cn$dia().reduce((s,x)=>({
-  calorias:s.calorias+(Number(x.calorias)||0),
-  proteina:s.proteina+(Number(x.proteina)||0),
-  carbo:s.carbo+(Number(x.carbo)||0),
-  gordura:s.gordura+(Number(x.gordura)||0)
- }),{calorias:0,proteina:0,carbo:0,gordura:0});
-}
-
-function cn$montar(){
- const area=cn$id("dieta");
- if(!area||cn$id("cePainelNutricional"))return;
-
- const painel=document.createElement("div");
- painel.id="cePainelNutricional";
- painel.innerHTML=`
- <div class="ce-nutri">
-  <h2>🥗 Minha alimentação e nutrientes</h2>
-  <p class="muted">Registre o que você realmente come durante o dia.</p>
-  <div class="ce-numeros">
-   <div class="ce-numero">Calorias<strong id="cnCal">0 kcal</strong></div>
-   <div class="ce-numero">Proteínas<strong id="cnProt">0 g</strong></div>
-   <div class="ce-numero">Carboidratos<strong id="cnCarb">0 g</strong></div>
-   <div class="ce-numero">Gorduras<strong id="cnGord">0 g</strong></div>
-  </div>
-  <h3>Progresso das metas</h3>
-  <div id="cnBarras"></div>
- </div>
-
- <div class="ce-nutri">
-  <h2>➕ Registrar alimento</h2>
-  <label>Refeição</label>
-  <select id="cnRefeicao">
-   <option>Café da manhã</option>
-   <option>Lanche da manhã</option>
-   <option>Almoço</option>
-   <option>Lanche da tarde</option>
-   <option>Jantar</option>
-   <option>Ceia</option>
-   <option>Outro</option>
-  </select>
-  <label>Nome do alimento</label>
-  <input id="cnNome" placeholder="Ex.: arroz, feijão, ovo">
-  <label>Quantidade consumida em gramas</label>
-  <input id="cnGramas" type="number" min="1" value="100">
-  <div class="ce-grid">
-   <div><label>Calorias por 100 g</label><input id="cnCalInput" type="number" min="0" step=".1"></div>
-   <div><label>Proteínas por 100 g</label><input id="cnProtInput" type="number" min="0" step=".1"></div>
-   <div><label>Carboidratos por 100 g</label><input id="cnCarbInput" type="number" min="0" step=".1"></div>
-   <div><label>Gorduras por 100 g</label><input id="cnGordInput" type="number" min="0" step=".1"></div>
-  </div>
-  <button class="gold" style="width:100%" onclick="cnAdicionar()">Salvar alimento</button>
-  <p class="muted">Informe os valores nutricionais por 100 gramas. O aplicativo calcula a quantidade consumida.</p>
- </div>
-
- <div class="ce-nutri">
-  <h2>📷 Consultar código de barras</h2>
-  <label>Código do produto</label>
-  <input id="cnCodigo" inputmode="numeric" placeholder="Digite o código de barras">
-  <button style="width:100%" onclick="cnConsultar()">Consultar produto</button>
-  <button class="secondary" style="width:100%" onclick="cnAbrirCamera()">Ler com a câmera</button>
-  <video id="cnVideo" class="hidden" playsinline></video>
-  <button id="cnFecharCamera" class="secondary hidden" style="width:100%" onclick="cnFecharCamera()">Fechar câmera</button>
-  <p id="cnResultado" class="muted">A consulta utiliza a base pública Open Food Facts.</p>
- </div>
-
- <div class="ce-nutri">
-  <h2>🎯 Minhas metas nutricionais</h2>
-  <p class="muted">Estimativas iniciais baseadas nos seus dados. Você pode personalizar.</p>
-  <div class="ce-grid">
-   <div><label>Calorias (kcal)</label><input id="cnMetaCal" type="number" min="1"></div>
-   <div><label>Proteínas (g)</label><input id="cnMetaProt" type="number" min="1"></div>
-   <div><label>Carboidratos (g)</label><input id="cnMetaCarb" type="number" min="1"></div>
-   <div><label>Gorduras (g)</label><input id="cnMetaGord" type="number" min="1"></div>
-  </div>
-  <button class="gold" style="width:100%" onclick="cnSalvarMetas()">Salvar minhas metas</button>
-  <button class="secondary" style="width:100%" onclick="cnRestaurarMetas()">Restaurar estimativa inicial</button>
- </div>
-
- <div class="ce-nutri">
-  <h2>📋 Alimentos registrados hoje</h2>
-  <div id="cnLista"></div>
- </div>
-
- <div class="ce-nutri">
-  <h2>📊 Histórico dos últimos 30 dias</h2>
-  <div id="cnGrafico" class="ce-grafico"></div>
-  <p id="cnResumoMes" class="muted"></p>
- </div>
-
- <div class="ce-nutri">
-  <h2>🔔 Lembretes de refeições</h2>
-  <p class="muted">Os avisos funcionam enquanto o aplicativo estiver aberto.</p>
-  <button class="gold" style="width:100%" onclick="cnAtivarLembretes()">Ativar lembretes</button>
-  <p id="cnStatus" class="muted"></p>
-  <h3>Refeições de hoje</h3>
-  <div id="cnRefeicoesHoje"></div>
- </div>
-
- <div class="ce-nutri">
-  <h2>💙 Orientação importante</h2>
-  <p class="muted">As metas são estimativas educativas, não uma prescrição nutricional. Não é necessário comer além da fome para atingir números. Evite restrições extremas. Em caso de condição de saúde, gravidez ou histórico de transtorno alimentar, procure um nutricionista.</p>
- </div>
- `;
- area.appendChild(painel);
- cn$iniciarMetas();
- cn$preencherMetas();
- cn$atualizar();
-}
-
-function cn$preencherMetas(){
- if(!cn$metas)return;
- cn$id("cnMetaCal").value=cn$metas.calorias;
- cn$id("cnMetaProt").value=cn$metas.proteina;
- cn$id("cnMetaCarb").value=cn$metas.carbo;
- cn$id("cnMetaGord").value=cn$metas.gordura;
-}
-
-function cnSalvarMetas(){
- const m={
-  calorias:Number(cn$id("cnMetaCal").value),
-  proteina:Number(cn$id("cnMetaProt").value),
-  carbo:Number(cn$id("cnMetaCarb").value),
-  gordura:Number(cn$id("cnMetaGord").value)
- };
- if(Object.values(m).some(x=>!Number.isFinite(x)||x<=0)){
-  alert("Preencha todas as metas com valores maiores que zero.");
-  return;
- }
- cn$metas=m;
- cn$gravar("ce_nutricao_metas",m);
- cn$atualizar();
- alert("Metas salvas!");
-}
-
-function cnRestaurarMetas(){
- cn$metas=cn$estimarMetas();
- if(!cn$metas)return;
- cn$gravar("ce_nutricao_metas",cn$metas);
- cn$preencherMetas();
- cn$atualizar();
-}
-
-function cnAdicionar(){
- const nome=cn$id("cnNome").value.trim();
- const gramas=Number(cn$id("cnGramas").value);
- const cal=Number(cn$id("cnCalInput").value);
- const prot=Number(cn$id("cnProtInput").value);
- const carb=Number(cn$id("cnCarbInput").value);
- const gord=Number(cn$id("cnGordInput").value);
-
- if(!nome||!Number.isFinite(gramas)||gramas<=0||
- [cal,prot,carb,gord].some(x=>!Number.isFinite(x)||x<0)){
-  alert("Preencha o alimento, a quantidade e os valores nutricionais.");
-  return;
- }
- const fator=gramas/100;
- cn$dia().push({
-  id:Date.now()+Math.random(),
-  nome,
-  refeicao:cn$id("cnRefeicao").value,
-  gramas,
-  calorias:Math.round(cal*fator),
-  proteina:+(prot*fator).toFixed(1),
-  carbo:+(carb*fator).toFixed(1),
-  gordura:+(gord*fator).toFixed(1)
- });
- cn$gravar("ce_nutricao_registros",cn$registros);
- ["cnNome","cnCalInput","cnProtInput","cnCarbInput","cnGordInput"].forEach(id=>cn$id(id).value="");
- cn$id("cnGramas").value=100;
- cn$atualizar();
-}
-
-function cnExcluir(id){
- cn$registros[cn$hoje()]=cn$dia().filter(x=>String(x.id)!==String(id));
- cn$gravar("ce_nutricao_registros",cn$registros);
- cn$atualizar();
-}
-
-async function cnConsultar(){
- const codigo=cn$id("cnCodigo").value.replace(/\D/g,"");
- if(codigo.length<8){
-  alert("Digite um código de barras válido.");
-  return;
- }
- cn$id("cnResultado").textContent="Consultando produto...";
- try{
-  const resposta=await fetch("https://world.openfoodfacts.org/api/v2/product/"+encodeURIComponent(codigo)+".json");
-  if(!resposta.ok)throw new Error("Falha na consulta");
-  const dados=await resposta.json();
-  if(dados.status!==1||!dados.product)throw new Error("Produto não encontrado");
-  const p=dados.product,n=p.nutriments||{};
-  let calorias=Number(n["energy-kcal_100g"]);
-  if(!Number.isFinite(calorias))calorias=Number(n["energy-kcal_value"]);
-  if(!Number.isFinite(calorias)&&Number(n["energy_100g"]))calorias=Number(n["energy_100g"])/4.184;
-  cn$id("cnNome").value=p.product_name_pt||p.product_name||"Produto consultado";
-  cn$id("cnCalInput").value=Number.isFinite(calorias)?calorias.toFixed(1):0;
-  cn$id("cnProtInput").value=Number(n.proteins_100g)||0;
-  cn$id("cnCarbInput").value=Number(n.carbohydrates_100g)||0;
-  cn$id("cnGordInput").value=Number(n.fat_100g)||0;
-  cn$id("cnResultado").textContent="Produto encontrado. Confira os dados e a quantidade antes de salvar.";
- }catch(e){
-  cn$id("cnResultado").textContent="Produto não encontrado. Você pode preencher os dados manualmente.";
- }
-}
-
-async function cnAbrirCamera(){
- if(!("BarcodeDetector" in window)){
-  alert("Seu navegador não oferece leitura de código pela câmera. Digite o código manualmente.");
-  return;
- }
- if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-  alert("Não foi possível acessar a câmera. Digite o código manualmente.");
-  return;
- }
- try{
-  const detector=new BarcodeDetector({formats:["ean_13","ean_8","upc_a","upc_e"]});
-  cn$scanner=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
-  const video=cn$id("cnVideo");
-  video.srcObject=cn$scanner;
-  video.classList.remove("hidden");
-  cn$id("cnFecharCamera").classList.remove("hidden");
-  await video.play();
-  cn$scannerAtivo=true;
-  async function procurar(){
-   if(!cn$scannerAtivo)return;
-   try{
-    const encontrados=await detector.detect(video);
-    if(encontrados.length){
-     cn$id("cnCodigo").value=encontrados[0].rawValue;
-     cnFecharCamera();
-     cnConsultar();
-     return;
-    }
-   }catch(e){}
-   if(cn$scannerAtivo)setTimeout(procurar,400);
+  if(foto){
+    area.innerHTML = "";
+    const img = document.createElement("img");
+    img.src = foto;
+    img.alt = "Foto do perfil";
+    area.appendChild(img);
+  }else{
+    const escolhido = avataresPerfil.find(a=>a.id===avatar);
+    const padrao = perfil && perfil.sexo==="feminino" ? "🏋️‍♀️" : "🏋️‍♂️";
+    area.textContent = escolhido ? escolhido.emoji : padrao;
   }
-  procurar();
- }catch(e){
-  cnFecharCamera();
-  alert("Não foi possível abrir a câmera. Confira a permissão do navegador.");
- }
+  montarListaAvatares();
 }
+function montarListaAvatares(){
+  const lista = $("ceListaAvatares");
+  if(!lista) return;
+  const sexo = perfil ? perfil.sexo : "masculino";
+  const disponiveis = avataresPerfil.filter(a=>a.sexo===sexo);
+  const atual = ler("ce_avatar_perfil","");
+  lista.innerHTML = "";
 
-function cnFecharCamera(){
- cn$scannerAtivo=false;
- if(cn$scanner)cn$scanner.getTracks().forEach(t=>t.stop());
- cn$scanner=null;
- const video=cn$id("cnVideo");
- if(video){video.pause();video.srcObject=null;video.classList.add("hidden")}
- const botao=cn$id("cnFecharCamera");
- if(botao)botao.classList.add("hidden");
-}
-
-function cn$verificarMeta(){
- if(!cn$metas)return;
- const t=cn$total();
- if(t.calorias>=cn$metas.calorias){
-  const avisos=cn$ler("ce_nutricao_avisos",{});
-  const chave=cn$hoje()+"_calorias";
-  if(!avisos[chave]){
-   avisos[chave]=true;
-   cn$gravar("ce_nutricao_avisos",avisos);
-   if("Notification" in window&&Notification.permission==="granted"){
-    new Notification("Corpo & Evolução",{body:"Você chegou à sua meta estimada de calorias. Respeite sua fome e seu bem-estar!"});
-   }
-  }
- }
-}
-
-function cn$atualizar(){
- if(!cn$id("cePainelNutricional"))return;
- const t=cn$total(),m=cn$metas||cn$estimarMetas();
- if(!m)return;
- cn$id("cnCal").textContent=Math.round(t.calorias)+" kcal";
- cn$id("cnProt").textContent=t.proteina.toFixed(1)+" g";
- cn$id("cnCarb").textContent=t.carbo.toFixed(1)+" g";
- cn$id("cnGord").textContent=t.gordura.toFixed(1)+" g";
-
- const dados=[
-  ["Calorias",t.calorias,m.calorias,"kcal"],
-  ["Proteínas",t.proteina,m.proteina,"g"],
-  ["Carboidratos",t.carbo,m.carbo,"g"],
-  ["Gorduras",t.gordura,m.gordura,"g"]
- ];
- const barras=cn$id("cnBarras");
- barras.innerHTML="";
- dados.forEach(x=>{
-  const pct=Math.min(100,Math.round(x[1]/x[2]*100));
-  const p=document.createElement("p");
-  p.className="muted";
-  p.textContent=x[0]+": "+Math.round(x[1])+" / "+x[2]+" "+x[3]+" ("+pct+"%)";
-  const faixa=document.createElement("div");
-  faixa.className="ce-barra";
-  const preenchimento=document.createElement("div");
-  preenchimento.style.width=pct+"%";
-  faixa.appendChild(preenchimento);
-  barras.append(p,faixa);
- });
-
- const lista=cn$id("cnLista");
- lista.innerHTML="";
- if(!cn$dia().length){
-  lista.textContent="Nenhum alimento registrado hoje.";
- }else{
-  cn$dia().forEach(x=>{
-   const item=document.createElement("div");
-   item.className="ce-item";
-   const titulo=document.createElement("strong");
-   titulo.textContent=x.nome+" — "+x.gramas+" g";
-   const descricao=document.createElement("p");
-   descricao.className="muted";
-   descricao.textContent=x.refeicao+" • "+x.calorias+" kcal • P "+x.proteina+" g • C "+x.carbo+" g • G "+x.gordura+" g";
-   const excluir=document.createElement("button");
-   excluir.className="secondary";
-   excluir.textContent="Excluir";
-   excluir.onclick=()=>cnExcluir(x.id);
-   item.append(titulo,descricao,excluir);
-   lista.appendChild(item);
+  disponiveis.forEach(a=>{
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "ce-avatar-opcao"+(a.id===atual ? " selecionado" : "");
+    b.innerHTML = "<span>"+a.emoji+"</span><small>"+a.nome+"</small>";
+    b.addEventListener("click",()=>ceEscolherAvatar(a.id));
+    lista.appendChild(b);
   });
- }
- cn$desenharMes();
- cn$mostrarRefeicoes();
- cn$verificarMeta();
- cn$atualizarStatus();
 }
-
-function cn$desenharMes(){
- const area=cn$id("cnGrafico");
- if(!area)return;
- area.innerHTML="";
- const dias=[];
- for(let i=29;i>=0;i--){
-  const d=new Date();
-  d.setHours(12,0,0,0);
-  d.setDate(d.getDate()-i);
-  const chave=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-  const total=(cn$registros[chave]||[]).reduce((s,x)=>s+(Number(x.calorias)||0),0);
-  dias.push({data:chave,total});
- }
- const maximo=Math.max(1,cn$metas.calorias,...dias.map(x=>x.total));
- dias.forEach(x=>{
-  const barra=document.createElement("div");
-  barra.className="ce-coluna";
-  barra.style.height=Math.max(2,x.total/maximo*100)+"%";
-  barra.title=x.data+": "+Math.round(x.total)+" kcal";
-  const label=document.createElement("small");
-  label.textContent=x.data.slice(8,10);
-  barra.appendChild(label);
-  area.appendChild(barra);
- });
- const comRegistro=dias.filter(x=>x.total>0);
- const soma=comRegistro.reduce((s,x)=>s+x.total,0);
- cn$id("cnResumoMes").textContent="Você registrou alimentos em "+comRegistro.length+" dos últimos 30 dias. Média nos dias registrados: "+(comRegistro.length?Math.round(soma/comRegistro.length):0)+" kcal.";
+function ceEscolherAvatar(id){
+  gravar("ce_avatar_perfil",id);
+  localStorage.removeItem("ce_foto_perfil");
+  montarPerfilVisual();
 }
-
-function cn$chaveRefeicao(i){
- return cn$hoje()+"_"+i;
+function ceVoltarAvatar(){
+  localStorage.removeItem("ce_foto_perfil");
+  const atual = ler("ce_avatar_perfil","");
+  if(!atual){
+    const padrao = perfil && perfil.sexo==="feminino" ? "f1" : "m1";
+    gravar("ce_avatar_perfil",padrao);
+  }
+  montarPerfilVisual();
 }
-
-function cn$mostrarRefeicoes(){
- const area=cn$id("cnRefeicoesHoje");
- if(!area)return;
- area.innerHTML="";
- cn$refeicoes.forEach((r,i)=>{
-  const chave=cn$chaveRefeicao(i);
-  const item=document.createElement("label");
-  item.style.display="block";
-  item.style.margin="10px 0";
-  const check=document.createElement("input");
-  check.type="checkbox";
-  check.style.width="auto";
-  check.checked=!!cn$lembretes["feito_"+chave];
-  check.onchange=()=>{
-   cn$lembretes["feito_"+chave]=check.checked;
-   cn$gravar("ce_nutricao_lembretes",cn$lembretes);
+function cePrepararFoto(arquivo){
+  if(!arquivo || !arquivo.type || !arquivo.type.startsWith("image/")) return;
+  const leitor = new FileReader();
+  leitor.onload = e=>{
+    const imagem = new Image();
+    imagem.onload = ()=>{
+      const max = 420;
+      const escala = Math.min(1,max/Math.max(imagem.width,imagem.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1,Math.round(imagem.width*escala));
+      canvas.height = Math.max(1,Math.round(imagem.height*escala));
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(imagem,0,0,canvas.width,canvas.height);
+      try{
+        const comprimida = canvas.toDataURL("image/jpeg",0.78);
+        localStorage.setItem("ce_foto_perfil",comprimida);
+        localStorage.removeItem("ce_avatar_perfil");
+        montarPerfilVisual();
+        alert("Foto de perfil atualizada!");
+      }catch(err){
+        alert("Não foi possível guardar essa foto. Escolha uma imagem menor.");
+      }
+    };
+    imagem.onerror = ()=>alert("Não foi possível abrir essa imagem.");
+    imagem.src = e.target.result;
   };
-  item.append(check,document.createTextNode(" "+r[0]+" — "+r[1]+" (marcar como realizada)"));
-  area.appendChild(item);
- });
+  leitor.readAsDataURL(arquivo);
 }
+document.addEventListener("change",e=>{
+  if(e.target && (e.target.id==="ceFotoArquivo" || e.target.id==="ceFotoCamera")){
+    cePrepararFoto(e.target.files && e.target.files[0]);
+    e.target.value="";
+  }
+});
 
-async function cnAtivarLembretes(){
- if(!("Notification" in window)){
-  alert("Este navegador não oferece notificações.");
-  return;
- }
- let permissao=Notification.permission;
- if(permissao!=="granted")permissao=await Notification.requestPermission();
- if(permissao!=="granted"){
-  alert("Permita notificações nas configurações do navegador.");
-  return;
- }
- cn$lembretes.ativo=true;
- cn$gravar("ce_nutricao_lembretes",cn$lembretes);
- cn$atualizarStatus();
- new Notification("Corpo & Evolução",{body:"Lembretes de refeições ativados!"});
-}
+/* TREINOS */
+const gruposPorDia = [
+  ["Peito","Tríceps"],
+  ["Costas","Bíceps"],
+  ["Pernas","Panturrilhas"],
+  ["Ombros","Abdômen"],
+  ["Glúteos","Abdômen"],
+  ["Livre"],
+  ["Descanso"]
+];
 
-function cn$atualizarStatus(){
- const el=cn$id("cnStatus");
- if(!el)return;
- el.textContent=cn$lembretes.ativo?
- "Lembretes ativados. Os avisos aparecem nos horários definidos enquanto o aplicativo estiver aberto.":
- "Lembretes desativados.";
-}
+const exerciciosBase = {
+  "Peito":[
+    ["Supino reto com barra","https://www.youtube.com/results?search_query=supino+reto+com+barra+execucao"],
+    ["Supino inclinado com halteres","https://www.youtube.com/results?search_query=supino+inclinado+halteres"],
+    ["Supino reto com halteres","https://www.youtube.com/results?search_query=supino+reto+halteres"],
+    ["Crucifixo com halteres","https://www.youtube.com/results?search_query=crucifixo+halteres"],
+    ["Crossover na polia","https://www.youtube.com/results?search_query=crossover+polia"],
+    ["Flexão de braço","https://www.youtube.com/results?search_query=flexao+de+braco"],
+    ["Peck deck","https://www.youtube.com/results?search_query=peck+deck+exercicio"],
+    ["Supino declinado","https://www.youtube.com/results?search_query=supino+declinado"],
+    ["Crucifixo inclinado","https://www.youtube.com/results?search_query=crucifixo+inclinado"],
+    ["Pullover","https://www.youtube.com/results?search_query=pullover+halter"],
+    ["Chest press","https://www.youtube.com/results?search_query=chest+press+maquina"],
+    ["Crossover baixo","https://www.youtube.com/results?search_query=crossover+baixo+peito"],
+    ["Crossover alto","https://www.youtube.com/results?search_query=crossover+alto+peito"],
+    ["Supino na máquina","https://www.youtube.com/results?search_query=supino+maquina"],
+    ["Flexão inclinada","https://www.youtube.com/results?search_query=flexao+inclinada"]
+  ],
+  "Tríceps":[
+    ["Tríceps pulley","https://www.youtube.com/results?search_query=triceps+pulley"],
+    ["Tríceps testa","https://www.youtube.com/results?search_query=triceps+testa"],
+    ["Tríceps francês","https://www.youtube.com/results?search_query=triceps+frances"],
+    ["Tríceps corda","https://www.youtube.com/results?search_query=triceps+corda"],
+    ["Mergulho no banco","https://www.youtube.com/results?search_query=mergulho+banco+triceps"],
+    ["Tríceps coice","https://www.youtube.com/results?search_query=triceps+coice"],
+    ["Tríceps unilateral na polia","https://www.youtube.com/results?search_query=triceps+unilateral+polia"],
+    ["Supino fechado","https://www.youtube.com/results?search_query=supino+fechado"],
+    ["Tríceps máquina","https://www.youtube.com/results?search_query=triceps+maquina"],
+    ["Extensão acima da cabeça","https://www.youtube.com/results?search_query=extensao+triceps+cabo"],
+    ["Tríceps banco","https://www.youtube.com/results?search_query=triceps+banco"],
+    ["Tríceps invertido na polia","https://www.youtube.com/results?search_query=triceps+invertido+polia"],
+    ["Flexão diamante","https://www.youtube.com/results?search_query=flexao+diamante"],
+    ["Tríceps com halter","https://www.youtube.com/results?search_query=triceps+halter"],
+    ["Extensão de tríceps com corda","https://www.youtube.com/results?search_query=extensao+triceps+corda"]
+  ],
+  "Costas":[
+    ["Puxada frontal","https://www.youtube.com/results?search_query=puxada+frontal"],
+    ["Remada curvada","https://www.youtube.com/results?search_query=remada+curvada"],
+    ["Remada baixa","https://www.youtube.com/results?search_query=remada+baixa"],
+    ["Remada unilateral","https://www.youtube.com/results?search_query=remada+unilateral+halter"],
+    ["Barra fixa","https://www.youtube.com/results?search_query=barra+fixa"],
+    ["Pulldown","https://www.youtube.com/results?search_query=pulldown+costas"],
+    ["Remada cavalinho","https://www.youtube.com/results?search_query=remada+cavalinho"],
+    ["Puxada aberta","https://www.youtube.com/results?search_query=puxada+aberta"],
+    ["Puxada neutra","https://www.youtube.com/results?search_query=puxada+neutra"],
+    ["Remada máquina","https://www.youtube.com/results?search_query=remada+maquina"],
+    ["Levantamento terra","https://www.youtube.com/results?search_query=levantamento+terra"],
+    ["Remada articulada","https://www.youtube.com/results?search_query=remada+articulada"],
+    ["Pullover na polia","https://www.youtube.com/results?search_query=pullover+polia"],
+    ["Remada com elástico","https://www.youtube.com/results?search_query=remada+elastico"],
+    ["Hiperextensão lombar","https://www.youtube.com/results?search_query=hiperextensao+lombar"]
+  ],
+  "Bíceps":[
+    ["Rosca direta","https://www.youtube.com/results?search_query=rosca+direta"],
+    ["Rosca alternada com halteres","https://www.youtube.com/results?search_query=rosca+alternada+halteres"],
+    ["Rosca martelo","https://www.youtube.com/results?search_query=rosca+martelo"],
+    ["Rosca Scott","https://www.youtube.com/results?search_query=rosca+scott"],
+    ["Rosca concentrada","https://www.youtube.com/results?search_query=rosca+concentrada"],
+    ["Rosca na polia","https://www.youtube.com/results?search_query=rosca+polia"],
+    ["Rosca inversa","https://www.youtube.com/results?search_query=rosca+inversa"],
+    ["Rosca 21","https://www.youtube.com/results?search_query=rosca+21"],
+    ["Rosca spider","https://www.youtube.com/results?search_query=rosca+spider"],
+    ["Rosca banco inclinado","https://www.youtube.com/results?search_query=rosca+banco+inclinado"],
+    ["Rosca unilateral na polia","https://www.youtube.com/results?search_query=rosca+unilateral+polia"],
+    ["Rosca com barra W","https://www.youtube.com/results?search_query=rosca+barra+w"],
+    ["Rosca martelo na corda","https://www.youtube.com/results?search_query=rosca+martelo+corda"],
+    ["Rosca na máquina","https://www.youtube.com/results?search_query=rosca+maquina"],
+    ["Rosca com elástico","https://www.youtube.com/results?search_query=rosca+elastico"]
+  ],
+  "Pernas":[
+    ["Agachamento livre","https://www.youtube.com/results?search_query=agachamento+livre"],
+    ["Leg press","https://www.youtube.com/results?search_query=leg+press"],
+    ["Cadeira extensora","https://www.youtube.com/results?search_query=cadeira+extensora"],
+    ["Mesa flexora","https://www.youtube.com/results?search_query=mesa+flexora"],
+    ["Agachamento sumô","https://www.youtube.com/results?search_query=agachamento+sumo"],
+    ["Afundo","https://www.youtube.com/results?search_query=afundo+exercicio"],
+    ["Stiff","https://www.youtube.com/results?search_query=stiff+exercicio"],
+    ["Cadeira adutora","https://www.youtube.com/results?search_query=cadeira+adutora"],
+    ["Cadeira abdutora","https://www.youtube.com/results?search_query=cadeira+abdutora"],
+    ["Agachamento no smith","https://www.youtube.com/results?search_query=agachamento+smith"],
+    ["Passada","https://www.youtube.com/results?search_query=passada+exercicio"],
+    ["Hack machine","https://www.youtube.com/results?search_query=hack+machine"],
+    ["Flexora em pé","https://www.youtube.com/results?search_query=flexora+em+pe"],
+    ["Agachamento goblet","https://www.youtube.com/results?search_query=agachamento+goblet"],
+    ["Extensão de quadril","https://www.youtube.com/results?search_query=extensao+quadril"]
+  ],
+  "Panturrilhas":[
+    ["Panturrilha em pé","https://www.youtube.com/results?search_query=panturrilha+em+pe"],
+    ["Panturrilha sentado","https://www.youtube.com/results?search_query=panturrilha+sentado"],
+    ["Panturrilha no leg press","https://www.youtube.com/results?search_query=panturrilha+leg+press"],
+    ["Panturrilha unilateral","https://www.youtube.com/results?search_query=panturrilha+unilateral"],
+    ["Panturrilha no smith","https://www.youtube.com/results?search_query=panturrilha+smith"]
+  ],
+  "Ombros":[
+    ["Desenvolvimento com halteres","https://www.youtube.com/results?search_query=desenvolvimento+halteres"],
+    ["Elevação lateral","https://www.youtube.com/results?search_query=elevacao+lateral"],
+    ["Elevação frontal","https://www.youtube.com/results?search_query=elevacao+frontal"],
+    ["Crucifixo inverso","https://www.youtube.com/results?search_query=crucifixo+inverso"],
+    ["Desenvolvimento máquina","https://www.youtube.com/results?search_query=desenvolvimento+maquina"],
+    ["Remada alta","https://www.youtube.com/results?search_query=remada+alta"],
+    ["Elevação lateral na polia","https://www.youtube.com/results?search_query=elevacao+lateral+polia"],
+    ["Face pull","https://www.youtube.com/results?search_query=face+pull"],
+    ["Arnold press","https://www.youtube.com/results?search_query=arnold+press"],
+    ["Elevação posterior","https://www.youtube.com/results?search_query=elevacao+posterior"],
+    ["Desenvolvimento com barra","https://www.youtube.com/results?search_query=desenvolvimento+barra"],
+    ["Encolhimento","https://www.youtube.com/results?search_query=encolhimento+ombros"],
+    ["Elevação lateral sentado","https://www.youtube.com/results?search_query=elevacao+lateral+sentado"],
+    ["Rotação externa","https://www.youtube.com/results?search_query=rotacao+externa+ombro"],
+    ["Y raise","https://www.youtube.com/results?search_query=y+raise+ombro"]
+  ],
+  "Abdômen":[
+    ["Abdominal tradicional","https://www.youtube.com/results?search_query=abdominal+tradicional"],
+    ["Prancha","https://www.youtube.com/results?search_query=prancha+abdominal"],
+    ["Elevação de pernas","https://www.youtube.com/results?search_query=elevacao+pernas+abdomen"],
+    ["Abdominal bicicleta","https://www.youtube.com/results?search_query=abdominal+bicicleta"],
+    ["Abdominal na polia","https://www.youtube.com/results?search_query=abdominal+polia"],
+    ["Prancha lateral","https://www.youtube.com/results?search_query=prancha+lateral"],
+    ["Abdominal infra","https://www.youtube.com/results?search_query=abdominal+infra"],
+    ["Abdominal máquina","https://www.youtube.com/results?search_query=abdominal+maquina"],
+    ["Russian twist","https://www.youtube.com/results?search_query=russian+twist"],
+    ["Mountain climber","https://www.youtube.com/results?search_query=mountain+climber"],
+    ["Canivete","https://www.youtube.com/results?search_query=abdominal+canivete"],
+    ["Dead bug","https://www.youtube.com/results?search_query=dead+bug+abdomen"]
+  ],
+  "Glúteos":[
+    ["Elevação pélvica","https://www.youtube.com/results?search_query=elevacao+pelvica"],
+    ["Coice na polia","https://www.youtube.com/results?search_query=coice+polia+gluteo"],
+    ["Agachamento sumô","https://www.youtube.com/results?search_query=agachamento+sumo"],
+    ["Cadeira abdutora","https://www.youtube.com/results?search_query=cadeira+abdutora"],
+    ["Afundo","https://www.youtube.com/results?search_query=afundo+gluteo"],
+    ["Stiff","https://www.youtube.com/results?search_query=stiff+gluteo"],
+    ["Passada","https://www.youtube.com/results?search_query=passada+gluteo"],
+    ["Glúteo máquina","https://www.youtube.com/results?search_query=gluteo+maquina"],
+    ["Abdução de quadril","https://www.youtube.com/results?search_query=abducao+quadril"],
+    ["Ponte de glúteos","https://www.youtube.com/results?search_query=ponte+gluteos"]
+  ]
+};
 
-function cn$verificarLembretes(){
- if(!cn$lembretes.ativo||!("Notification" in window)||Notification.permission!=="granted")return;
- const agora=new Date();
- const hora=String(agora.getHours()).padStart(2,"0")+":"+String(agora.getMinutes()).padStart(2,"0");
- cn$refeicoes.forEach((r,i)=>{
-  if(hora!==r[1])return;
-  const chave=cn$chaveRefeicao(i);
-  if(cn$lembretes[chave]||cn$lembretes["feito_"+chave])return;
-  cn$lembretes[chave]=true;
-  cn$gravar("ce_nutricao_lembretes",cn$lembretes);
-  new Notification("Hora da sua refeição 🍽️",{
-   body="Está chegando o horário de "+r[0].toLowerCase()+". Faça uma pausa e veja se está com fome."
+function montarDias(){
+  const el = $("diasTreino");
+  el.innerHTML = "";
+  diasUteis.forEach((dia,i)=>{
+    const b = document.createElement("button");
+    b.className = "day-btn"+(diaTreinoAtual===i ? " active" : "");
+    b.textContent = dia;
+    b.onclick = ()=>{diaTreinoAtual=i;montarDias();montarGrupos();};
+    el.appendChild(b);
   });
- });
+  montarGrupos();
+}
+function montarGrupos(){
+  const el = $("gruposTreino");
+  const grupos = gruposPorDia[diaTreinoAtual] || [];
+  el.innerHTML = "<h3>Grupos musculares do dia</h3>";
+  grupos.forEach(g=>{
+    const linha = document.createElement("label");
+    linha.innerHTML = "<input class='meal-done' type='checkbox' style='margin-right:8px;width:auto' "+
+      ((gruposSelecionados[diaTreinoAtual]||grupos).includes(g)?"checked":"")+
+      " onchange='alternarGrupo("+JSON.stringify(g)+",this.checked)'>"+escaparHTML(g);
+    el.appendChild(linha);
+  });
+  const b = document.createElement("button");
+  b.className = "btn btn-block";
+  b.textContent = "Montar meu treino";
+  b.onclick = gerarTreino;
+  el.appendChild(b);
+  $("listaExercicios").innerHTML = "";
+}
+function alternarGrupo(grupo,marcado){
+  const padrao = gruposPorDia[diaTreinoAtual] || [];
+  const atual = gruposSelecionados[diaTreinoAtual] || [...padrao];
+  gruposSelecionados[diaTreinoAtual] = marcado
+    ? [...new Set([...atual,grupo])]
+    : atual.filter(x=>x!==grupo);
+}
+function gerarTreino(){
+  const grupos = gruposSelecionados[diaTreinoAtual] || gruposPorDia[diaTreinoAtual] || [];
+  const el = $("listaExercicios");
+  el.innerHTML = "<h3>Escolha até 4 exercícios por grupo</h3>";
+  grupos.forEach(grupo=>{
+    const lista = exerciciosBase[grupo] || [];
+    if(!lista.length) return;
+    const bloco = document.createElement("div");
+    bloco.className = "item";
+    bloco.innerHTML = "<h3>"+escaparHTML(grupo)+"</h3>";
+    const selecionados = ler("ce_exercicios_"+diaTreinoAtual+"_"+grupo,[]);
+    lista.slice(0,15).forEach((ex,i)=>{
+      const id = "ex_"+diaTreinoAtual+"_"+grupo.replace(/\W/g,"")+"_"+i;
+      const label = document.createElement("label");
+      label.innerHTML = "<input type='checkbox' class='meal-done' style='width:auto;margin-right:8px' id='"+id+"' "+
+        (selecionados.includes(i)?"checked":"")+">"+escaparHTML(ex[0])+
+        " <a href='"+ex[1]+"' target='_blank' rel='noopener'>Ver demonstração</a>";
+      bloco.appendChild(label);
+    });
+    const salvar = document.createElement("button");
+    salvar.className = "btn btn-sec btn-block";
+    salvar.textContent = "Salvar seleção de "+grupo;
+    salvar.onclick = ()=>{
+      const marcados = [...bloco.querySelectorAll("input:checked")];
+      if(marcados.length!==4){
+        alert("Selecione exatamente 4 exercícios para "+grupo+".");
+        return;
+      }
+      const indices = marcados.map(x=>Number(x.id.split("_").pop()));
+      gravar("ce_exercicios_"+diaTreinoAtual+"_"+grupo,indices);
+      alert("Seleção salva!");
+    };
+    bloco.appendChild(salvar);
+    el.appendChild(bloco);
+  });
+  if(!grupos.length) el.innerHTML += "<p class='muted'>Selecione pelo menos um grupo muscular.</p>";
+}/* DIETA SEMANAL */
+const cardapios = {
+  "ganhar massa":[
+    ["Ovos mexidos, pão integral e banana","Iogurte natural e aveia","Arroz, feijão, frango e salada","Vitamina de banana com leite","Carne, batata e legumes","Iogurte ou fruta"],
+    ["Pão integral com ovos","Fruta e castanhas","Arroz, feijão, carne e salada","Iogurte com aveia","Frango, mandioca e legumes","Leite ou fruta"],
+    ["Aveia com leite e banana","Sanduíche de queijo","Frango, arroz, feijão e legumes","Vitamina de frutas","Omelete, arroz e salada","Iogurte natural"],
+    ["Pão com ovos e fruta","Iogurte e aveia","Carne moída, arroz, feijão e salada","Banana com pasta de amendoim","Frango, batata-doce e legumes","Leite"],
+    ["Tapioca com ovos","Fruta e iogurte","Arroz, feijão, frango e salada","Vitamina de banana","Peixe, batata e legumes","Iogurte"],
+    ["Pão integral, queijo e ovos","Fruta e castanhas","Macarrão com carne e salada","Iogurte com aveia","Frango, arroz e legumes","Fruta"],
+    ["Omelete e pão","Vitamina de frutas","Arroz, feijão, carne e salada","Sanduíche natural","Sopa com frango e legumes","Iogurte"]
+  ],
+  "definir":[
+    ["Ovos, pão integral e fruta","Iogurte natural","Frango, arroz, feijão e salada","Fruta com iogurte","Peixe, legumes e batata","Fruta"],
+    ["Iogurte com aveia e banana","Ovo cozido","Carne magra, arroz e salada","Fruta","Omelete com legumes","Iogurte"],
+    ["Pão integral com ovos","Fruta","Frango, feijão, arroz e legumes","Iogurte natural","Carne magra e salada","Fruta"],
+    ["Vitamina de leite e fruta","Castanhas","Peixe, arroz e salada","Ovo cozido","Frango e legumes","Iogurte"],
+    ["Omelete e fruta","Iogurte","Carne magra, feijão e salada","Fruta","Frango, batata e legumes","Leite"],
+    ["Pão integral e queijo","Fruta","Frango, arroz e legumes","Iogurte com aveia","Ovos e salada","Fruta"],
+    ["Ovos mexidos e fruta","Iogurte natural","Arroz, feijão, carne e salada","Fruta","Sopa de legumes com frango","Iogurte"]
+  ],
+  "emagrecer":[
+    ["Ovos mexidos e fruta","Iogurte natural","Frango, feijão, pequena porção de arroz e salada","Fruta","Omelete e legumes","Iogurte"],
+    ["Iogurte com aveia","Fruta","Peixe, arroz e salada","Ovo cozido","Frango e legumes","Fruta"],
+    ["Pão integral com ovo","Iogurte","Carne magra, feijão e salada","Fruta","Sopa de legumes com frango","Iogurte"],
+    ["Omelete e fruta","Fruta","Frango, arroz e legumes","Iogurte natural","Peixe e salada","Fruta"],
+    ["Iogurte com aveia e banana","Ovo cozido","Carne magra, feijão e salada","Fruta","Frango e legumes","Iogurte"],
+    ["Pão integral com queijo","Fruta","Frango, arroz e salada","Iogurte","Omelete com legumes","Fruta"],
+    ["Ovos e fruta","Iogurte","Arroz, feijão, carne e salada","Fruta","Sopa de legumes","Iogurte"]
+  ]
+};
+
+const nomesRefeicoes = ["Café da manhã","Lanche da manhã","Almoço","Lanche da tarde","Jantar","Ceia"];
+
+function montarDiasDieta(){
+  const el = $("diasDieta");
+  el.innerHTML = "";
+  diasSemana.forEach((dia,i)=>{
+    const b = document.createElement("button");
+    b.className = "day-btn"+(diaDietaAtual===i?" active":"");
+    b.textContent = dia;
+    b.onclick = ()=>{
+      diaDietaAtual=i;
+      montarDiasDieta();
+      mostrarDiaDieta();
+    };
+    el.appendChild(b);
+  });
+  mostrarDiaDieta();
 }
 
-window.cnAdicionar=cnAdicionar;
-window.cnSalvarMetas=cnSalvarMetas;
-window.cnRestaurarMetas=cnRestaurarMetas;
-window.cnConsultar=cnConsultar;
-window.cnAbrirCamera=cnAbrirCamera;
-window.cnFecharCamera=cnFecharCamera;
-window.cnAtivarLembretes=cnAtivarLembretes;
+function mostrarDiaDieta(){
+  const el = $("refeicoesDieta");
+  const objetivo = perfil ? perfil.objetivo : "definir";
+  const cardapio = cardapios[objetivo] || cardapios.definir;
+  const itens = cardapio[diaDietaAtual] || cardapio[0];
+  const chave = "ce_refeicoes_"+hoje();
+  const concluidas = ler(chave,[]);
+  el.innerHTML = "<h3>"+diasSemana[diaDietaAtual]+"</h3>";
 
-function cn$iniciar(){
- if(!cn$id("dieta"))return;
- cn$montar();
- if(window.ceTimerNutricao)clearInterval(window.ceTimerNutricao);
- window.ceTimerNutricao=setInterval(()=>{
-  cn$verificarLembretes();
-  if(cn$id("cePainelNutricional"))cn$atualizar();
- },30000);
+  itens.forEach((refeicao,i)=>{
+    const bloco = document.createElement("div");
+    bloco.className = "item";
+    const feito = concluidas.includes(i);
+    bloco.innerHTML =
+      "<label><input type='checkbox' class='meal-done' style='width:auto;margin-right:8px' "+
+      (feito?"checked":"")+"> <strong>"+nomesRefeicoes[i]+"</strong></label>"+
+      "<p style='margin:8px 0 0'>"+escaparHTML(refeicao)+"</p>";
+    bloco.querySelector("input").addEventListener("change",e=>{
+      let lista = ler(chave,[]);
+      lista = e.target.checked
+        ? [...new Set([...lista,i])]
+        : lista.filter(x=>x!==i);
+      gravar(chave,lista);
+    });
+    el.appendChild(bloco);
+  });
 }
-if(document.readyState==="loading"){
- document.addEventListener("DOMContentLoaded",cn$iniciar);
-}else{
- cn$iniciar();
+
+/* ÁGUA */
+function metaDiariaAgua(){
+  const peso = perfil ? Number(perfil.peso) : 70;
+  return Math.round(peso*35);
 }
+function salvarAgua(valor){
+  gravar("ce_agua_dia",{data:hoje(),ml:valor});
+  const historico = ler("ce_agua_historico",{});
+  historico[hoje()] = valor;
+  gravar("ce_agua_historico",historico);
+}
+function mensagemAleatoria(){
+  const frases = [
+    "Muito bem! Continue cuidando de você.",
+    "Cada pequeno hábito conta. Continue assim!",
+    "Boa! Sua constância faz a diferença.",
+    "Mais um passo na sua evolução!"
+  ];
+  return frases[Math.floor(Math.random()*frases.length)];
+}
+function elogiarAgua(){
+  $("mensagemAgua").textContent = mensagemAleatoria();
+}
+function mostrarNotificacao(titulo,mensagem){
+  if("Notification" in window && Notification.permission==="granted"){
+    try{new Notification(titulo,{body:mensagem});}catch(e){}
+  }
+}
+async function pedirPermissaoNotificacao(){
+  if(!("Notification" in window)){
+    alert("Seu navegador não oferece notificações.");
+    return;
+  }
+  const permissao = await Notification.requestPermission();
+  if(permissao==="granted"){
+    alert("Notificações autorizadas. Os lembretes funcionam enquanto o app estiver aberto.");
+    ativarLembretesAgua();
+  }else{
+    alert("A permissão de notificações não foi concedida.");
+  }
+}
+function ativarLembretesAgua(){
+  gravar("ce_agua_notificacoes_meta",true);
+  iniciarVerificacaoLembretes();
+}
+function ativarDepoisDoPrimeiroRegistro(){
+  if(ler("ce_agua_notificacoes_meta",false)) ativarLembretesAgua();
+}
+function atualizarStatusLembrete(){}
+function iniciarVerificacaoLembretes(){
+  if(lembreteAguaTimer) clearInterval(lembreteAguaTimer);
+  lembreteAguaTimer = setInterval(verificarLembreteAgua,60000);
+}
+function verificarLembreteAgua(){
+  if(!ler("ce_agua_notificacoes_meta",false)) return;
+  if(!("Notification" in window) || Notification.permission!=="granted") return;
+  const agora = new Date();
+  if(agora.getHours()>=8 && agora.getHours()<21 && agora.getMinutes()===0){
+    const chave = "ce_ultimo_lembrete_agua";
+    const marca = hoje()+"-"+agora.getHours();
+    if(ler(chave,"")!==marca){
+      gravar(chave,marca);
+      mostrarNotificacao("Hora de beber água","Faça uma pausa para se hidratar.");
+    }
+  }
+}
+function adicionarAgua(ml){
+  const atual = ler("ce_agua_dia",{data:hoje(),ml:0});
+  const total = (atual.data===hoje()?Number(atual.ml)||0:0)+ml;
+  salvarAgua(total);
+  atualizarAgua();
+  elogiarAgua();
+  verificarMarcoMeta(total);
+  ativarDepoisDoPrimeiroRegistro();
+}
+function verificarMarcoMeta(total){
+  const meta = metaDiariaAgua();
+  if(total>=meta){
+    const chave = "ce_agua_meta_avisada_"+hoje();
+    if(!ler(chave,false)){
+      gravar(chave,true);
+      mostrarNotificacao("Meta de hidratação alcançada!","Parabéns por cumprir sua meta estimada de hoje.");
+    }
+  }
+}
+function zerarAgua(){
+  if(!confirm("Deseja zerar o consumo de água de hoje?")) return;
+  salvarAgua(0);
+  atualizarAgua();
+}
+function atualizarAgua(){
+  const registro = ler("ce_agua_dia",{data:hoje(),ml:0});
+  const total = registro.data===hoje()?Number(registro.ml)||0:0;
+  const meta = metaDiariaAgua();
+  $("aguaConsumida").textContent = total+" ml";
+  $("aguaMeta").textContent = meta+" ml";
+  $("barraAgua").style.width = Math.min(100,total/meta*100)+"%";
+  desenharGraficosAgua();
+}
+function desenharGraficoBarras(canvas,lista){
+  const ctx = canvas.getContext("2d");
+  const w = canvas.width = canvas.clientWidth*2;
+  const h = canvas.height = 180*2;
+  ctx.clearRect(0,0,w,h);
+  const max = Math.max(metaDiariaAgua(),...lista.map(x=>x.valor),1);
+  const largura = w/lista.length;
+  lista.forEach((item,i)=>{
+    const altura = item.valor/max*(h-35);
+    ctx.fillStyle = "#5b9cff";
+    ctx.fillRect(i*largura+largura*.2,h-altura-20,largura*.6,altura);
+  });
+}
+function desenharGraficosAgua(){
+  const historico = ler("ce_agua_historico",{});
+  const lista = [];
+  for(let i=6;i>=0;i--){
+    const d = new Date();
+    d.setDate(d.getDate()-i);
+    const chave = dataLocal(d);
+    lista.push({dia:chave,valor:Number(historico[chave])||0});
+  }
+  desenharGraficoBarras($("graficoAgua"),lista);
+}
+
+/* METAS E PROGRESSO */
+function montarMetas(){
+  if(!perfil) return;
+  const meta = metaDiariaAgua();
+  $("resumoMetas").innerHTML =
+    "<div class='item'><strong>Objetivo:</strong> "+escaparHTML(perfil.objetivo)+"</div>"+
+    "<div class='item'><strong>Peso atual:</strong> "+perfil.peso+" kg</div>"+
+    "<div class='item'><strong>Meta estimada de água:</strong> "+meta+" ml por dia</div>"+
+    "<div class='notice'>Mantenha uma rotina possível e consistente. Ajuste suas metas conforme sua evolução e orientação profissional.</div>";
+}
+function registrarPeso(){
+  const peso = Number($("novoPeso").value);
+  if(!peso || peso<=0){
+    alert("Digite um peso válido.");
+    return;
+  }
+  const historico = ler("ce_peso",[]);
+  historico.push({data:hoje(),peso});
+  gravar("ce_peso",historico);
+  perfil.peso = peso;
+  gravar("ce_perfil",perfil);
+  $("novoPeso").value = "";
+  atualizarProgresso();
+  atualizarAgua();
+  montarMetas();
+  alert("Peso registrado com sucesso!");
+}
+function atualizarProgresso(){
+  const historico = ler("ce_peso",[]);
+  const el = $("historicoPeso");
+  if(!el) return;
+  if(!historico.length){
+    el.innerHTML = "<p class='muted'>Você ainda não registrou seu progresso.</p>";
+    return;
+  }
+  el.innerHTML = "<h3>Registros de peso</h3>";
+  historico.slice().reverse().forEach(item=>{
+    const div = document.createElement("div");
+    div.className = "item row";
+    div.innerHTML = "<span>"+escaparHTML(item.data)+"</span><strong>"+Number(item.peso).toFixed(1)+" kg</strong>";
+    el.appendChild(div);
+  });
+}
+
+/* PAINEL NUTRICIONAL */
+(function(){
+  const estilo = document.createElement("style");
+  estilo.textContent = `
+  .ce-nutri-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .ce-nutri-card{background:var(--sub);padding:12px;border-radius:10px}
+  .ce-nutri-card strong{display:block;color:var(--gold);font-size:18px}
+  .ce-nutri-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .ce-nutri-form .wide{grid-column:1/-1}
+  @media(max-width:520px){.ce-nutri-grid,.ce-nutri-form{grid-template-columns:1fr}}
+  `;
+  document.head.appendChild(estilo);
+
+  const raiz = $("cePainelNutricional");
+  if(!raiz) return;
+
+  raiz.innerHTML = `
+    <div class="item">
+      <h3>Registro do que você comeu</h3>
+      <p class="muted small">Informe os alimentos e as quantidades. Os valores são estimativas.</p>
+      <div class="ce-nutri-form">
+        <div class="wide">
+          <label for="cnAlimento">Alimento</label>
+          <input id="cnAlimento" placeholder="Ex.: arroz cozido">
+        </div>
+        <div>
+          <label for="cnGramas">Quantidade (g)</label>
+          <input id="cnGramas" type="number" min="1" value="100">
+        </div>
+        <div>
+          <label for="cnCalorias">Calorias</label>
+          <input id="cnCalorias" type="number" min="0" placeholder="kcal">
+        </div>
+        <div>
+          <label for="cnProteina">Proteína (g)</label>
+          <input id="cnProteina" type="number" min="0" placeholder="0">
+        </div>
+        <div>
+          <label for="cnCarbo">Carboidratos (g)</label>
+          <input id="cnCarbo" type="number" min="0" placeholder="0">
+        </div>
+        <div>
+          <label for="cnGordura">Gorduras (g)</label>
+          <input id="cnGordura" type="number" min="0" placeholder="0">
+        </div>
+        <div class="wide">
+          <button class="btn btn-block" onclick="cnAdicionar()">Adicionar alimento</button>
+        </div>
+      </div>
+      <hr style="border-color:var(--border);margin:18px 0">
+      <h3>Consultar código de barras</h3>
+      <label for="cnCodigo">Código de barras do produto</label>
+      <input id="cnCodigo" inputmode="numeric" placeholder="Digite o código">
+      <button class="btn btn-sec btn-block" onclick="cnConsultar()">Consultar produto</button>
+      <p id="cnResultado" class="muted small"></p>
+    </div>
+
+    <div class="item">
+      <h3>Resumo nutricional de hoje</h3>
+      <div class="ce-nutri-grid">
+        <div class="ce-nutri-card">Calorias<strong id="cnTotalCal">0 kcal</strong></div>
+        <div class="ce-nutri-card">Proteínas<strong id="cnTotalProt">0 g</strong></div>
+        <div class="ce-nutri-card">Carboidratos<strong id="cnTotalCarbo">0 g</strong></div>
+        <div class="ce-nutri-card">Gorduras<strong id="cnTotalGord">0 g</strong></div>
+      </div>
+      <div id="cnLista" style="margin-top:12px"></div>
+    </div>
+
+    <div class="item">
+      <h3>Metas nutricionais estimadas</h3>
+      <div id="cnMetas"></div>
+      <button class="btn btn-sec btn-block" onclick="cnRestaurarMetas()">Recalcular metas</button>
+      <p class="muted small">Estimativas gerais, não são prescrição médica ou nutricional. Procure nutricionista para um plano individualizado, especialmente em caso de doença, gravidez ou histórico de transtorno alimentar.</p>
+    </div>
+  `;
+
+  function chaveDia(){return "ce_nutri_"+hoje();}
+  function registros(){return ler(chaveDia(),[]);}
+  function metas(){
+    const padrao = cnCalcularMetas();
+    return ler("ce_nutri_metas",padrao);
+  }
+  function cnCalcularMetas(){
+    if(!perfil) return {cal:2000,prot:120,carbo:220,gord:65};
+    const peso = Number(perfil.peso)||70;
+    const altura = Number(perfil.altura)||170;
+    const idade = Number(perfil.idade)||30;
+    const base = perfil.sexo==="masculino"
+      ? 10*peso+6.25*altura-5*idade+5
+      : 10*peso+6.25*altura-5*idade-161;
+    let cal = base*1.4;
+    if(perfil.objetivo==="ganhar massa") cal+=200;
+    if(perfil.objetivo==="emagrecer") cal-=250;
+    const prot = peso*1.8;
+    const gord = cal*.27/9;
+    const carbo = Math.max(0,(cal-prot*4-gord*9)/4);
+    return {
+      cal:Math.round(cal),
+      prot:Math.round(prot),
+      carbo:Math.round(carbo),
+      gord:Math.round(gord)
+    };
+  }
+  function cnAtualizar(){
+    const lista = registros();
+    const total = lista.reduce((a,x)=>({
+      cal:a.cal+x.cal,
+      prot:a.prot+x.prot,
+      carbo:a.carbo+x.carbo,
+      gord:a.gord+x.gord
+    }),{cal:0,prot:0,carbo:0,gord:0});
+    $("cnTotalCal").textContent = Math.round(total.cal)+" kcal";
+    $("cnTotalProt").textContent = Math.round(total.prot)+" g";
+    $("cnTotalCarbo").textContent = Math.round(total.carbo)+" g";
+    $("cnTotalGord").textContent = Math.round(total.gord)+" g";
+    $("cnLista").innerHTML = lista.length ? "" : "<p class='muted'>Nenhum alimento registrado hoje.</p>";
+    lista.forEach((x,i)=>{
+      const div = document.createElement("div");
+      div.className = "item row";
+      const nome = document.createElement("span");
+      nome.textContent = x.nome+" — "+x.gramas+" g";
+      const excluir = document.createElement("button");
+      excluir.className = "btn btn-danger";
+      excluir.textContent = "Excluir";
+      excluir.onclick = ()=>{
+        const nova = registros();
+        nova.splice(i,1);
+        gravar(chaveDia(),nova);
+        cnAtualizar();
+      };
+      div.append(nome,excluir);
+      $("cnLista").appendChild(div);
+    });
+    const m = metas();
+    $("cnMetas").innerHTML =
+      "Calorias: <strong>"+m.cal+" kcal</strong><br>"+
+      "Proteínas: <strong>"+m.prot+" g</strong><br>"+
+      "Carboidratos: <strong>"+m.carbo+" g</strong><br>"+
+      "Gorduras: <strong>"+m.gord+" g</strong>";
+  }
+  window.cnAdicionar = function(){
+    const nome = $("cnAlimento").value.trim();
+    const gramas = Number($("cnGramas").value);
+    const cal = Number($("cnCalorias").value);
+    const prot = Number($("cnProteina").value)||0;
+    const carbo = Number($("cnCarbo").value)||0;
+    const gord = Number($("cnGordura").value)||0;
+    if(!nome || !gramas || gramas<=0 || !Number.isFinite(cal) || cal<0){
+      alert("Informe alimento, quantidade e calorias.");
+      return;
+    }
+    const lista = registros();
+    lista.push({nome,gramas,cal,prot,carbo,gord});
+    gravar(chaveDia(),lista);
+    ["cnAlimento","cnCalorias","cnProteina","cnCarbo","cnGordura"].forEach(id=>$(id).value="");
+    $("cnGramas").value="100";
+    cnAtualizar();
+  };
+  window.cnConsultar = async function(){
+    const codigo = $("cnCodigo").value.replace(/\D/g,"");
+    if(!codigo){alert("Digite o código de barras.");return;}
+    $("cnResultado").textContent = "Consultando produto...";
+    try{
+      const resposta = await fetch("https://world.openfoodfacts.org/api/v2/product/"+encodeURIComponent(codigo)+".json");
+      const dados = await resposta.json();
+      if(dados.status!==1 || !dados.product){
+        $("cnResultado").textContent = "Produto não encontrado. Você pode cadastrar manualmente.";
+        return;
+      }
+      const p = dados.product;
+      const n = p.nutriments || {};
+      let kcal = Number(n["energy-kcal_100g"]);
+      if(!Number.isFinite(kcal) || kcal<=0){
+        const kj = Number(n["energy_100g"]);
+        kcal = Number.isFinite(kj) ? kj/4.184 : 0;
+      }
+      $("cnAlimento").value = p.product_name_pt || p.product_name || "Produto consultado";
+      $("cnGramas").value = 100;
+      $("cnCalorias").value = Math.round(kcal)||0;
+      $("cnProteina").value = Number(n.proteins_100g)||0;
+      $("cnCarbo").value = Number(n.carbohydrates_100g)||0;
+      $("cnGordura").value = Number(n.fat_100g)||0;
+      $("cnResultado").textContent = "Dados por 100 g carregados. Ajuste a quantidade e confira as informações do rótulo.";
+    }catch(e){
+      $("cnResultado").textContent = "Não foi possível consultar agora. Tente novamente ou cadastre manualmente.";
+    }
+  };
+  window.cnRestaurarMetas = function(){
+    gravar("ce_nutri_metas",cnCalcularMetas());
+    cnAtualizar();
+    alert("Metas estimadas recalculadas.");
+  };
+  cnAtualizar();
 })();
+
+/* INICIALIZAÇÃO */
+document.addEventListener("DOMContentLoaded",()=>{
+  const salvo = normalizarPerfil(ler("ce_perfil",null));
+  if(salvo){
+    perfil = salvo;
+    iniciarApp();
+  }
+});
 </script>
+
 </body>
-</html>
 </html>
