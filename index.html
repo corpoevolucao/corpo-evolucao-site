@@ -23,7 +23,7 @@ button.gold{background:var(--gold);color:#171717}
 .tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0}
 .tabs button{font-size:13px;padding:11px 3px}
 .tabcontent{display:none}.tabcontent.active{display:block}
-.days{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(85px,1fr));gap:6px}
 .days button{padding:10px 2px}
 .days button.active{background:var(--gold);color:#171717}
 .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
@@ -217,7 +217,7 @@ const aliasesDemo={
 "Abdução de quadril deitado":["side lying hip abduction"]
 };
 
-let perfil=null,diaAtual=0,selecoes={},historicoPeso=[],aguaHoje=0,refeicoesHoje=[];
+let perfil=null,diaAtual=0,selecoes={},historicoPeso=[],aguaHoje=0;
 let dadosRepDB=null,carregamentoRepDB=null;
 let diaDieta=0,refeicoesMarcadas=ler("ce_refeicoes_semana",{});
 
@@ -248,8 +248,10 @@ $("resumo").textContent="Objetivo: "+perfil.objetivo+" • Local: "+(perfil.loca
 $("objetivoTexto").textContent="Seu objetivo: "+perfil.objetivo+(perfil.pesoMeta?" • Peso desejado: "+perfil.pesoMeta+" kg":"");
 historicoPeso=ler("ce_peso",[]);
 let a=ler("ce_agua_dia",{data:hoje(),total:0});aguaHoje=a.data===hoje()?Number(a.total)||0:0;
-let r=ler("ce_refeicoes_dia",{data:hoje(),itens:[]});refeicoesHoje=r.data===hoje()?r.itens:[];
-atualizarAgua();montarDias();montarRefeicoes();atualizarProgresso();montarDiasDieta();
+atualizarAgua();
+montarDias();
+atualizarProgresso();
+montarDiasDieta();
 }
 function editarPerfil(){
 $("cadastro").classList.remove("hidden");$("app").classList.add("hidden");
@@ -374,7 +376,9 @@ return "Objetivo selecionado: ganhar massa muscular. Inclua fontes de proteína 
 function montarDiasDieta(){
 $("diasDieta").innerHTML="";
 diasCompletos.forEach((d,i)=>{
-let b=document.createElement("button");b.textContent=d.replace("-feira","");b.className=i===diaDieta?"active":"secondary";
+let b=document.createElement("button");
+b.textContent=d.replace("-feira","");
+b.className=i===diaDieta?"active":"secondary";
 b.onclick=()=>{diaDieta=i;montarDiasDieta();mostrarDiaDieta(i)};
 $("diasDieta").appendChild(b);
 });
@@ -413,16 +417,6 @@ let pre=$("prePosTreino");
 pre.innerHTML="<div class='meal-card'><h3>Antes do treino</h3><p>Uma opção simples é banana com aveia, pão com ovo ou iogurte com fruta. Escolha algo que seja bem tolerado por você.</p></div><div class='meal-card'><h3>Depois do treino</h3><p>Uma refeição com proteína e carboidrato, como arroz com feijão e frango, ovos com pão ou iogurte com fruta.</p></div><p class='muted'>As opções variam conforme horário, preferência, rotina e necessidades individuais.</p>";
 }
 
-function montarRefeicoes(){
-let nomes=["Café da manhã","Lanche da manhã","Almoço","Lanche da tarde","Jantar","Ceia"];
-$("refeicoes").innerHTML="";
-nomes.forEach(nome=>{
-let l=document.createElement("label");l.className="meal";
-let c=document.createElement("input");c.type="checkbox";c.checked=refeicoesHoje.includes(nome);
-c.onchange=()=>{if(c.checked)refeicoesHoje.push(nome);else refeicoesHoje=refeicoesHoje.filter(x=>x!==nome);gravar("ce_refeicoes_dia",{data:hoje(),itens:refeicoesHoje})};
-l.append(c,document.createTextNode(" "+nome));$("refeicoes").appendChild(l);
-});
-}
 function adicionarAgua(ml){aguaHoje+=ml;gravar("ce_agua_dia",{data:hoje(),total:aguaHoje});atualizarAgua()}
 function zerarAgua(){aguaHoje=0;gravar("ce_agua_dia",{data:hoje(),total:0});atualizarAgua()}
 function atualizarAgua(){$("metaAgua").textContent=Math.round(perfil.peso*35);$("totalAgua").textContent=aguaHoje}
