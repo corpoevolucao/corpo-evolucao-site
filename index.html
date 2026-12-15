@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -63,8 +64,7 @@ canvas{max-width:100%}
   display:flex;align-items:center;justify-content:center;
   overflow:hidden;flex-shrink:0;box-shadow:0 0 22px color-mix(in srgb,var(--gold) 25%,transparent);
 }
-.ce-foto-perfil img{width:100%;height:100%;object-fit:cover}
-.ce-foto-perfil svg{width:100%;height:100%}
+.ce-foto-perfil img{width:100%;height:100%;object-fit:contain}
 .ce-perfil-info{flex:1;min-width:150px}
 .ce-perfil-info strong{font-size:19px}
 .ce-avatares{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
@@ -73,7 +73,10 @@ canvas{max-width:100%}
   background:var(--sub);color:white;display:flex;align-items:center;
   justify-content:center;flex-direction:column;padding:7px;gap:4px;
 }
-.ce-avatar-opcao svg{width:100%;max-width:105px;height:105px}
+.ce-avatar-opcao img{
+  width:100%;max-width:105px;height:105px;
+  object-fit:contain;border-radius:10px;
+}
 .ce-avatar-opcao small{font-size:11px;color:var(--muted)}
 .ce-avatar-opcao.selecionado{border-color:var(--gold);background:rgba(231,189,88,.12)}
 .ce-perfil-acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
@@ -85,7 +88,7 @@ canvas{max-width:100%}
   .panel{padding:14px}
   .ce-avatares{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
   .ce-avatar-opcao{min-height:125px}
-  .ce-avatar-opcao svg{height:85px}
+  .ce-avatar-opcao img{height:85px}
 }
 </style>
 </head>
@@ -404,100 +407,26 @@ function abrirAba(nome,botao){
   if(nome==="metas")montarMetas();
 }
 
-/* AVATARES 3D ILUSTRADOS */
+/* AVATARES PNG */
 const avataresPerfil=[
-  {id:"m1",sexo:"masculino",nome:"Atleta com fone",roupa:"#d9414e",cabelo:"#30201b",pele:"#bd805d",tipo:1},
-  {id:"m2",sexo:"masculino",nome:"Atleta de boné",roupa:"#287caa",cabelo:"#211b19",pele:"#e0aa83",tipo:2},
-  {id:"m3",sexo:"masculino",nome:"Atleta moicano",roupa:"#6c7180",cabelo:"#3b2920",pele:"#986447",tipo:3},
-  {id:"f1",sexo:"feminino",nome:"Cabelo longo",roupa:"#d85ca8",cabelo:"#30201d",pele:"#d9a17d",tipo:1},
-  {id:"f2",sexo:"feminino",nome:"Cabelo cacheado",roupa:"#8d68c8",cabelo:"#211917",pele:"#f0c09c",tipo:2},
-  {id:"f3",sexo:"feminino",nome:"Cabelo curto",roupa:"#43a6a0",cabelo:"#59321e",pele:"#ad7556",tipo:3}
+  {id:"m1",sexo:"masculino",nome:"Atleta com fone",arquivo:"avatar masculino fone.png"},
+  {id:"m2",sexo:"masculino",nome:"Atleta de boné",arquivo:"avatar masculino bone.png"},
+  {id:"m3",sexo:"masculino",nome:"Atleta moicano",arquivo:"avatar masculino moicano.png"},
+  {id:"f1",sexo:"feminino",nome:"Cabelo liso",arquivo:"avatar feminino liso.png"},
+  {id:"f2",sexo:"feminino",nome:"Cabelo cacheado",arquivo:"avatar feminino cacheado.png"},
+  {id:"f3",sexo:"feminino",nome:"Cabelo curto",arquivo:"avatar feminino curto.png"}
 ];
 
 function desenhoAvatar(a){
-  const feminino=a.sexo==="feminino";
-  const cabelo=a.cabelo,pele=a.pele,roupa=a.roupa;
-
-  let cabeloExtra="";
-
-  if(feminino&&a.tipo===1){
-    cabeloExtra=`<path d="M29 49 Q20 9 51 9 Q82 8 76 49 L73 90 Q65 76 68 45 Q51 27 34 45 L34 88 Q24 77 29 49Z" fill="${cabelo}"/>`;
-  }else if(feminino&&a.tipo===2){
-    cabeloExtra=`<path d="M28 48 Q17 10 51 9 Q85 10 75 48 Q85 65 72 79 L69 46 Q60 27 51 35 Q40 25 33 47 L30 79 Q17 65 28 48Z" fill="${cabelo}"/><g fill="${cabelo}"><circle cx="28" cy="31" r="7"/><circle cx="35" cy="19" r="7"/><circle cx="48" cy="13" r="7"/><circle cx="62" cy="17" r="7"/><circle cx="73" cy="30" r="7"/></g>`;
-  }else if(feminino){
-    cabeloExtra=`<path d="M29 42 Q28 10 52 10 Q76 10 74 43 L70 53 Q62 35 52 35 Q40 35 32 52Z" fill="${cabelo}"/>`;
-  }else if(a.tipo===2){
-    cabeloExtra=`<path d="M28 39 Q27 13 51 12 Q75 13 75 39 L69 34 L33 34Z" fill="${cabelo}"/><path d="M27 30 Q51 19 76 30 L74 37 Q51 30 29 38Z" fill="#20232d"/><path d="M48 20 L54 20" stroke="#e7bd58" stroke-width="2"/>`;
-  }else if(a.tipo===3){
-    cabeloExtra=`<path d="M29 39 Q29 15 51 13 Q73 15 73 39 Q61 29 52 30 L52 13 L57 7 L62 15 Q69 17 73 28Z" fill="${cabelo}"/>`;
-  }else{
-    cabeloExtra=`<path d="M29 40 Q28 12 51 12 Q76 12 74 40 Q56 27 31 39Z" fill="${cabelo}"/>`;
-  }
-
-  const cabeca=`
-    <ellipse cx="51" cy="48" rx="20" ry="25" fill="${pele}"/>
-    ${cabeloExtra}
-    <path d="M43 48h3 M57 48h3" stroke="#34231f" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M46 60 Q51 64 57 60" fill="none" stroke="#8b5146" stroke-width="2" stroke-linecap="round"/>`;
-
-  const pernas=`
-    <path d="M29 125 L73 125 L69 170 L54 170 L51 140 L47 170 L33 170Z" fill="#222c3a"/>
-    <path d="M32 167 L50 167 L49 181 L26 181Z M54 167 L71 167 L78 181 L53 181Z" fill="#e5e8ee"/>`;
-
-  let tronco="";
-
-  if(a.tipo===1){
-    tronco=`
-      <path d="M35 75 Q51 68 67 75 L77 126 Q51 138 25 126Z" fill="${roupa}"/>
-      <path d="M36 77 L42 91 L51 84 L60 91 L66 77" fill="none" stroke="#f5d7d0" stroke-width="3"/>
-      <path d="M31 119 Q51 126 72 119" stroke="#f4d8dc" stroke-width="2" fill="none"/>`;
-  }else if(a.tipo===2){
-    tronco=`
-      <path d="M34 74 Q51 67 68 74 L78 129 L24 129Z" fill="${roupa}"/>
-      <path d="M38 79 L51 91 L64 79" fill="none" stroke="#dce8f2" stroke-width="3"/>
-      <path d="M34 105 H68" stroke="#ffffff" stroke-width="2" opacity=".6"/>`;
-  }else{
-    tronco=`
-      <path d="M33 74 Q51 67 69 74 L80 130 L22 130Z" fill="${roupa}"/>
-      <path d="M51 77 V128" stroke="#d8dce5" stroke-width="3"/>
-      <path d="M37 84 L51 96 L65 84" fill="none" stroke="#d8dce5" stroke-width="2"/>
-      <path d="M28 111 H74" stroke="#ffffff" stroke-width="2" opacity=".5"/>`;
-  }
-
-  const bracos=`
-    <path d="M35 81 Q23 88 20 105 L14 116" fill="none" stroke="${pele}" stroke-width="10" stroke-linecap="round"/>
-    <path d="M67 81 Q79 88 82 105 L88 116" fill="none" stroke="${pele}" stroke-width="10" stroke-linecap="round"/>
-    <circle cx="14" cy="116" r="5" fill="${pele}"/>
-    <circle cx="88" cy="116" r="5" fill="${pele}"/>`;
-
-  const pesos=`
-    <g stroke="#d8dce5" stroke-width="3" stroke-linecap="round">
-      <path d="M5 116 H23 M79 116 H97"/>
-      <path d="M8 108 V124 M20 108 V124 M82 108 V124 M94 108 V124"/>
-    </g>`;
-
-  const acessorio=feminino
-    ? `<path d="M31 42 Q51 29 71 42" fill="none" stroke="${roupa}" stroke-width="5"/>`
-    : a.tipo===1
-      ? `<path d="M31 45 Q28 30 39 30 M71 45 Q74 30 63 30" fill="none" stroke="#171d2b" stroke-width="4"/><path d="M31 39 L25 48 M71 39 L77 48" stroke="#171d2b" stroke-width="4"/>`
-      : `<path d="M34 34 Q51 25 68 34" fill="none" stroke="${roupa}" stroke-width="3"/>`;
-
-  return `<svg viewBox="0 0 102 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Personagem fitness treinando">
-    <defs>
-      <linearGradient id="fundo${a.id}" x1="0" y1="0" x2="1" y2="1">
-        <stop stop-color="#424b62"/><stop offset="1" stop-color="#171d2b"/>
-      </linearGradient>
-    </defs>
-    <rect width="102" height="190" rx="14" fill="url(#fundo${a.id})"/>
-    <circle cx="51" cy="91" r="42" fill="${roupa}" opacity=".13"/>
-    ${pernas}
-    ${bracos}
-    ${pesos}
-    ${tronco}
-    ${cabeca}
-    ${acessorio}
-    <path d="M15 184 H87" stroke="#e7bd58" stroke-width="2" opacity=".7"/>
-  </svg>`;
+  const imagem=document.createElement("img");
+  imagem.src="./"+a.arquivo.split(" ").map(encodeURIComponent).join("%20");
+  imagem.alt=a.nome;
+  imagem.loading="lazy";
+  imagem.onerror=()=>{
+    imagem.alt="Imagem não encontrada: "+a.arquivo;
+    imagem.style.display="none";
+  };
+  return imagem.outerHTML;
 }
 
 function ceAbrirEscolhaPerfil(){
@@ -614,7 +543,11 @@ document.addEventListener("change",e=>{
   }
 });
 
-/* A PARTE 2 CONTINUA AQUI *//* TREINOS PERSONALIZADOS */
+/* CONTINUA NA PARTE 2 */
+</script>
+</body>
+</html>
+/* TREINOS PERSONALIZADOS */
 
 const gruposDisponiveis=[
   "Peito","Tríceps","Costas","Bíceps","Pernas",
@@ -1013,8 +946,7 @@ function mostrarDiaDieta(){
     el.appendChild(bloco);
   });
 }
-
-/* A PARTE 3 CONTINUA AQUI *//* CONTROLE DE ÁGUA */
+/* CONTROLE DE ÁGUA */
 
 function metaDiariaAgua(){
   return Math.round((Number(perfil?.peso)||70)*35);
@@ -1605,3 +1537,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 </script>
 </body>
 </html>
+
+
+/* CONTINUA NA PARTE 3 */
+
