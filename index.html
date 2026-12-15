@@ -37,7 +37,7 @@ button.gold{background:var(--gold);color:#171717}
 .demo-images figure{margin:0;text-align:center;background:#20283a;border-radius:8px;padding:8px}
 .demo-images img{width:100%;max-width:230px;aspect-ratio:1/1;object-fit:contain;border-radius:6px;background:#fff}
 .demo-images figcaption{font-size:12px;color:var(--muted);margin-top:6px}
-.demo-status{font-size:13px;color:var(--muted);margin:7px 0}
+.demo-status{display:none}
 .hidden{display:none!important}
 .stat{font-size:24px;color:var(--gold);font-weight:bold}
 footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
@@ -170,7 +170,6 @@ moderna:["Panturrilha na máquina em pé","Panturrilha sentada na máquina","Pan
 casa:["Elevação de panturrilha em pé","Elevação unilateral de panturrilha","Elevação de panturrilha em degrau"]}
 };
 
-/* Nomes em português associados aos nomes originais da biblioteca de imagens. */
 const aliasesDemo={
 "Supino reto com barra":["barbell bench press"],
 "Supino inclinado com halteres":["incline dumbbell bench press","incline dumbbell press"],
@@ -315,7 +314,6 @@ function montarGrupos(){
  });
 }
 
-/* Busca as ilustrações na biblioteca pública. */
 async function carregarRepDB(){
  if(dadosRepDB)return dadosRepDB;
  if(carregamentoRepDB)return carregamentoRepDB;
@@ -372,9 +370,7 @@ async function mostrarDemo(nome,area,status){
  return;
  }
  imagens.forEach(x=>criarFigura(urlImagem(x.url),x.label,area,nome));
- status.textContent=imagens.length>1
- ? "Demonstração ilustrativa: "+nome+". As imagens mostram a posição inicial e a posição final do exercício."
- : "Demonstração ilustrativa: "+nome+". A imagem mostra uma posição do exercício.";
+ status.textContent="";
 }
 function gerarTreino(){
  try{
