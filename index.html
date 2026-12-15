@@ -45,6 +45,8 @@ button.gold{background:var(--gold);color:#171717}
 .meal-card p{line-height:1.5;margin:6px 0}
 .meal-card label{color:white}
 .meal-card input{width:auto;margin-right:7px}
+.troca-label{font-size:13px;color:var(--gold);margin-top:14px}
+.troca-select{margin-top:5px}
 footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 footer a{color:var(--gold)}
 @media(max-width:500px){.tabs button{font-size:11px}.days{grid-template-columns:repeat(4,1fr)}}
@@ -104,8 +106,7 @@ footer a{color:var(--gold)}
 <div id="cardapioDia"></div>
 </div>
 <div class="card"><h2>Pré e pós-treino</h2><div id="prePosTreino"></div></div>
-<div class="card">
-<h2>Orientações alimentares</h2>
+<div class="card"><h2>Orientações alimentares</h2>
 <p>Varie os alimentos ao longo da semana. Inclua fontes de proteína, carboidratos, frutas, legumes e verduras.</p>
 <p>As sugestões não representam uma dieta calculada individualmente. Quantidades e restrições devem ser avaliadas por nutricionista.</p>
 </div>
@@ -166,6 +167,8 @@ const aliasesDemo={
 "Crossover na polia":["cable crossover","cable chest fly"],
 "Flexão de braços":["push up","push-up"],
 "Supino na máquina":["chest press machine","machine chest press"],
+"Supino reto na máquina":["chest press machine","machine chest press"],
+"Supino convergente articulado":["chest press machine","machine chest press"],
 "Voador na máquina":["pec deck","machine chest fly"],
 "Puxada frontal na polia":["lat pulldown","wide grip lat pulldown"],
 "Remada baixa na polia":["seated cable row","cable row"],
@@ -246,10 +249,7 @@ $("resumo").textContent="Objetivo: "+perfil.objetivo+" • Local: "+(perfil.loca
 $("objetivoTexto").textContent="Seu objetivo: "+perfil.objetivo+(perfil.pesoMeta?" • Peso desejado: "+perfil.pesoMeta+" kg":"");
 historicoPeso=ler("ce_peso",[]);
 let a=ler("ce_agua_dia",{data:hoje(),total:0});aguaHoje=a.data===hoje()?Number(a.total)||0:0;
-atualizarAgua();
-montarDias();
-atualizarProgresso();
-montarDiasDieta();
+atualizarAgua();montarDias();atualizarProgresso();montarDiasDieta();
 }
 function editarPerfil(){
 $("cadastro").classList.remove("hidden");$("app").classList.add("hidden");
@@ -325,6 +325,15 @@ if(!imagens.length){status.textContent="A biblioteca não possui imagem disponí
 imagens.forEach(x=>criarFigura(urlImagem(x.url),x.label,area,nome));
 status.textContent="";
 }
+
+/* NOVO: troca de exercício e atualização da demonstração */
+function trocarExercicio(select,grupo,titulo,area,status){
+const novo=select.value;
+titulo.textContent=novo;
+area.innerHTML="";
+mostrarDemo(novo,area,status);
+}
+
 function gerarTreino(){
 try{
 let escolhidos=selecoes[diaAtual]||recomendacao(diaAtual);
@@ -339,14 +348,43 @@ exercicios.forEach(nome=>{
 total++;
 let div=document.createElement("div");div.className="exercise";
 let titulo=document.createElement("h3");titulo.textContent=nome;
+
 let info=document.createElement("p");info.className="muted";info.textContent="Sugestão inicial: 3 séries de 10 a 12 repetições.";
+
+/* Seletor de alternativas do mesmo grupo e local de treino */
+let trocaLabel=document.createElement("label");
+trocaLabel.className="troca-label";
+trocaLabel.textContent="Não quer fazer este exercício? Escolha outro:";
+let troca=document.createElement("select");
+troca.className="troca-select";
+troca.setAttribute("aria-label","Escolher outro exercício para "+grupo);
+
+let opcaoInicial=document.createElement("option");
+opcaoInicial.value=nome;opcaoInicial.textContent="Manter: "+nome;
+troca.appendChild(opcaoInicial);
+
+exercicios.forEach(alternativa=>{
+if(alternativa===nome)return;
+let op=document.createElement("option");
+op.value=alternativa;op.textContent=alternativa;
+troca.appendChild(op);
+});
+
 let serie=document.createElement("div");serie.className="series";
-for(let n=1;n<=3;n++){let l=document.createElement("label"),c=document.createElement("input");c.type="checkbox";l.append(c,document.createTextNode(" Série "+n));serie.appendChild(l)}
+for(let n=1;n<=3;n++){
+let l=document.createElement("label"),c=document.createElement("input");
+c.type="checkbox";l.append(c,document.createTextNode(" Série "+n));serie.appendChild(l);
+}
 let carga=document.createElement("input");carga.type="number";carga.step=".5";carga.placeholder="Carga utilizada (kg), se aplicável";
 let demo=document.createElement("div");demo.className="demo";
 let status=document.createElement("p");status.className="demo-status";status.textContent="Aguardando demonstração...";
 let imagens=document.createElement("div");imagens.className="demo-images";
-demo.append(status,imagens);div.append(titulo,info,serie,carga,demo);lista.appendChild(div);
+demo.append(status,imagens);
+
+troca.onchange=()=>trocarExercicio(troca,grupo,titulo,imagens,status);
+
+div.append(titulo,info,trocaLabel,troca,serie,carga,demo);
+lista.appendChild(div);
 mostrarDemo(nome,imagens,status);
 });
 });
@@ -365,38 +403,25 @@ const cardapios=[
 {dia:"Sábado",cafe:"Pão com queijo e fruta.",lanche:"Mamão ou banana.",almoco:"Arroz, feijão, frango e verduras.",tarde:"Ovos cozidos e fruta.",jantar:"Cuscuz com ovos e legumes.",ceia:"Leite ou fruta, se desejar."},
 {dia:"Domingo",cafe:"Ovos, pão e fruta.",lanche:"Fruta com aveia.",almoco:"Arroz, feijão, carne ou frango e salada.",tarde:"Iogurte ou vitamina de fruta.",jantar:"Sopa de legumes com frango.",ceia:"Uma fruta, se sentir fome."}
 ];
-
 function textoObjetivo(){
 if(perfil.objetivo==="emagrecer")return "Objetivo selecionado: emagrecer. Prefira refeições variadas, inclua vegetais e evite dietas muito restritivas.";
 if(perfil.objetivo==="definir")return "Objetivo selecionado: definição. Combine alimentação variada, fontes de proteína e treino adequado.";
 return "Objetivo selecionado: ganhar massa muscular. Inclua fontes de proteína e energia nas refeições e mantenha regularidade.";
 }
 function montarDiasDieta(){
-const area=$("diasDieta");
-area.innerHTML="";
+const area=$("diasDieta");area.innerHTML="";
 diasCompletos.forEach((d,i)=>{
-let b=document.createElement("button");
-b.textContent=d.replace("-feira","");
-b.className=i===diaDieta?"active":"secondary";
-b.type="button";
+let b=document.createElement("button");b.textContent=d.replace("-feira","");
+b.className=i===diaDieta?"active":"secondary";b.type="button";
 b.onclick=()=>{diaDieta=i;montarDiasDieta();mostrarDiaDieta(i)};
 area.appendChild(b);
 });
 mostrarDiaDieta(diaDieta);
 }
 function mostrarDiaDieta(i){
-diaDieta=i;
-$("tituloDiaDieta").textContent=diasCompletos[i];
-$("objetivoDieta").textContent=textoObjetivo();
+diaDieta=i;$("tituloDiaDieta").textContent=diasCompletos[i];$("objetivoDieta").textContent=textoObjetivo();
 let dados=cardapios[i],marcados=refeicoesMarcadas[i]||[];
-let itens=[
-["Café da manhã",dados.cafe],
-["Lanche da manhã",dados.lanche],
-["Almoço",dados.almoco],
-["Lanche da tarde",dados.tarde],
-["Jantar",dados.jantar],
-["Ceia",dados.ceia]
-];
+let itens=[["Café da manhã",dados.cafe],["Lanche da manhã",dados.lanche],["Almoço",dados.almoco],["Lanche da tarde",dados.tarde],["Jantar",dados.jantar],["Ceia",dados.ceia]];
 $("cardapioDia").innerHTML="";
 itens.forEach((item,n)=>{
 let div=document.createElement("div");div.className="meal-card";
@@ -406,8 +431,7 @@ let l=document.createElement("label"),c=document.createElement("input");
 c.type="checkbox";c.checked=marcados.includes(n);
 c.onchange=()=>{
 let lista=refeicoesMarcadas[i]||[];
-if(c.checked){if(!lista.includes(n))lista.push(n)}
-else{lista=lista.filter(x=>x!==n)}
+if(c.checked){if(!lista.includes(n))lista.push(n)}else{lista=lista.filter(x=>x!==n)}
 refeicoesMarcadas[i]=lista;gravar("ce_refeicoes_semana",refeicoesMarcadas);
 };
 l.append(c,document.createTextNode(" Marcar refeição como realizada"));
@@ -415,7 +439,6 @@ div.append(h,p,l);$("cardapioDia").appendChild(div);
 });
 $("prePosTreino").innerHTML="<div class='meal-card'><h3>Antes do treino</h3><p>Uma opção simples é banana com aveia, pão com ovo ou iogurte com fruta. Escolha algo que seja bem tolerado por você.</p></div><div class='meal-card'><h3>Depois do treino</h3><p>Uma refeição com proteína e carboidrato, como arroz com feijão e frango, ovos com pão ou iogurte com fruta.</p></div><p class='muted'>As opções variam conforme horário, preferência, rotina e necessidades individuais.</p>";
 }
-
 function adicionarAgua(ml){aguaHoje+=ml;gravar("ce_agua_dia",{data:hoje(),total:aguaHoje});atualizarAgua()}
 function zerarAgua(){aguaHoje=0;gravar("ce_agua_dia",{data:hoje(),total:0});atualizarAgua()}
 function atualizarAgua(){$("metaAgua").textContent=Math.round(perfil.peso*35);$("totalAgua").textContent=aguaHoje}
