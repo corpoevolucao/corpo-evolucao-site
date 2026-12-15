@@ -28,7 +28,7 @@ button.gold{background:var(--gold);color:#171717}
 .days button.active{background:var(--gold);color:#171717}
 .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
 .checks label{background:var(--sub);padding:10px;border-radius:8px;margin:0;color:white}
-.checks input,.meal input,.series input{width:auto;margin-right:7px}
+.checks input,.meal input,.series input,.mealcheck{width:auto;margin-right:7px}
 .exercise{background:var(--sub);padding:13px;border-radius:10px;margin:10px 0}
 .exercise h3{color:white;margin:0 0 8px}
 .muted{color:var(--muted);font-size:13px}
@@ -40,8 +40,13 @@ button.gold{background:var(--gold);color:#171717}
 .demo-status{display:none}
 .hidden{display:none!important}
 .stat{font-size:24px;color:var(--gold);font-weight:bold}
+.meal-card{background:var(--sub);padding:12px;border-radius:9px;margin:10px 0}
+.meal-card h3{margin:0 0 8px}
+.meal-card p{line-height:1.5;margin:6px 0}
+.meal-card label{color:white}
 footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 footer a{color:var(--gold)}
+@media(max-width:500px){.tabs button{font-size:11px}.days button{font-size:12px}}
 </style>
 </head>
 <body>
@@ -85,15 +90,27 @@ footer a{color:var(--gold)}
 <div class="checks" id="grupos"></div>
 <button style="width:100%;margin-top:15px" onclick="gerarTreino()">GERAR TREINO DO DIA</button>
 </div>
-<div class="card">
-<h2>Exercícios do dia</h2>
-<div id="listaExercicios"><p class="muted">Escolha os grupos musculares e clique em Gerar treino.</p></div>
-</div>
+<div class="card"><h2>Exercícios do dia</h2><div id="listaExercicios"><p class="muted">Escolha os grupos musculares e clique em Gerar treino.</p></div></div>
 </section>
 
 <section id="dieta" class="tabcontent">
-<div class="card"><h2>Controle de refeições</h2><div id="refeicoes"></div>
-<p class="muted">Sugestões gerais: ovos, frutas, arroz, feijão, carnes, legumes, verduras e iogurte. Para quantidades individuais, procure um nutricionista.</p></div>
+<div class="card">
+<h2>Minha alimentação semanal</h2>
+<p class="muted">Sugestões gerais de refeições. Escolha o dia para consultar o cardápio e marcar o que realizou.</p>
+<div class="days" id="diasDieta"></div>
+<h3 id="tituloDiaDieta">Segunda-feira</h3>
+<p id="objetivoDieta" class="muted"></p>
+<div id="cardapioDia"></div>
+</div>
+<div class="card">
+<h2>Pré e pós-treino</h2>
+<div id="prePosTreino"></div>
+</div>
+<div class="card">
+<h2>Orientações alimentares</h2>
+<p>Varie os alimentos ao longo da semana. Inclua fontes de proteína, carboidratos, frutas, legumes e verduras.</p>
+<p>As sugestões não representam uma dieta calculada individualmente. Quantidades e restrições devem ser avaliadas por nutricionista.</p>
+</div>
 </section>
 
 <section id="agua" class="tabcontent">
@@ -120,7 +137,6 @@ footer a{color:var(--gold)}
 </section>
 </section>
 </main>
-
 <footer>
 <p>As demonstrações são ilustrações educativas. Procure orientação profissional para aprender a execução correta.</p>
 <p><a href="https://repdb.co" target="_blank" rel="nofollow noopener">Exercise data by RepDB (repdb.co)</a></p>
@@ -129,45 +145,19 @@ footer a{color:var(--gold)}
 <script>
 const $=id=>document.getElementById(id);
 const dias=["Segunda","Terça","Quarta","Quinta","Sexta"];
+const diasCompletos=["Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado","Domingo"];
 const gruposMusculares=["Peito","Costas","Bíceps","Tríceps","Pernas","Glúteos","Ombros","Abdômen","Panturrilhas"];
 
 const biblioteca={
-Peito:{
-basica:["Supino reto com barra","Supino inclinado com halteres","Supino declinado com barra","Crucifixo com halteres","Crossover na polia","Flexão de braços"],
-moderna:["Supino na máquina","Supino convergente articulado","Voador na máquina","Supino inclinado articulado","Crossover ajustável","Supino unilateral na máquina"],
-casa:["Flexão de braços","Flexão inclinada","Flexão com joelhos apoiados","Flexão com pegada fechada"]},
-Costas:{
-basica:["Puxada frontal na polia","Remada baixa na polia","Remada curvada com barra","Remada unilateral com halter","Pullover na polia"],
-moderna:["Remada articulada","Puxada convergente","Remada iso-lateral","Remada alta articulada","Remada com apoio peitoral"],
-casa:["Remada com mochila","Remada unilateral com mochila","Extensão de costas no solo","Extensão alternada de braço e perna"]},
-Bíceps:{
-basica:["Rosca direta com barra","Rosca alternada com halteres","Rosca martelo","Rosca concentrada","Rosca na polia"],
-moderna:["Rosca Scott na máquina","Rosca articulada","Rosca na polia baixa","Rosca unilateral na máquina"],
-casa:["Rosca com mochila","Rosca com garrafas","Rosca martelo com garrafas"]},
-Tríceps:{
-basica:["Tríceps na corda","Tríceps testa com barra","Tríceps francês com halter","Tríceps coice","Supino fechado"],
-moderna:["Máquina de tríceps","Extensão de tríceps articulada","Tríceps na polia ajustável","Mergulho assistido"],
-casa:["Flexão fechada adaptada","Tríceps francês com mochila","Extensão com garrafa"]},
-Pernas:{
-basica:["Agachamento livre","Leg Press 45°","Cadeira extensora","Mesa flexora","Agachamento no Smith","Afundo com halteres","Stiff com halteres"],
-moderna:["Agachamento no hack","Agachamento pendular","Leg Press articulado","Cadeira extensora unilateral","Flexora sentada","Flexora deitada"],
-casa:["Agachamento livre","Afundo","Agachamento sumô","Agachamento com mochila","Sentar e levantar da cadeira"]},
-Glúteos:{
-basica:["Elevação pélvica com barra","Cadeira abdutora","Coice na polia","Abdução de quadril na polia","Afundo"],
-moderna:["Elevação pélvica na máquina","Máquina de elevação pélvica","Máquina de glúteos articulada","Cadeira abdutora","Coice na máquina"],
-casa:["Ponte de glúteos","Elevação pélvica unilateral","Agachamento sumô","Coice de glúteo no solo","Abdução de quadril deitado"]},
-Ombros:{
-basica:["Desenvolvimento com halteres","Desenvolvimento com barra","Elevação lateral","Elevação frontal","Crucifixo inverso"],
-moderna:["Desenvolvimento convergente","Elevação lateral na máquina","Máquina posterior de ombro","Desenvolvimento articulado"],
-casa:["Elevação lateral com garrafas","Desenvolvimento com garrafas leves","Elevação frontal com garrafas"]},
-Abdômen:{
-basica:["Abdominal curto","Prancha","Elevação de pernas","Abdominal na polia","Abdominal infra"],
-moderna:["Abdominal na máquina","Rotação de tronco na máquina","Prancha com apoio","Abdominal articulado"],
-casa:["Abdominal alternado deitado","Prancha","Abdominal curto","Elevação de joelhos","Extensão alternada de braço e perna"]},
-Panturrilhas:{
-basica:["Panturrilha em pé","Panturrilha sentada","Panturrilha no Leg Press"],
-moderna:["Panturrilha na máquina em pé","Panturrilha sentada na máquina","Panturrilha no Leg Press"],
-casa:["Elevação de panturrilha em pé","Elevação unilateral de panturrilha","Elevação de panturrilha em degrau"]}
+Peito:{basica:["Supino reto com barra","Supino inclinado com halteres","Supino declinado com barra","Crucifixo com halteres","Crossover na polia","Flexão de braços"],moderna:["Supino na máquina","Supino convergente articulado","Voador na máquina","Supino inclinado articulado","Crossover ajustável","Supino unilateral na máquina"],casa:["Flexão de braços","Flexão inclinada","Flexão com joelhos apoiados","Flexão com pegada fechada"]},
+Costas:{basica:["Puxada frontal na polia","Remada baixa na polia","Remada curvada com barra","Remada unilateral com halter","Pullover na polia"],moderna:["Remada articulada","Puxada convergente","Remada iso-lateral","Remada alta articulada","Remada com apoio peitoral"],casa:["Remada com mochila","Remada unilateral com mochila","Extensão de costas no solo","Extensão alternada de braço e perna"]},
+Bíceps:{basica:["Rosca direta com barra","Rosca alternada com halteres","Rosca martelo","Rosca concentrada","Rosca na polia"],moderna:["Rosca Scott na máquina","Rosca articulada","Rosca na polia baixa","Rosca unilateral na máquina"],casa:["Rosca com mochila","Rosca com garrafas","Rosca martelo com garrafas"]},
+Tríceps:{basica:["Tríceps na corda","Tríceps testa com barra","Tríceps francês com halter","Tríceps coice","Supino fechado"],moderna:["Máquina de tríceps","Extensão de tríceps articulada","Tríceps na polia ajustável","Mergulho assistido"],casa:["Flexão fechada adaptada","Tríceps francês com mochila","Extensão com garrafa"]},
+Pernas:{basica:["Agachamento livre","Leg Press 45°","Cadeira extensora","Mesa flexora","Agachamento no Smith","Afundo com halteres","Stiff com halteres"],moderna:["Agachamento no hack","Agachamento pendular","Leg Press articulado","Cadeira extensora unilateral","Flexora sentada","Flexora deitada"],casa:["Agachamento livre","Afundo","Agachamento sumô","Agachamento com mochila","Sentar e levantar da cadeira"]},
+Glúteos:{basica:["Elevação pélvica com barra","Cadeira abdutora","Coice na polia","Abdução de quadril na polia","Afundo"],moderna:["Elevação pélvica na máquina","Máquina de elevação pélvica","Máquina de glúteos articulada","Cadeira abdutora","Coice na máquina"],casa:["Ponte de glúteos","Elevação pélvica unilateral","Agachamento sumô","Coice de glúteo no solo","Abdução de quadril deitado"]},
+Ombros:{basica:["Desenvolvimento com halteres","Desenvolvimento com barra","Elevação lateral","Elevação frontal","Crucifixo inverso"],moderna:["Desenvolvimento convergente","Elevação lateral na máquina","Máquina posterior de ombro","Desenvolvimento articulado"],casa:["Elevação lateral com garrafas","Desenvolvimento com garrafas leves","Elevação frontal com garrafas"]},
+Abdômen:{basica:["Abdominal curto","Prancha","Elevação de pernas","Abdominal na polia","Abdominal infra"],moderna:["Abdominal na máquina","Rotação de tronco na máquina","Prancha com apoio","Abdominal articulado"],casa:["Abdominal alternado deitado","Prancha","Abdominal curto","Elevação de joelhos","Extensão alternada de braço e perna"]},
+Panturrilhas:{basica:["Panturrilha em pé","Panturrilha sentada","Panturrilha no Leg Press"],moderna:["Panturrilha na máquina em pé","Panturrilha sentada na máquina","Panturrilha no Leg Press"],casa:["Elevação de panturrilha em pé","Elevação unilateral de panturrilha","Elevação de panturrilha em degrau"]}
 };
 
 const aliasesDemo={
@@ -229,213 +219,224 @@ const aliasesDemo={
 
 let perfil=null,diaAtual=0,selecoes={},historicoPeso=[],aguaHoje=0,refeicoesHoje=[];
 let dadosRepDB=null,carregamentoRepDB=null;
+let diaDieta=0,refeicoesMarcadas=ler("ce_refeicoes_semana",{});
 
 function ler(k,p){try{let v=localStorage.getItem(k);return v===null?p:JSON.parse(v)}catch(e){return p}}
 function gravar(k,v){localStorage.setItem(k,JSON.stringify(v))}
 function hoje(){let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-
-function normalizarLocal(valor){
- let s=String(valor||"basica").toLowerCase();
- if(s.includes("casa"))return "casa";
- if(s.includes("moderna"))return "moderna";
- return "basica";
-}
+function normalizarLocal(valor){let s=String(valor||"basica").toLowerCase();if(s.includes("casa"))return "casa";if(s.includes("moderna"))return "moderna";return "basica"}
 function normalizarPerfil(p){
- if(!p)return null;
- return {
- nome:p.nome||p.name||"Usuário",
- idade:Number(p.idade||p.age||25),
- sexo:String(p.sexo||p.genero||"masculino").toLowerCase().includes("fem")?"feminino":"masculino",
- objetivo:p.objetivo||p.meta||"ganhar massa",
- peso:Number(p.peso||p.pesoAtual||p.weight||70),
- altura:Number(p.altura||p.height||170),
- pesoMeta:Number(p.pesoMeta||p.pesoDesejado||0)||null,
- local:normalizarLocal(p.local||p.localTreino||p.academia||p.tipoAcademia)
- };
+if(!p)return null;
+return {nome:p.nome||p.name||"Usuário",idade:Number(p.idade||p.age||25),sexo:String(p.sexo||p.genero||"masculino").toLowerCase().includes("fem")?"feminino":"masculino",objetivo:p.objetivo||p.meta||"ganhar massa",peso:Number(p.peso||p.pesoAtual||p.weight||70),altura:Number(p.altura||p.height||170),pesoMeta:Number(p.pesoMeta||p.pesoDesejado||0)||null,local:normalizarLocal(p.local||p.localTreino||p.academia||p.tipoAcademia)};
 }
 function salvarCadastro(){
- let nome=$("nome").value.trim(),idade=Number($("idade").value),peso=Number($("peso").value),altura=Number($("altura").value);
- if(!nome||idade<18||!peso||!altura){alert("Preencha nome, idade a partir de 18 anos, peso e altura.");return}
- perfil={nome,idade,sexo:$("sexo").value,objetivo:$("objetivo").value,peso,altura,pesoMeta:Number($("pesoMeta").value)||null,local:normalizarLocal($("local").value)};
- gravar("ce_perfil",perfil);
- if(!historicoPeso.length){historicoPeso=[{data:hoje(),peso}];gravar("ce_peso",historicoPeso)}
- iniciarApp();
+let nome=$("nome").value.trim(),idade=Number($("idade").value),peso=Number($("peso").value),altura=Number($("altura").value);
+if(!nome||idade<18||!peso||!altura){alert("Preencha nome, idade a partir de 18 anos, peso e altura.");return}
+perfil={nome,idade,sexo:$("sexo").value,objetivo:$("objetivo").value,peso,altura,pesoMeta:Number($("pesoMeta").value)||null,local:normalizarLocal($("local").value)};
+gravar("ce_perfil",perfil);
+if(!historicoPeso.length){historicoPeso=[{data:hoje(),peso}];gravar("ce_peso",historicoPeso)}
+iniciarApp();
 }
 function iniciarApp(){
- perfil=normalizarPerfil(ler("ce_perfil",null));
- if(!perfil){$("cadastro").classList.remove("hidden");$("app").classList.add("hidden");return}
- gravar("ce_perfil",perfil);
- $("cadastro").classList.add("hidden");$("app").classList.remove("hidden");
- document.body.classList.toggle("feminino",perfil.sexo==="feminino");
- $("boasVindas").textContent="Olá, "+perfil.nome+"!";
- $("resumo").textContent="Objetivo: "+perfil.objetivo+" • Local: "+(perfil.local==="casa"?"Em casa":perfil.local==="moderna"?"Academia moderna":"Academia básica");
- $("objetivoTexto").textContent="Seu objetivo: "+perfil.objetivo+(perfil.pesoMeta?" • Peso desejado: "+perfil.pesoMeta+" kg":"");
- historicoPeso=ler("ce_peso",[]);
- let a=ler("ce_agua_dia",{data:hoje(),total:0});aguaHoje=a.data===hoje()?Number(a.total)||0:0;
- let r=ler("ce_refeicoes_dia",{data:hoje(),itens:[]});refeicoesHoje=r.data===hoje()?r.itens:[];
- atualizarAgua();montarDias();montarRefeicoes();atualizarProgresso();
+perfil=normalizarPerfil(ler("ce_perfil",null));
+if(!perfil){$("cadastro").classList.remove("hidden");$("app").classList.add("hidden");return}
+gravar("ce_perfil",perfil);
+$("cadastro").classList.add("hidden");$("app").classList.remove("hidden");
+document.body.classList.toggle("feminino",perfil.sexo==="feminino");
+$("boasVindas").textContent="Olá, "+perfil.nome+"!";
+$("resumo").textContent="Objetivo: "+perfil.objetivo+" • Local: "+(perfil.local==="casa"?"Em casa":perfil.local==="moderna"?"Academia moderna":"Academia básica");
+$("objetivoTexto").textContent="Seu objetivo: "+perfil.objetivo+(perfil.pesoMeta?" • Peso desejado: "+perfil.pesoMeta+" kg":"");
+historicoPeso=ler("ce_peso",[]);
+let a=ler("ce_agua_dia",{data:hoje(),total:0});aguaHoje=a.data===hoje()?Number(a.total)||0:0;
+let r=ler("ce_refeicoes_dia",{data:hoje(),itens:[]});refeicoesHoje=r.data===hoje()?r.itens:[];
+atualizarAgua();montarDias();montarRefeicoes();atualizarProgresso();montarDiasDieta();
 }
 function editarPerfil(){
- $("cadastro").classList.remove("hidden");$("app").classList.add("hidden");
- $("nome").value=perfil.nome;$("idade").value=perfil.idade;$("sexo").value=perfil.sexo;
- $("objetivo").value=perfil.objetivo;$("peso").value=perfil.peso;$("altura").value=perfil.altura;
- $("pesoMeta").value=perfil.pesoMeta||"";$("local").value=perfil.local;
+$("cadastro").classList.remove("hidden");$("app").classList.add("hidden");
+$("nome").value=perfil.nome;$("idade").value=perfil.idade;$("sexo").value=perfil.sexo;
+$("objetivo").value=perfil.objetivo;$("peso").value=perfil.peso;$("altura").value=perfil.altura;
+$("pesoMeta").value=perfil.pesoMeta||"";$("local").value=perfil.local;
 }
 function abrirAba(id){
- document.querySelectorAll(".tabcontent").forEach(x=>x.classList.remove("active"));
- $(id).classList.add("active");
+document.querySelectorAll(".tabcontent").forEach(x=>x.classList.remove("active"));
+$(id).classList.add("active");
+if(id==="dieta")mostrarDiaDieta(diaDieta);
 }
-function recomendacao(d){
- return [["Peito","Tríceps"],["Costas","Bíceps"],["Pernas","Panturrilhas"],["Ombros","Abdômen"],["Glúteos","Abdômen"]][d];
-}
+function recomendacao(d){return [["Peito","Tríceps"],["Costas","Bíceps"],["Pernas","Panturrilhas"],["Ombros","Abdômen"],["Glúteos","Abdômen"]][d]}
 function montarDias(){
- $("dias").innerHTML="";
- dias.forEach((d,i)=>{
- let b=document.createElement("button");b.textContent=d;b.className=i===diaAtual?"active":"secondary";
- b.onclick=()=>{diaAtual=i;montarDias()};
- $("dias").appendChild(b);
- });
- montarGrupos();
+$("dias").innerHTML="";
+dias.forEach((d,i)=>{
+let b=document.createElement("button");b.textContent=d;b.className=i===diaAtual?"active":"secondary";
+b.onclick=()=>{diaAtual=i;montarDias()};
+$("dias").appendChild(b);
+});
+montarGrupos();
 }
 function montarGrupos(){
- $("diaTitulo").textContent=dias[diaAtual]+"-feira";
- $("grupos").innerHTML="";
- let escolhidos=selecoes[diaAtual]||recomendacao(diaAtual);
- gruposMusculares.forEach(g=>{
- let l=document.createElement("label"),c=document.createElement("input");
- c.type="checkbox";c.checked=escolhidos.includes(g);
- c.onchange=()=>{
- let atual=selecoes[diaAtual]||recomendacao(diaAtual);
- if(c.checked){if(!atual.includes(g))atual.push(g)}
- else{atual=atual.filter(x=>x!==g)}
- selecoes[diaAtual]=atual;
- };
- l.append(c,document.createTextNode(g));$("grupos").appendChild(l);
- });
+$("diaTitulo").textContent=dias[diaAtual]+"-feira";
+$("grupos").innerHTML="";
+let escolhidos=selecoes[diaAtual]||recomendacao(diaAtual);
+gruposMusculares.forEach(g=>{
+let l=document.createElement("label"),c=document.createElement("input");
+c.type="checkbox";c.checked=escolhidos.includes(g);
+c.onchange=()=>{
+let atual=selecoes[diaAtual]||recomendacao(diaAtual);
+if(c.checked){if(!atual.includes(g))atual.push(g)}else{atual=atual.filter(x=>x!==g)}
+selecoes[diaAtual]=atual;
+};
+l.append(c,document.createTextNode(g));$("grupos").appendChild(l);
+});
 }
 
 async function carregarRepDB(){
- if(dadosRepDB)return dadosRepDB;
- if(carregamentoRepDB)return carregamentoRepDB;
- carregamentoRepDB=fetch("https://raw.githubusercontent.com/RepDB/exercise-dataset/main/exercises.json")
- .then(r=>{if(!r.ok)throw new Error("Não foi possível acessar a biblioteca");return r.json()})
- .then(j=>{dadosRepDB=Array.isArray(j.exercises)?j.exercises:[];return dadosRepDB})
- .catch(e=>{console.warn("Biblioteca de demonstrações indisponível:",e);return null});
- return carregamentoRepDB;
+if(dadosRepDB)return dadosRepDB;if(carregamentoRepDB)return carregamentoRepDB;
+carregamentoRepDB=fetch("https://raw.githubusercontent.com/RepDB/exercise-dataset/main/exercises.json")
+.then(r=>{if(!r.ok)throw new Error("Não foi possível acessar a biblioteca");return r.json()})
+.then(j=>{dadosRepDB=Array.isArray(j.exercises)?j.exercises:[];return dadosRepDB})
+.catch(e=>{console.warn("Biblioteca de demonstrações indisponível:",e);return null});
+return carregamentoRepDB;
 }
-function normalizarTexto(s){
- return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
-}
+function normalizarTexto(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim()}
 function encontrarDemo(nome,lista){
- const candidatos=aliasesDemo[nome];
- if(!candidatos||!lista)return null;
- const nomes=candidatos.map(normalizarTexto);
- return lista.find(ex=>nomes.includes(normalizarTexto(ex.name_en)))||null;
+const candidatos=aliasesDemo[nome];if(!candidatos||!lista)return null;
+const nomes=candidatos.map(normalizarTexto);
+return lista.find(ex=>nomes.includes(normalizarTexto(ex.name_en)))||null;
 }
 function urlImagem(caminho){
- if(!caminho)return "";
- return "https://raw.githubusercontent.com/RepDB/exercise-dataset/main/"+caminho.replace(/^\/+/,"");
+if(!caminho)return "";
+return "https://raw.githubusercontent.com/RepDB/exercise-dataset/main/"+caminho.replace(/^\/+/,"");
 }
 function criarFigura(url,legenda,container,nome){
- let fig=document.createElement("figure");
- let img=document.createElement("img");
- img.alt="Demonstração ilustrativa: "+nome+" — "+legenda;
- img.loading="lazy";
- img.src=url;
- img.onerror=()=>{fig.remove()};
- let cap=document.createElement("figcaption");cap.textContent=legenda;
- fig.append(img,cap);container.appendChild(fig);
+let fig=document.createElement("figure"),img=document.createElement("img");
+img.alt="Demonstração ilustrativa: "+nome+" — "+legenda;img.loading="lazy";img.src=url;img.onerror=()=>fig.remove();
+let cap=document.createElement("figcaption");cap.textContent=legenda;
+fig.append(img,cap);container.appendChild(fig);
 }
 async function mostrarDemo(nome,area,status){
- status.textContent="Procurando demonstração ilustrativa...";
- let lista=await carregarRepDB();
- if(!area.isConnected)return;
- area.innerHTML="";
- if(!lista){
- status.textContent="Não foi possível carregar as ilustrações. Verifique sua conexão e atualize a página.";
- return;
- }
- const ex=encontrarDemo(nome,lista);
- if(!ex){
- status.textContent="Ainda não temos uma ilustração confirmada para este exercício. Não foi exibida uma imagem de outro movimento.";
- return;
- }
- const flat=ex.images&&ex.images.flat?ex.images.flat:{};
- const imagens=[];
- if(flat.start)imagens.push({url:flat.start,label:"Posição inicial"});
- if(flat.peak)imagens.push({url:flat.peak,label:"Posição final"});
- if(!flat.start&&!flat.peak&&flat.main)imagens.push({url:flat.main,label:"Posição do exercício"});
- if(!imagens.length){
- status.textContent="A biblioteca não possui imagem disponível para este exercício.";
- return;
- }
- imagens.forEach(x=>criarFigura(urlImagem(x.url),x.label,area,nome));
- status.textContent="";
+status.textContent="Procurando demonstração ilustrativa...";
+let lista=await carregarRepDB();if(!area.isConnected)return;area.innerHTML="";
+if(!lista){status.textContent="Não foi possível carregar as ilustrações. Verifique sua conexão e atualize a página.";return}
+const ex=encontrarDemo(nome,lista);
+if(!ex){status.textContent="Ainda não temos uma ilustração confirmada para este exercício.";return}
+const flat=ex.images&&ex.images.flat?ex.images.flat:{},imagens=[];
+if(flat.start)imagens.push({url:flat.start,label:"Posição inicial"});
+if(flat.peak)imagens.push({url:flat.peak,label:"Posição final"});
+if(!flat.start&&!flat.peak&&flat.main)imagens.push({url:flat.main,label:"Posição do exercício"});
+if(!imagens.length){status.textContent="A biblioteca não possui imagem disponível para este exercício.";return}
+imagens.forEach(x=>criarFigura(urlImagem(x.url),x.label,area,nome));
+status.textContent="";
 }
 function gerarTreino(){
- try{
- let escolhidos=selecoes[diaAtual]||recomendacao(diaAtual);
- escolhidos=escolhidos.filter(g=>biblioteca[g]);
- if(!escolhidos.length){alert("Marque pelo menos um grupo muscular.");return}
- let local=normalizarLocal(perfil&&perfil.local);
- let lista=$("listaExercicios");lista.innerHTML="";
- let total=0;
- escolhidos.forEach(grupo=>{
- let h=document.createElement("h2");h.textContent=grupo;lista.appendChild(h);
- let exercicios=biblioteca[grupo][local]||biblioteca[grupo].basica;
- exercicios.forEach(nome=>{
- total++;
- let div=document.createElement("div");div.className="exercise";
- let titulo=document.createElement("h3");titulo.textContent=nome;
- let info=document.createElement("p");info.className="muted";info.textContent="Sugestão inicial: 3 séries de 10 a 12 repetições.";
- let serie=document.createElement("div");serie.className="series";
- for(let n=1;n<=3;n++){
- let l=document.createElement("label"),c=document.createElement("input");
- c.type="checkbox";l.append(c,document.createTextNode(" Série "+n));serie.appendChild(l);
- }
- let carga=document.createElement("input");carga.type="number";carga.step=".5";carga.placeholder="Carga utilizada (kg), se aplicável";
- let demo=document.createElement("div");demo.className="demo";
- let status=document.createElement("p");status.className="demo-status";status.textContent="Aguardando demonstração...";
- let imagens=document.createElement("div");imagens.className="demo-images";
- demo.append(status,imagens);
- div.append(titulo,info,serie,carga,demo);lista.appendChild(div);
- mostrarDemo(nome,imagens,status);
- });
- });
- if(total===0)lista.textContent="Não foi possível localizar exercícios para a seleção.";
- else lista.scrollIntoView({behavior:"smooth",block:"start"});
- }catch(erro){console.error(erro);alert("Ocorreu um erro ao gerar o treino. Atualize a página e tente novamente.");}
+try{
+let escolhidos=selecoes[diaAtual]||recomendacao(diaAtual);
+escolhidos=escolhidos.filter(g=>biblioteca[g]);
+if(!escolhidos.length){alert("Marque pelo menos um grupo muscular.");return}
+let local=normalizarLocal(perfil&&perfil.local),lista=$("listaExercicios");lista.innerHTML="";
+let total=0;
+escolhidos.forEach(grupo=>{
+let h=document.createElement("h2");h.textContent=grupo;lista.appendChild(h);
+let exercicios=biblioteca[grupo][local]||biblioteca[grupo].basica;
+exercicios.forEach(nome=>{
+total++;
+let div=document.createElement("div");div.className="exercise";
+let titulo=document.createElement("h3");titulo.textContent=nome;
+let info=document.createElement("p");info.className="muted";info.textContent="Sugestão inicial: 3 séries de 10 a 12 repetições.";
+let serie=document.createElement("div");serie.className="series";
+for(let n=1;n<=3;n++){let l=document.createElement("label"),c=document.createElement("input");c.type="checkbox";l.append(c,document.createTextNode(" Série "+n));serie.appendChild(l)}
+let carga=document.createElement("input");carga.type="number";carga.step=".5";carga.placeholder="Carga utilizada (kg), se aplicável";
+let demo=document.createElement("div");demo.className="demo";
+let status=document.createElement("p");status.className="demo-status";status.textContent="Aguardando demonstração...";
+let imagens=document.createElement("div");imagens.className="demo-images";
+demo.append(status,imagens);div.append(titulo,info,serie,carga,demo);lista.appendChild(div);
+mostrarDemo(nome,imagens,status);
+});
+});
+if(total===0)lista.textContent="Não foi possível localizar exercícios para a seleção.";
+else lista.scrollIntoView({behavior:"smooth",block:"start"});
+}catch(erro){console.error(erro);alert("Ocorreu um erro ao gerar o treino. Atualize a página e tente novamente.")}
 }
+
+/* CARDÁPIO SEMANAL */
+const cardapios=[
+{dia:"Segunda-feira",cafe:"Ovos mexidos, pão e uma fruta.",lanche:"Banana ou outra fruta da estação.",almoco:"Arroz, feijão, frango grelhado e salada.",tarde:"Iogurte natural com aveia.",jantar:"Omelete com legumes e arroz.",ceia:"Leite ou fruta, se sentir fome."},
+{dia:"Terça-feira",cafe:"Pão com ovo e mamão.",lanche:"Uma fruta e amendoim.",almoco:"Arroz, feijão, carne moída e legumes.",tarde:"Iogurte com banana.",jantar:"Frango desfiado, batata e salada.",ceia:"Iogurte natural, se desejar."},
+{dia:"Quarta-feira",cafe:"Aveia com leite e banana.",lanche:"Maçã ou fruta da estação.",almoco:"Arroz, feijão, ovos e salada.",tarde:"Pão com queijo.",jantar:"Peixe ou frango, arroz e legumes.",ceia:"Uma fruta, se sentir fome."},
+{dia:"Quinta-feira",cafe:"Pão integral com ovos e fruta.",lanche:"Banana com aveia.",almoco:"Arroz, feijão, frango e abóbora.",tarde:"Iogurte natural.",jantar:"Omelete com batata e salada.",ceia:"Leite, se desejar."},
+{dia:"Sexta-feira",cafe:"Cuscuz com ovos e fruta.",lanche:"Uma fruta da estação.",almoco:"Arroz, feijão, carne e salada.",tarde:"Vitamina de banana com leite.",jantar:"Frango desfiado com legumes e arroz.",ceia:"Iogurte, se sentir fome."},
+{dia:"Sábado",cafe:"Pão com queijo e fruta.",lanche:"Mamão ou banana.",almoco:"Arroz, feijão, frango e verduras.",tarde:"Ovos cozidos e fruta.",jantar:"Cuscuz com ovos e legumes.",ceia:"Leite ou fruta, se desejar."},
+{dia:"Domingo",cafe:"Ovos, pão e fruta.",lanche:"Fruta com aveia.",almoco:"Arroz, feijão, carne ou frango e salada.",tarde:"Iogurte ou vitamina de fruta.",jantar:"Sopa de legumes com frango.",ceia:"Uma fruta, se sentir fome."}
+];
+function textoObjetivo(){
+if(perfil.objetivo==="emagrecer")return "Objetivo selecionado: emagrecer. Prefira refeições variadas, inclua vegetais e evite dietas muito restritivas.";
+if(perfil.objetivo==="definir")return "Objetivo selecionado: definição. Combine alimentação variada, fontes de proteína e treino adequado.";
+return "Objetivo selecionado: ganhar massa muscular. Inclua fontes de proteína e energia nas refeições e mantenha regularidade.";
+}
+function montarDiasDieta(){
+$("diasDieta").innerHTML="";
+diasCompletos.forEach((d,i)=>{
+let b=document.createElement("button");b.textContent=d.replace("-feira","");b.className=i===diaDieta?"active":"secondary";
+b.onclick=()=>{diaDieta=i;montarDiasDieta();mostrarDiaDieta(i)};
+$("diasDieta").appendChild(b);
+});
+mostrarDiaDieta(diaDieta);
+}
+function mostrarDiaDieta(i){
+diaDieta=i;
+$("tituloDiaDieta").textContent=diasCompletos[i];
+$("objetivoDieta").textContent=textoObjetivo();
+let dados=cardapios[i],marcados=refeicoesMarcadas[i]||[];
+let itens=[
+["Café da manhã",dados.cafe],
+["Lanche da manhã",dados.lanche],
+["Almoço",dados.almoco],
+["Lanche da tarde",dados.tarde],
+["Jantar",dados.jantar],
+["Ceia",dados.ceia]
+];
+$("cardapioDia").innerHTML="";
+itens.forEach((item,n)=>{
+let div=document.createElement("div");div.className="meal-card";
+let h=document.createElement("h3");h.textContent=item[0];
+let p=document.createElement("p");p.textContent=item[1];
+let l=document.createElement("label"),c=document.createElement("input");
+c.type="checkbox";c.checked=marcados.includes(n);
+c.onchange=()=>{
+let lista=refeicoesMarcadas[i]||[];
+if(c.checked){if(!lista.includes(n))lista.push(n)}
+else{lista=lista.filter(x=>x!==n)}
+refeicoesMarcadas[i]=lista;gravar("ce_refeicoes_semana",refeicoesMarcadas);
+};
+l.append(c,document.createTextNode(" Marcar refeição como realizada"));
+div.append(h,p,l);$("cardapioDia").appendChild(div);
+});
+let pre=$("prePosTreino");
+pre.innerHTML="<div class='meal-card'><h3>Antes do treino</h3><p>Uma opção simples é banana com aveia, pão com ovo ou iogurte com fruta. Escolha algo que seja bem tolerado por você.</p></div><div class='meal-card'><h3>Depois do treino</h3><p>Uma refeição com proteína e carboidrato, como arroz com feijão e frango, ovos com pão ou iogurte com fruta.</p></div><p class='muted'>As opções variam conforme horário, preferência, rotina e necessidades individuais.</p>";
+}
+
 function montarRefeicoes(){
- let nomes=["Café da manhã","Lanche da manhã","Almoço","Lanche da tarde","Jantar","Ceia"];
- $("refeicoes").innerHTML="";
- nomes.forEach(nome=>{
- let l=document.createElement("label");l.className="meal";
- let c=document.createElement("input");c.type="checkbox";c.checked=refeicoesHoje.includes(nome);
- c.onchange=()=>{if(c.checked)refeicoesHoje.push(nome);else refeicoesHoje=refeicoesHoje.filter(x=>x!==nome);gravar("ce_refeicoes_dia",{data:hoje(),itens:refeicoesHoje})};
- l.append(c,document.createTextNode(" "+nome));$("refeicoes").appendChild(l);
- });
+let nomes=["Café da manhã","Lanche da manhã","Almoço","Lanche da tarde","Jantar","Ceia"];
+$("refeicoes").innerHTML="";
+nomes.forEach(nome=>{
+let l=document.createElement("label");l.className="meal";
+let c=document.createElement("input");c.type="checkbox";c.checked=refeicoesHoje.includes(nome);
+c.onchange=()=>{if(c.checked)refeicoesHoje.push(nome);else refeicoesHoje=refeicoesHoje.filter(x=>x!==nome);gravar("ce_refeicoes_dia",{data:hoje(),itens:refeicoesHoje})};
+l.append(c,document.createTextNode(" "+nome));$("refeicoes").appendChild(l);
+});
 }
 function adicionarAgua(ml){aguaHoje+=ml;gravar("ce_agua_dia",{data:hoje(),total:aguaHoje});atualizarAgua()}
 function zerarAgua(){aguaHoje=0;gravar("ce_agua_dia",{data:hoje(),total:0});atualizarAgua()}
-function atualizarAgua(){
- $("metaAgua").textContent=Math.round(perfil.peso*35);
- $("totalAgua").textContent=aguaHoje;
-}
+function atualizarAgua(){$("metaAgua").textContent=Math.round(perfil.peso*35);$("totalAgua").textContent=aguaHoje}
 function registrarPeso(){
- let p=Number($("novoPeso").value);
- if(!p){alert("Digite um peso válido.");return}
- historicoPeso.push({data:hoje(),peso:p});gravar("ce_peso",historicoPeso);
- $("novoPeso").value="";atualizarProgresso();
+let p=Number($("novoPeso").value);if(!p){alert("Digite um peso válido.");return}
+historicoPeso.push({data:hoje(),peso:p});gravar("ce_peso",historicoPeso);
+$("novoPeso").value="";atualizarProgresso();
 }
 function atualizarProgresso(){
- let primeiro=historicoPeso.length?historicoPeso[0].peso:perfil.peso;
- let ultimo=historicoPeso.length?historicoPeso[historicoPeso.length-1].peso:perfil.peso;
- $("pesoInicial").textContent=primeiro+" kg";$("pesoAtual").textContent=ultimo+" kg";
- $("historico").innerHTML="<h3>Registros de peso</h3>";
- historicoPeso.slice().reverse().forEach(x=>{
- let p=document.createElement("p");p.textContent=x.data+" — "+x.peso+" kg";$("historico").appendChild(p);
- });
+let primeiro=historicoPeso.length?historicoPeso[0].peso:perfil.peso;
+let ultimo=historicoPeso.length?historicoPeso[historicoPeso.length-1].peso:perfil.peso;
+$("pesoInicial").textContent=primeiro+" kg";$("pesoAtual").textContent=ultimo+" kg";
+$("historico").innerHTML="<h3>Registros de peso</h3>";
+historicoPeso.slice().reverse().forEach(x=>{let p=document.createElement("p");p.textContent=x.data+" — "+x.peso+" kg";$("historico").appendChild(p)});
 }
 iniciarApp();
 </script>
