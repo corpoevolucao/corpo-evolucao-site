@@ -134,15 +134,15 @@ const gruposMusculares=["Peito","Costas","Bíceps","Tríceps","Pernas","Glúteos
 const biblioteca={
 Peito:{
 basica:["Supino reto com barra","Supino inclinado com halteres","Supino declinado com barra","Crucifixo com halteres","Crossover na polia","Flexão de braços"],
-moderna:["Chest Press","Supino convergente articulado","Peck Deck","Supino inclinado articulado","Crossover ajustável","Chest Press unilateral"],
+moderna:["Supino na máquina","Supino convergente articulado","Voador na máquina","Supino inclinado articulado","Crossover ajustável","Supino unilateral na máquina"],
 casa:["Flexão de braços","Flexão inclinada","Flexão com joelhos apoiados","Flexão com pegada fechada"]},
 Costas:{
-basica:["Puxada frontal na polia","Remada baixa na polia","Remada curvada com barra","Remada unilateral com halter","Pulldown"],
-moderna:["Remada articulada","Puxada convergente","Remada iso-lateral","High Row","Remada com apoio peitoral"],
-casa:["Remada com mochila","Remada unilateral com mochila","Superman","Bird Dog"]},
+basica:["Puxada frontal na polia","Remada baixa na polia","Remada curvada com barra","Remada unilateral com halter","Pullover na polia"],
+moderna:["Remada articulada","Puxada convergente","Remada iso-lateral","Remada alta articulada","Remada com apoio peitoral"],
+casa:["Remada com mochila","Remada unilateral com mochila","Extensão de costas no solo","Extensão alternada de braço e perna"]},
 Bíceps:{
 basica:["Rosca direta com barra","Rosca alternada com halteres","Rosca martelo","Rosca concentrada","Rosca na polia"],
-moderna:["Rosca Scott máquina","Rosca articulada","Rosca na polia baixa","Rosca unilateral na máquina"],
+moderna:["Rosca Scott na máquina","Rosca articulada","Rosca na polia baixa","Rosca unilateral na máquina"],
 casa:["Rosca com mochila","Rosca com garrafas","Rosca martelo com garrafas"]},
 Tríceps:{
 basica:["Tríceps na corda","Tríceps testa com barra","Tríceps francês com halter","Tríceps coice","Supino fechado"],
@@ -150,28 +150,27 @@ moderna:["Máquina de tríceps","Extensão de tríceps articulada","Tríceps na 
 casa:["Flexão fechada adaptada","Tríceps francês com mochila","Extensão com garrafa"]},
 Pernas:{
 basica:["Agachamento livre","Leg Press 45°","Cadeira extensora","Mesa flexora","Agachamento no Smith","Afundo com halteres","Stiff com halteres"],
-moderna:["Hack Squat","Agachamento pendular","Leg Press articulado","Cadeira extensora unilateral","Flexora sentada","Flexora deitada"],
+moderna:["Agachamento no hack","Agachamento pendular","Leg Press articulado","Cadeira extensora unilateral","Flexora sentada","Flexora deitada"],
 casa:["Agachamento livre","Afundo","Agachamento sumô","Agachamento com mochila","Sentar e levantar da cadeira"]},
 Glúteos:{
 basica:["Elevação pélvica com barra","Cadeira abdutora","Coice na polia","Abdução de quadril na polia","Afundo"],
-moderna:["Hip Thrust máquina","Glute Drive","Máquina de glúteo articulada","Cadeira abdutora","Coice na máquina"],
+moderna:["Elevação pélvica na máquina","Máquina de elevação pélvica","Máquina de glúteos articulada","Cadeira abdutora","Coice na máquina"],
 casa:["Ponte de glúteos","Elevação pélvica unilateral","Agachamento sumô","Coice de glúteo no solo","Abdução de quadril deitado"]},
 Ombros:{
 basica:["Desenvolvimento com halteres","Desenvolvimento com barra","Elevação lateral","Elevação frontal","Crucifixo inverso"],
-moderna:["Desenvolvimento convergente","Elevação lateral máquina","Máquina posterior de ombro","Desenvolvimento articulado"],
+moderna:["Desenvolvimento convergente","Elevação lateral na máquina","Máquina posterior de ombro","Desenvolvimento articulado"],
 casa:["Elevação lateral com garrafas","Desenvolvimento com garrafas leves","Elevação frontal com garrafas"]},
 Abdômen:{
 basica:["Abdominal curto","Prancha","Elevação de pernas","Abdominal na polia","Abdominal infra"],
-moderna:["Abdominal máquina","Rotação de tronco na máquina","Prancha com apoio","Abdominal articulado"],
-casa:["Dead Bug","Prancha","Abdominal curto","Elevação de joelhos","Bird Dog"]},
+moderna:["Abdominal na máquina","Rotação de tronco na máquina","Prancha com apoio","Abdominal articulado"],
+casa:["Abdominal alternado deitado","Prancha","Abdominal curto","Elevação de joelhos","Extensão alternada de braço e perna"]},
 Panturrilhas:{
 basica:["Panturrilha em pé","Panturrilha sentada","Panturrilha no Leg Press"],
-moderna:["Panturrilha máquina em pé","Panturrilha sentada máquina","Panturrilha no Leg Press"],
+moderna:["Panturrilha na máquina em pé","Panturrilha sentada na máquina","Panturrilha no Leg Press"],
 casa:["Elevação de panturrilha em pé","Elevação unilateral de panturrilha","Elevação de panturrilha em degrau"]}
 };
 
-/* Correspondências revisadas: só exibe imagem quando o nome do movimento
-   da biblioteca corresponde a uma variação conhecida do exercício. */
+/* Nomes em português associados aos nomes originais da biblioteca de imagens. */
 const aliasesDemo={
 "Supino reto com barra":["barbell bench press"],
 "Supino inclinado com halteres":["incline dumbbell bench press","incline dumbbell press"],
@@ -179,13 +178,13 @@ const aliasesDemo={
 "Crucifixo com halteres":["dumbbell fly"],
 "Crossover na polia":["cable crossover","cable chest fly"],
 "Flexão de braços":["push up","push-up"],
-"Chest Press":["chest press machine","machine chest press"],
-"Peck Deck":["pec deck","machine chest fly"],
+"Supino na máquina":["chest press machine","machine chest press"],
+"Voador na máquina":["pec deck","machine chest fly"],
 "Puxada frontal na polia":["lat pulldown","wide grip lat pulldown"],
 "Remada baixa na polia":["seated cable row","cable row"],
 "Remada curvada com barra":["barbell bent over row","bent over barbell row"],
 "Remada unilateral com halter":["single arm dumbbell row","one arm dumbbell row"],
-"Pulldown":["straight arm pulldown"],
+"Pullover na polia":["straight arm pulldown"],
 "Rosca direta com barra":["barbell curl","standing barbell curl"],
 "Rosca alternada com halteres":["alternating dumbbell curl"],
 "Rosca martelo":["hammer curl"],
@@ -219,9 +218,9 @@ const aliasesDemo={
 "Panturrilha em pé":["standing calf raise"],
 "Panturrilha sentada":["seated calf raise"],
 "Panturrilha no Leg Press":["leg press calf raise"],
-"Superman":["superman exercise"],
-"Bird Dog":["bird dog"],
-"Dead Bug":["dead bug"],
+"Extensão de costas no solo":["superman exercise"],
+"Extensão alternada de braço e perna":["bird dog"],
+"Abdominal alternado deitado":["dead bug"],
 "Ponte de glúteos":["glute bridge"],
 "Elevação pélvica unilateral":["single leg glute bridge","single leg hip thrust"],
 "Agachamento sumô":["sumo squat"],
@@ -230,12 +229,11 @@ const aliasesDemo={
 };
 
 let perfil=null,diaAtual=0,selecoes={},historicoPeso=[],aguaHoje=0,refeicoesHoje=[];
-let dadosRepDB=null;
-let carregamentoRepDB=null;
+let dadosRepDB=null,carregamentoRepDB=null;
 
 function ler(k,p){try{let v=localStorage.getItem(k);return v===null?p:JSON.parse(v)}catch(e){return p}}
 function gravar(k,v){localStorage.setItem(k,JSON.stringify(v))}
-function hoje(){return new Date().toLocaleDateString("en-CA")}
+function hoje(){let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 
 function normalizarLocal(valor){
  let s=String(valor||"basica").toLowerCase();
@@ -317,7 +315,7 @@ function montarGrupos(){
  });
 }
 
-/* Carrega o catálogo público. Se a conexão falhar, o treino continua funcionando. */
+/* Busca as ilustrações na biblioteca pública. */
 async function carregarRepDB(){
  if(dadosRepDB)return dadosRepDB;
  if(carregamentoRepDB)return carregamentoRepDB;
@@ -340,10 +338,10 @@ function urlImagem(caminho){
  if(!caminho)return "";
  return "https://raw.githubusercontent.com/RepDB/exercise-dataset/main/"+caminho.replace(/^\/+/,"");
 }
-function criarFigura(url,legenda,container){
+function criarFigura(url,legenda,container,nome){
  let fig=document.createElement("figure");
  let img=document.createElement("img");
- img.alt="Ilustração educativa: "+legenda;
+ img.alt="Demonstração ilustrativa: "+nome+" — "+legenda;
  img.loading="lazy";
  img.src=url;
  img.onerror=()=>{fig.remove()};
@@ -351,7 +349,7 @@ function criarFigura(url,legenda,container){
  fig.append(img,cap);container.appendChild(fig);
 }
 async function mostrarDemo(nome,area,status){
- status.textContent="Procurando ilustração correspondente...";
+ status.textContent="Procurando demonstração ilustrativa...";
  let lista=await carregarRepDB();
  if(!area.isConnected)return;
  area.innerHTML="";
@@ -373,8 +371,10 @@ async function mostrarDemo(nome,area,status){
  status.textContent="A biblioteca não possui imagem disponível para este exercício.";
  return;
  }
- imagens.forEach(x=>criarFigura(urlImagem(x.url),x.label,area));
- status.textContent="Ilustração educativa: "+ex.name_en+". As imagens mostram posições do movimento, não um vídeo real.";
+ imagens.forEach(x=>criarFigura(urlImagem(x.url),x.label,area,nome));
+ status.textContent=imagens.length>1
+ ? "Demonstração ilustrativa: "+nome+". As imagens mostram a posição inicial e a posição final do exercício."
+ : "Demonstração ilustrativa: "+nome+". A imagem mostra uma posição do exercício.";
 }
 function gerarTreino(){
  try{
