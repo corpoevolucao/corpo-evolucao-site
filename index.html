@@ -195,7 +195,7 @@ footer a{color:var(--gold)}
 
 <footer>
 <p>As demonstrações são ilustrações educativas. Procure orientação profissional para aprender a execução correta.</p>
-<p><a href="https://repdb.co" target="_blank" rel="nofollow noopener">Exercise data by RepDB (repdb.co)</a></p>
+<p><a href="https://repdb.co" target="_blank" rel="nofollow noopener">Dados e demonstrações de exercícios por RepDB (repdb.co)</a></p>
 </footer>
 
 <script>
@@ -367,7 +367,7 @@ return carregamentoRepDB;
 function normalizarTexto(s){
 return String(s||"").toLowerCase()
 .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
-.replace(/[^a-z0-9]+/g," ").trim();
+.replace(/[^a-z0-9]+/g," ").trim()
 }
 function listaMusculos(ex){
 let p=ex.primary_muscles||[];
@@ -392,7 +392,7 @@ return alvos.some(a=>musculos.includes(normalizarTexto(a)));
 }
 function temImagem(ex){
 let f=ex.images&&ex.images.flat;
-return !!(f&&(f.start||f.main));
+return !!(f&&(f.start||f.main||f.peak));
 }
 function urlImagem(caminho){
 if(!caminho)return "";
@@ -401,7 +401,7 @@ return "https://raw.githubusercontent.com/RepDB/exercise-dataset/main/"+
 caminho.replace(/^\/+/,"");
 }
 
-/* Traduções dos nomes mais comuns */
+/* Dicionário de nomes em português */
 const nomesPT={
 "barbell bench press":"Supino reto com barra",
 "bench press":"Supino reto",
@@ -416,7 +416,7 @@ const nomesPT={
 "chest press machine":"Supino na máquina",
 "pec deck":"Voador na máquina",
 "push up":"Flexão de braços",
-"push-up":"Flexão de braços",
+"push up on knees":"Flexão de braços com joelhos apoiados",
 "barbell bent over row":"Remada curvada com barra",
 "bent over barbell row":"Remada curvada com barra",
 "seated cable row":"Remada baixa na polia",
@@ -425,14 +425,17 @@ const nomesPT={
 "one arm dumbbell row":"Remada unilateral com halter",
 "lat pulldown":"Puxada frontal na polia",
 "wide grip lat pulldown":"Puxada frontal com pegada aberta",
+"close grip lat pulldown":"Puxada frontal com pegada fechada",
 "pull up":"Barra fixa",
-"pull-up":"Barra fixa",
 "chin up":"Barra fixa com pegada supinada",
 "barbell curl":"Rosca direta com barra",
 "standing barbell curl":"Rosca direta com barra",
 "alternating dumbbell curl":"Rosca alternada com halteres",
+"alternate dumbbell curl":"Rosca alternada com halteres",
+"dumbbell alternate biceps curl":"Rosca alternada com halteres",
 "dumbbell curl":"Rosca com halteres",
 "hammer curl":"Rosca martelo",
+"dumbbell hammer curl":"Rosca martelo com halteres",
 "concentration curl":"Rosca concentrada",
 "preacher curl":"Rosca Scott",
 "cable curl":"Rosca na polia",
@@ -442,6 +445,7 @@ const nomesPT={
 "dumbbell overhead triceps extension":"Tríceps francês com halter",
 "triceps rope pushdown":"Tríceps na corda",
 "rope triceps pushdown":"Tríceps na corda",
+"triceps pushdown":"Tríceps na polia",
 "dumbbell triceps kickback":"Tríceps coice",
 "close grip bench press":"Supino com pegada fechada",
 "barbell squat":"Agachamento com barra",
@@ -450,6 +454,7 @@ const nomesPT={
 "leg press":"Leg press",
 "leg extension":"Cadeira extensora",
 "lying leg curl":"Mesa flexora",
+"seated leg curl":"Cadeira flexora",
 "leg curl":"Flexão de pernas na máquina",
 "smith machine squat":"Agachamento no Smith",
 "dumbbell lunge":"Afundo com halteres",
@@ -489,82 +494,101 @@ const nomesPT={
 "superman":"Extensão de costas no solo",
 "bird dog":"Extensão alternada de braço e perna",
 "dead bug":"Abdominal morto",
-"side lying hip abduction":"Abdução de quadril deitado"
+"side lying hip abduction":"Abdução de quadril deitado",
+"cable fly":"Crucifixo na polia",
+"low cable crossover":"Crossover de baixo para cima na polia",
+"high cable crossover":"Crossover de cima para baixo na polia",
+"incline dumbbell fly":"Crucifixo inclinado com halteres",
+"decline dumbbell fly":"Crucifixo declinado com halteres",
+"chest dip":"Mergulho para peito",
+"parallel bar dip":"Mergulho nas barras paralelas",
+"t bar row":"Remada cavalinho",
+"t bar rowing":"Remada cavalinho",
+"chest supported row":"Remada com apoio no peito",
+"machine row":"Remada na máquina",
+"straight arm pulldown":"Puxada com braços estendidos",
+"straight arm cable pulldown":"Puxada de braços estendidos na polia",
+"barbell shrug":"Encolhimento com barra",
+"dumbbell shrug":"Encolhimento com halteres",
+"reverse grip barbell curl":"Rosca inversa com barra",
+"ez bar curl":"Rosca direta com barra W",
+"ez bar preacher curl":"Rosca Scott com barra W",
+"incline dumbbell curl":"Rosca inclinada com halteres",
+"spider curl":"Rosca aranha",
+"zottman curl":"Rosca Zottman",
+"overhead cable triceps extension":"Tríceps francês na polia",
+"cable overhead triceps extension":"Tríceps francês na polia",
+"single arm cable pushdown":"Tríceps unilateral na polia",
+"bench dip":"Mergulho no banco",
+"triceps dip":"Mergulho para tríceps",
+"diamond push up":"Flexão de braços fechada",
+"front squat":"Agachamento frontal",
+"goblet squat":"Agachamento goblet",
+"bulgarian split squat":"Agachamento búlgaro",
+"split squat":"Agachamento dividido",
+"hack squat":"Agachamento no hack",
+"leg press calf raise":"Panturrilha no leg press",
+"standing leg curl":"Flexão de pernas em pé",
+"seated leg extension":"Cadeira extensora",
+"good morning":"Bom dia com barra",
+"stiff leg deadlift":"Levantamento terra com pernas estendidas",
+"sumo deadlift":"Levantamento terra sumô",
+"cable pull through":"Extensão de quadril na polia",
+"cable kickback":"Coice de glúteo na polia",
+"fire hydrant":"Abdução de quadril em quatro apoios",
+"donkey calf raise":"Panturrilha no aparelho",
+"calf raise":"Elevação de panturrilhas",
+"standing dumbbell calf raise":"Panturrilha em pé com halteres",
+"arnold press":"Desenvolvimento Arnold",
+"machine shoulder press":"Desenvolvimento na máquina",
+"shoulder press":"Desenvolvimento de ombros",
+"cable lateral raise":"Elevação lateral na polia",
+"cable front raise":"Elevação frontal na polia",
+"face pull":"Puxada para o rosto na polia",
+"reverse pec deck":"Crucifixo inverso na máquina",
+"upright row":"Remada alta",
+"barbell front raise":"Elevação frontal com barra",
+"russian twist":"Abdominal russo",
+"bicycle crunch":"Abdominal bicicleta",
+"reverse crunch":"Abdominal reverso",
+"sit up":"Abdominal completo",
+"sit-up":"Abdominal completo",
+"mountain climber":"Escalador",
+"russian twist":"Abdominal russo",
+"side plank":"Prancha lateral",
+"heel touch":"Abdominal tocando os calcanhares",
+"hanging leg raise":"Elevação de pernas suspenso",
+"hanging knee raise":"Elevação de joelhos suspenso",
+"ab wheel rollout":"Abdominal com roda",
+"cable woodchopper":"Rotação de tronco na polia",
+"woodchopper":"Rotação de tronco",
+"reverse hyperextension":"Extensão lombar reversa",
+"back extension":"Extensão lombar",
+"hyperextension":"Extensão lombar"
 };
+
+/* Só retorna nomes que possuem tradução cadastrada */
 function traduzirNome(nome){
-let original=String(nome||"").trim();
-let chave=normalizarTexto(original);
-if(nomesPT[chave])return nomesPT[chave];
-let regras=[
-[/barbell/gi,"barra"],
-[/dumbbell/gi,"halteres"],
-[/kettlebell/gi,"kettlebell"],
-[/cable/gi,"na polia"],
-[/machine/gi,"na máquina"],
-[/incline/gi,"inclinado"],
-[/decline/gi,"declinado"],
-[/alternating/gi,"alternada"],
-[/hammer/gi,"martelo"],
-[/concentration/gi,"concentrada"],
-[/preacher/gi,"Scott"],
-[/bench press/gi,"supino"],
-[/chest press/gi,"supino para peito"],
-[/chest fly/gi,"crucifixo para peito"],
-[/fly/gi,"crucifixo"],
-[/crossover/gi,"crossover"],
-[/push up/gi,"flexão de braços"],
-[/push-up/gi,"flexão de braços"],
-[/curl/gi,"rosca"],
-[/triceps extension/gi,"extensão de tríceps"],
-[/triceps/gi,"tríceps"],
-[/pushdown/gi,"extensão na polia"],
-[/kickback/gi,"coice"],
-[/squat/gi,"agachamento"],
-[/lunge/gi,"afundo"],
-[/leg press/gi,"leg press"],
-[/leg extension/gi,"extensão de pernas"],
-[/leg curl/gi,"flexão de pernas"],
-[/row/gi,"remada"],
-[/pulldown/gi,"puxada"],
-[/pull up/gi,"barra fixa"],
-[/deadlift/gi,"levantamento terra"],
-[/hip thrust/gi,"elevação pélvica"],
-[/glute bridge/gi,"ponte de glúteos"],
-[/lateral raise/gi,"elevação lateral"],
-[/front raise/gi,"elevação frontal"],
-[/shoulder press/gi,"desenvolvimento de ombros"],
-[/calf raise/gi,"elevação de panturrilha"],
-[/crunch/gi,"abdominal"],
-[/plank/gi,"prancha"],
-[/standing/gi,"em pé"],
-[/seated/gi,"sentado"],
-[/lying/gi,"deitado"],
-[/single arm/gi,"unilateral"],
-[/single leg/gi,"unilateral"],
-[/with/gi,"com"],
-[/and/gi,"e"]
-];
-let resultado=original;
-regras.forEach(([r,t])=>resultado=resultado.replace(r,t));
-resultado=resultado.replace(/\s+/g," ").trim();
-return resultado.charAt(0).toUpperCase()+resultado.slice(1);
+let chave=normalizarTexto(nome);
+return nomesPT[chave]||null;
 }
-function nomeExercicio(ex){return traduzirNome(ex.name_en||ex.name_es||ex.id)}
-function imagemPrincipal(ex){
-let f=ex.images.flat;
-return f.start||f.main||f.peak||"";
+function nomeExercicio(ex){
+return traduzirNome(ex.name_en||"")||"";
 }
 function imagensExercicio(ex){
-let f=ex.images.flat,arr=[];
+let f=ex.images&&ex.images.flat;
+if(!f)return [];
+let arr=[];
 if(f.start)arr.push({url:urlImagem(f.start),legenda:"Posição inicial"});
 if(f.peak)arr.push({url:urlImagem(f.peak),legenda:"Posição final"});
-if(!f.start&&!f.peak&&f.main)arr.push({url:urlImagem(f.main),legenda:"Demonstração"});
+if(!arr.length&&f.main)arr.push({url:urlImagem(f.main),legenda:"Demonstração"});
 return arr;
 }
 function filtrarBiblioteca(lista,grupo){
 return lista.filter(ex=>
 ex.category==="strength" &&
 temImagem(ex) &&
+traduzirNome(ex.name_en) &&
 pertenceAoGrupo(ex,grupo)
 ).slice(0,15);
 }
@@ -576,7 +600,7 @@ exerciciosDisponiveis[grupo]=filtrarBiblioteca(lista,grupo);
 return exerciciosDisponiveis[grupo];
 }
 
-/* Cartões de escolha: 4 por grupo */
+/* Cartões de escolha: até 15 opções e exatamente 4 selecionadas */
 function atualizarContador(grupo,contador){
 let selecionados=escolhasExercicios[grupo]||[];
 contador.textContent=selecionados.length+"/4 selecionados";
@@ -655,15 +679,22 @@ container.appendChild(bloco);
 let lista=await carregarExerciciosDoGrupo(grupo);
 if(!bloco.isConnected)return;
 if(!lista){
-contador.textContent="Não foi possível carregar as demonstrações.";
+contador.textContent="Não foi possível carregar as demonstrações. Verifique sua conexão.";
 return;
 }
 if(!lista.length){
-contador.textContent="Nenhum exercício com imagem encontrado para este grupo.";
+contador.textContent="Não encontramos exercícios traduzidos com demonstração para este grupo.";
+texto.textContent="Este grupo ainda não possui quatro opções disponíveis na biblioteca.";
 return;
 }
 contador.textContent="0/4 selecionados";
 lista.forEach(ex=>criarOpcao(ex,grupo,opcoes,contador));
+if(lista.length<4){
+let aviso=document.createElement("p");
+aviso.className="muted";
+aviso.textContent="A biblioteca encontrou apenas "+lista.length+" exercícios disponíveis em português para este grupo.";
+bloco.appendChild(aviso);
+}
 }
 async function gerarTreino(){
 let escolhidos=(selecoes[diaAtual]||recomendacao(diaAtual)).filter(g=>gruposMusculares.includes(g));
