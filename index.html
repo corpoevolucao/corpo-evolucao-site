@@ -833,4 +833,537 @@ let p=document.createElement("p");p.textContent=x.data+" — "+x.peso+" kg";$("h
 iniciarApp();
 </script>
 </body>
+  <style>
+.ce-nutri{background:#151b29;border:1px solid #343d52;border-radius:12px;padding:15px;margin:14px 0}
+.ce-nutri h2,.ce-nutri h3{color:var(--gold)}
+.ce-nutri .ce-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px}
+.ce-nutri input,.ce-nutri select{width:100%;padding:11px;margin:5px 0 9px;background:#111725;color:white;border:1px solid #343d52;border-radius:8px}
+.ce-nutri button{margin:4px 0}
+.ce-nutri .ce-numeros{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.ce-nutri .ce-numero{background:#252c3e;padding:12px;border-radius:8px}
+.ce-nutri .ce-numero strong{display:block;color:var(--gold);font-size:21px;margin-top:5px}
+.ce-nutri .ce-barra{height:10px;background:#343d52;border-radius:10px;overflow:hidden;margin:6px 0 13px}
+.ce-nutri .ce-barra div{height:100%;background:var(--accent)}
+.ce-nutri .ce-item{background:#252c3e;padding:11px;border-radius:8px;margin:8px 0}
+.ce-nutri .ce-grafico{height:150px;display:flex;align-items:flex-end;gap:5px;padding:8px 2px 22px;border-bottom:1px solid #65718a;overflow-x:auto}
+.ce-nutri .ce-coluna{position:relative;min-width:7px;flex:1;background:var(--accent);border-radius:4px 4px 0 0}
+.ce-nutri .ce-coluna small{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--muted)}
+.ce-nutri video{width:100%;max-height:260px;background:#000;border-radius:8px}
+</style>
+
+<script>
+(function(){
+"use strict";
+
+const cn$id=id=>document.getElementById(id);
+const cn$ler=(key,def)=>{
+ try{
+  const value=localStorage.getItem(key);
+  return value===null?def:JSON.parse(value);
+ }catch(e){return def}
+};
+const cn$gravar=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
+const cn$hoje=()=>{
+ const d=new Date();
+ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+};
+
+let cn$registros=cn$ler("ce_nutricao_registros",{});
+let cn$metas=cn$ler("ce_nutricao_metas",null);
+let cn$lembretes=cn$ler("ce_nutricao_lembretes",{});
+let cn$scanner=null;
+let cn$scannerAtivo=false;
+
+const cn$refeicoes=[
+ ["Café da manhã","07:00"],
+ ["Lanche da manhã","10:00"],
+ ["Almoço","12:30"],
+ ["Lanche da tarde","16:00"],
+ ["Jantar","19:30"],
+ ["Ceia","21:30"]
+];
+
+function cn$perfil(){
+ return cn$ler("ce_perfil",null);
+}
+
+function cn$estimarMetas(){
+ const p=cn$perfil();
+ if(!p)return null;
+ const peso=Number(p.peso)||70;
+ const altura=Number(p.altura)||170;
+ const idade=Number(p.idade)||25;
+ const feminino=p.sexo==="feminino";
+ const basal=10*peso+6.25*altura-5*idade+(feminino?-161:5);
+ let calorias=basal*1.4;
+ if(p.objetivo==="ganhar massa")calorias+=200;
+ if(p.objetivo==="emagrecer")calorias-=250;
+ calorias=Math.max(1200,Math.round(calorias));
+ const proteina=Math.round(peso*1.8);
+ const gordura=Math.round(calorias*.27/9);
+ const carbo=Math.max(0,Math.round((calorias-proteina*4-gordura*9)/4));
+ return {calorias,proteina,carbo,gordura};
+}
+
+function cn$iniciarMetas(){
+ if(!cn$metas){
+  cn$metas=cn$estimarMetas();
+  if(cn$metas)cn$gravar("ce_nutricao_metas",cn$metas);
+ }
+}
+
+function cn$dia(){
+ if(!cn$registros[cn$hoje()])cn$registros[cn$hoje()]=[];
+ return cn$registros[cn$hoje()];
+}
+
+function cn$total(){
+ return cn$dia().reduce((s,x)=>({
+  calorias:s.calorias+(Number(x.calorias)||0),
+  proteina:s.proteina+(Number(x.proteina)||0),
+  carbo:s.carbo+(Number(x.carbo)||0),
+  gordura:s.gordura+(Number(x.gordura)||0)
+ }),{calorias:0,proteina:0,carbo:0,gordura:0});
+}
+
+function cn$montar(){
+ const area=cn$id("dieta");
+ if(!area||cn$id("cePainelNutricional"))return;
+
+ const painel=document.createElement("div");
+ painel.id="cePainelNutricional";
+ painel.innerHTML=`
+ <div class="ce-nutri">
+  <h2>🥗 Minha alimentação e nutrientes</h2>
+  <p class="muted">Registre o que você realmente come durante o dia.</p>
+  <div class="ce-numeros">
+   <div class="ce-numero">Calorias<strong id="cnCal">0 kcal</strong></div>
+   <div class="ce-numero">Proteínas<strong id="cnProt">0 g</strong></div>
+   <div class="ce-numero">Carboidratos<strong id="cnCarb">0 g</strong></div>
+   <div class="ce-numero">Gorduras<strong id="cnGord">0 g</strong></div>
+  </div>
+  <h3>Progresso das metas</h3>
+  <div id="cnBarras"></div>
+ </div>
+
+ <div class="ce-nutri">
+  <h2>➕ Registrar alimento</h2>
+  <label>Refeição</label>
+  <select id="cnRefeicao">
+   <option>Café da manhã</option>
+   <option>Lanche da manhã</option>
+   <option>Almoço</option>
+   <option>Lanche da tarde</option>
+   <option>Jantar</option>
+   <option>Ceia</option>
+   <option>Outro</option>
+  </select>
+  <label>Nome do alimento</label>
+  <input id="cnNome" placeholder="Ex.: arroz, feijão, ovo">
+  <label>Quantidade consumida em gramas</label>
+  <input id="cnGramas" type="number" min="1" value="100">
+  <div class="ce-grid">
+   <div><label>Calorias por 100 g</label><input id="cnCalInput" type="number" min="0" step=".1"></div>
+   <div><label>Proteínas por 100 g</label><input id="cnProtInput" type="number" min="0" step=".1"></div>
+   <div><label>Carboidratos por 100 g</label><input id="cnCarbInput" type="number" min="0" step=".1"></div>
+   <div><label>Gorduras por 100 g</label><input id="cnGordInput" type="number" min="0" step=".1"></div>
+  </div>
+  <button class="gold" style="width:100%" onclick="cnAdicionar()">Salvar alimento</button>
+  <p class="muted">Informe os valores nutricionais por 100 gramas. O aplicativo calcula a quantidade consumida.</p>
+ </div>
+
+ <div class="ce-nutri">
+  <h2>📷 Consultar código de barras</h2>
+  <label>Código do produto</label>
+  <input id="cnCodigo" inputmode="numeric" placeholder="Digite o código de barras">
+  <button style="width:100%" onclick="cnConsultar()">Consultar produto</button>
+  <button class="secondary" style="width:100%" onclick="cnAbrirCamera()">Ler com a câmera</button>
+  <video id="cnVideo" class="hidden" playsinline></video>
+  <button id="cnFecharCamera" class="secondary hidden" style="width:100%" onclick="cnFecharCamera()">Fechar câmera</button>
+  <p id="cnResultado" class="muted">A consulta utiliza a base pública Open Food Facts.</p>
+ </div>
+
+ <div class="ce-nutri">
+  <h2>🎯 Minhas metas nutricionais</h2>
+  <p class="muted">Estimativas iniciais baseadas nos seus dados. Você pode personalizar.</p>
+  <div class="ce-grid">
+   <div><label>Calorias (kcal)</label><input id="cnMetaCal" type="number" min="1"></div>
+   <div><label>Proteínas (g)</label><input id="cnMetaProt" type="number" min="1"></div>
+   <div><label>Carboidratos (g)</label><input id="cnMetaCarb" type="number" min="1"></div>
+   <div><label>Gorduras (g)</label><input id="cnMetaGord" type="number" min="1"></div>
+  </div>
+  <button class="gold" style="width:100%" onclick="cnSalvarMetas()">Salvar minhas metas</button>
+  <button class="secondary" style="width:100%" onclick="cnRestaurarMetas()">Restaurar estimativa inicial</button>
+ </div>
+
+ <div class="ce-nutri">
+  <h2>📋 Alimentos registrados hoje</h2>
+  <div id="cnLista"></div>
+ </div>
+
+ <div class="ce-nutri">
+  <h2>📊 Histórico dos últimos 30 dias</h2>
+  <div id="cnGrafico" class="ce-grafico"></div>
+  <p id="cnResumoMes" class="muted"></p>
+ </div>
+
+ <div class="ce-nutri">
+  <h2>🔔 Lembretes de refeições</h2>
+  <p class="muted">Os avisos funcionam enquanto o aplicativo estiver aberto.</p>
+  <button class="gold" style="width:100%" onclick="cnAtivarLembretes()">Ativar lembretes</button>
+  <p id="cnStatus" class="muted"></p>
+  <h3>Refeições de hoje</h3>
+  <div id="cnRefeicoesHoje"></div>
+ </div>
+
+ <div class="ce-nutri">
+  <h2>💙 Orientação importante</h2>
+  <p class="muted">As metas são estimativas educativas, não uma prescrição nutricional. Não é necessário comer além da fome para atingir números. Evite restrições extremas. Em caso de condição de saúde, gravidez ou histórico de transtorno alimentar, procure um nutricionista.</p>
+ </div>
+ `;
+ area.appendChild(painel);
+ cn$iniciarMetas();
+ cn$preencherMetas();
+ cn$atualizar();
+}
+
+function cn$preencherMetas(){
+ if(!cn$metas)return;
+ cn$id("cnMetaCal").value=cn$metas.calorias;
+ cn$id("cnMetaProt").value=cn$metas.proteina;
+ cn$id("cnMetaCarb").value=cn$metas.carbo;
+ cn$id("cnMetaGord").value=cn$metas.gordura;
+}
+
+function cnSalvarMetas(){
+ const m={
+  calorias:Number(cn$id("cnMetaCal").value),
+  proteina:Number(cn$id("cnMetaProt").value),
+  carbo:Number(cn$id("cnMetaCarb").value),
+  gordura:Number(cn$id("cnMetaGord").value)
+ };
+ if(Object.values(m).some(x=>!Number.isFinite(x)||x<=0)){
+  alert("Preencha todas as metas com valores maiores que zero.");
+  return;
+ }
+ cn$metas=m;
+ cn$gravar("ce_nutricao_metas",m);
+ cn$atualizar();
+ alert("Metas salvas!");
+}
+
+function cnRestaurarMetas(){
+ cn$metas=cn$estimarMetas();
+ if(!cn$metas)return;
+ cn$gravar("ce_nutricao_metas",cn$metas);
+ cn$preencherMetas();
+ cn$atualizar();
+}
+
+function cnAdicionar(){
+ const nome=cn$id("cnNome").value.trim();
+ const gramas=Number(cn$id("cnGramas").value);
+ const cal=Number(cn$id("cnCalInput").value);
+ const prot=Number(cn$id("cnProtInput").value);
+ const carb=Number(cn$id("cnCarbInput").value);
+ const gord=Number(cn$id("cnGordInput").value);
+
+ if(!nome||!Number.isFinite(gramas)||gramas<=0||
+ [cal,prot,carb,gord].some(x=>!Number.isFinite(x)||x<0)){
+  alert("Preencha o alimento, a quantidade e os valores nutricionais.");
+  return;
+ }
+ const fator=gramas/100;
+ cn$dia().push({
+  id:Date.now()+Math.random(),
+  nome,
+  refeicao:cn$id("cnRefeicao").value,
+  gramas,
+  calorias:Math.round(cal*fator),
+  proteina:+(prot*fator).toFixed(1),
+  carbo:+(carb*fator).toFixed(1),
+  gordura:+(gord*fator).toFixed(1)
+ });
+ cn$gravar("ce_nutricao_registros",cn$registros);
+ ["cnNome","cnCalInput","cnProtInput","cnCarbInput","cnGordInput"].forEach(id=>cn$id(id).value="");
+ cn$id("cnGramas").value=100;
+ cn$atualizar();
+}
+
+function cnExcluir(id){
+ cn$registros[cn$hoje()]=cn$dia().filter(x=>String(x.id)!==String(id));
+ cn$gravar("ce_nutricao_registros",cn$registros);
+ cn$atualizar();
+}
+
+async function cnConsultar(){
+ const codigo=cn$id("cnCodigo").value.replace(/\D/g,"");
+ if(codigo.length<8){
+  alert("Digite um código de barras válido.");
+  return;
+ }
+ cn$id("cnResultado").textContent="Consultando produto...";
+ try{
+  const resposta=await fetch("https://world.openfoodfacts.org/api/v2/product/"+encodeURIComponent(codigo)+".json");
+  if(!resposta.ok)throw new Error("Falha na consulta");
+  const dados=await resposta.json();
+  if(dados.status!==1||!dados.product)throw new Error("Produto não encontrado");
+  const p=dados.product,n=p.nutriments||{};
+  let calorias=Number(n["energy-kcal_100g"]);
+  if(!Number.isFinite(calorias))calorias=Number(n["energy-kcal_value"]);
+  if(!Number.isFinite(calorias)&&Number(n["energy_100g"]))calorias=Number(n["energy_100g"])/4.184;
+  cn$id("cnNome").value=p.product_name_pt||p.product_name||"Produto consultado";
+  cn$id("cnCalInput").value=Number.isFinite(calorias)?calorias.toFixed(1):0;
+  cn$id("cnProtInput").value=Number(n.proteins_100g)||0;
+  cn$id("cnCarbInput").value=Number(n.carbohydrates_100g)||0;
+  cn$id("cnGordInput").value=Number(n.fat_100g)||0;
+  cn$id("cnResultado").textContent="Produto encontrado. Confira os dados e a quantidade antes de salvar.";
+ }catch(e){
+  cn$id("cnResultado").textContent="Produto não encontrado. Você pode preencher os dados manualmente.";
+ }
+}
+
+async function cnAbrirCamera(){
+ if(!("BarcodeDetector" in window)){
+  alert("Seu navegador não oferece leitura de código pela câmera. Digite o código manualmente.");
+  return;
+ }
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+  alert("Não foi possível acessar a câmera. Digite o código manualmente.");
+  return;
+ }
+ try{
+  const detector=new BarcodeDetector({formats:["ean_13","ean_8","upc_a","upc_e"]});
+  cn$scanner=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
+  const video=cn$id("cnVideo");
+  video.srcObject=cn$scanner;
+  video.classList.remove("hidden");
+  cn$id("cnFecharCamera").classList.remove("hidden");
+  await video.play();
+  cn$scannerAtivo=true;
+  async function procurar(){
+   if(!cn$scannerAtivo)return;
+   try{
+    const encontrados=await detector.detect(video);
+    if(encontrados.length){
+     cn$id("cnCodigo").value=encontrados[0].rawValue;
+     cnFecharCamera();
+     cnConsultar();
+     return;
+    }
+   }catch(e){}
+   if(cn$scannerAtivo)setTimeout(procurar,400);
+  }
+  procurar();
+ }catch(e){
+  cnFecharCamera();
+  alert("Não foi possível abrir a câmera. Confira a permissão do navegador.");
+ }
+}
+
+function cnFecharCamera(){
+ cn$scannerAtivo=false;
+ if(cn$scanner)cn$scanner.getTracks().forEach(t=>t.stop());
+ cn$scanner=null;
+ const video=cn$id("cnVideo");
+ if(video){video.pause();video.srcObject=null;video.classList.add("hidden")}
+ const botao=cn$id("cnFecharCamera");
+ if(botao)botao.classList.add("hidden");
+}
+
+function cn$verificarMeta(){
+ if(!cn$metas)return;
+ const t=cn$total();
+ if(t.calorias>=cn$metas.calorias){
+  const avisos=cn$ler("ce_nutricao_avisos",{});
+  const chave=cn$hoje()+"_calorias";
+  if(!avisos[chave]){
+   avisos[chave]=true;
+   cn$gravar("ce_nutricao_avisos",avisos);
+   if("Notification" in window&&Notification.permission==="granted"){
+    new Notification("Corpo & Evolução",{body:"Você chegou à sua meta estimada de calorias. Respeite sua fome e seu bem-estar!"});
+   }
+  }
+ }
+}
+
+function cn$atualizar(){
+ if(!cn$id("cePainelNutricional"))return;
+ const t=cn$total(),m=cn$metas||cn$estimarMetas();
+ if(!m)return;
+ cn$id("cnCal").textContent=Math.round(t.calorias)+" kcal";
+ cn$id("cnProt").textContent=t.proteina.toFixed(1)+" g";
+ cn$id("cnCarb").textContent=t.carbo.toFixed(1)+" g";
+ cn$id("cnGord").textContent=t.gordura.toFixed(1)+" g";
+
+ const dados=[
+  ["Calorias",t.calorias,m.calorias,"kcal"],
+  ["Proteínas",t.proteina,m.proteina,"g"],
+  ["Carboidratos",t.carbo,m.carbo,"g"],
+  ["Gorduras",t.gordura,m.gordura,"g"]
+ ];
+ const barras=cn$id("cnBarras");
+ barras.innerHTML="";
+ dados.forEach(x=>{
+  const pct=Math.min(100,Math.round(x[1]/x[2]*100));
+  const p=document.createElement("p");
+  p.className="muted";
+  p.textContent=x[0]+": "+Math.round(x[1])+" / "+x[2]+" "+x[3]+" ("+pct+"%)";
+  const faixa=document.createElement("div");
+  faixa.className="ce-barra";
+  const preenchimento=document.createElement("div");
+  preenchimento.style.width=pct+"%";
+  faixa.appendChild(preenchimento);
+  barras.append(p,faixa);
+ });
+
+ const lista=cn$id("cnLista");
+ lista.innerHTML="";
+ if(!cn$dia().length){
+  lista.textContent="Nenhum alimento registrado hoje.";
+ }else{
+  cn$dia().forEach(x=>{
+   const item=document.createElement("div");
+   item.className="ce-item";
+   const titulo=document.createElement("strong");
+   titulo.textContent=x.nome+" — "+x.gramas+" g";
+   const descricao=document.createElement("p");
+   descricao.className="muted";
+   descricao.textContent=x.refeicao+" • "+x.calorias+" kcal • P "+x.proteina+" g • C "+x.carbo+" g • G "+x.gordura+" g";
+   const excluir=document.createElement("button");
+   excluir.className="secondary";
+   excluir.textContent="Excluir";
+   excluir.onclick=()=>cnExcluir(x.id);
+   item.append(titulo,descricao,excluir);
+   lista.appendChild(item);
+  });
+ }
+ cn$desenharMes();
+ cn$mostrarRefeicoes();
+ cn$verificarMeta();
+ cn$atualizarStatus();
+}
+
+function cn$desenharMes(){
+ const area=cn$id("cnGrafico");
+ if(!area)return;
+ area.innerHTML="";
+ const dias=[];
+ for(let i=29;i>=0;i--){
+  const d=new Date();
+  d.setHours(12,0,0,0);
+  d.setDate(d.getDate()-i);
+  const chave=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  const total=(cn$registros[chave]||[]).reduce((s,x)=>s+(Number(x.calorias)||0),0);
+  dias.push({data:chave,total});
+ }
+ const maximo=Math.max(1,cn$metas.calorias,...dias.map(x=>x.total));
+ dias.forEach(x=>{
+  const barra=document.createElement("div");
+  barra.className="ce-coluna";
+  barra.style.height=Math.max(2,x.total/maximo*100)+"%";
+  barra.title=x.data+": "+Math.round(x.total)+" kcal";
+  const label=document.createElement("small");
+  label.textContent=x.data.slice(8,10);
+  barra.appendChild(label);
+  area.appendChild(barra);
+ });
+ const comRegistro=dias.filter(x=>x.total>0);
+ const soma=comRegistro.reduce((s,x)=>s+x.total,0);
+ cn$id("cnResumoMes").textContent="Você registrou alimentos em "+comRegistro.length+" dos últimos 30 dias. Média nos dias registrados: "+(comRegistro.length?Math.round(soma/comRegistro.length):0)+" kcal.";
+}
+
+function cn$chaveRefeicao(i){
+ return cn$hoje()+"_"+i;
+}
+
+function cn$mostrarRefeicoes(){
+ const area=cn$id("cnRefeicoesHoje");
+ if(!area)return;
+ area.innerHTML="";
+ cn$refeicoes.forEach((r,i)=>{
+  const chave=cn$chaveRefeicao(i);
+  const item=document.createElement("label");
+  item.style.display="block";
+  item.style.margin="10px 0";
+  const check=document.createElement("input");
+  check.type="checkbox";
+  check.style.width="auto";
+  check.checked=!!cn$lembretes["feito_"+chave];
+  check.onchange=()=>{
+   cn$lembretes["feito_"+chave]=check.checked;
+   cn$gravar("ce_nutricao_lembretes",cn$lembretes);
+  };
+  item.append(check,document.createTextNode(" "+r[0]+" — "+r[1]+" (marcar como realizada)"));
+  area.appendChild(item);
+ });
+}
+
+async function cnAtivarLembretes(){
+ if(!("Notification" in window)){
+  alert("Este navegador não oferece notificações.");
+  return;
+ }
+ let permissao=Notification.permission;
+ if(permissao!=="granted")permissao=await Notification.requestPermission();
+ if(permissao!=="granted"){
+  alert("Permita notificações nas configurações do navegador.");
+  return;
+ }
+ cn$lembretes.ativo=true;
+ cn$gravar("ce_nutricao_lembretes",cn$lembretes);
+ cn$atualizarStatus();
+ new Notification("Corpo & Evolução",{body:"Lembretes de refeições ativados!"});
+}
+
+function cn$atualizarStatus(){
+ const el=cn$id("cnStatus");
+ if(!el)return;
+ el.textContent=cn$lembretes.ativo?
+ "Lembretes ativados. Os avisos aparecem nos horários definidos enquanto o aplicativo estiver aberto.":
+ "Lembretes desativados.";
+}
+
+function cn$verificarLembretes(){
+ if(!cn$lembretes.ativo||!("Notification" in window)||Notification.permission!=="granted")return;
+ const agora=new Date();
+ const hora=String(agora.getHours()).padStart(2,"0")+":"+String(agora.getMinutes()).padStart(2,"0");
+ cn$refeicoes.forEach((r,i)=>{
+  if(hora!==r[1])return;
+  const chave=cn$chaveRefeicao(i);
+  if(cn$lembretes[chave]||cn$lembretes["feito_"+chave])return;
+  cn$lembretes[chave]=true;
+  cn$gravar("ce_nutricao_lembretes",cn$lembretes);
+  new Notification("Hora da sua refeição 🍽️",{
+   body="Está chegando o horário de "+r[0].toLowerCase()+". Faça uma pausa e veja se está com fome."
+  });
+ });
+}
+
+window.cnAdicionar=cnAdicionar;
+window.cnSalvarMetas=cnSalvarMetas;
+window.cnRestaurarMetas=cnRestaurarMetas;
+window.cnConsultar=cnConsultar;
+window.cnAbrirCamera=cnAbrirCamera;
+window.cnFecharCamera=cnFecharCamera;
+window.cnAtivarLembretes=cnAtivarLembretes;
+
+function cn$iniciar(){
+ if(!cn$id("dieta"))return;
+ cn$montar();
+ if(window.ceTimerNutricao)clearInterval(window.ceTimerNutricao);
+ window.ceTimerNutricao=setInterval(()=>{
+  cn$verificarLembretes();
+  if(cn$id("cePainelNutricional"))cn$atualizar();
+ },30000);
+}
+if(document.readyState==="loading"){
+ document.addEventListener("DOMContentLoaded",cn$iniciar);
+}else{
+ cn$iniciar();
+}
+})();
+</script>
+</body>
+</html>
 </html>
