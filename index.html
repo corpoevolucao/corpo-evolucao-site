@@ -282,7 +282,6 @@ function salvarCadastro(){
   perfil={...(perfil||{}),nome,idade,sexo,objetivo,peso,altura,pesoAlvo,localTreino};
   gravar("ce_perfil",perfil);
 
-  /* Se o sexo do perfil mudar, escolhe o avatar correspondente */
   if(sexoAnterior&&sexoAnterior!==sexo){
     localStorage.removeItem("ce_foto_perfil");
     gravar("ce_avatar_perfil",sexo==="feminino"?"f1":"m1");
@@ -347,45 +346,81 @@ function abrirAba(nome,botao){
   if(nome==="metas")montarMetas();
 }
 
-/* AVATARES ILUSTRADOS */
-const avataresPerfil=[
-  {id:"m1",sexo:"masculino",nome:"Regata esportiva",roupa:"#d9414e",cabelo:"#30201b",pele:"#bd805d",tipo:1},
-  {id:"m2",sexo:"masculino",nome:"Camiseta fitness",roupa:"#287caa",cabelo:"#211b19",pele:"#e0aa83",tipo:2},
-  {id:"m3",sexo:"masculino",nome:"Jaqueta esportiva",roupa:"#6c7180",cabelo:"#3b2920",pele:"#986447",tipo:3},
-  {id:"f1",sexo:"feminino",nome:"Top e legging",roupa:"#d85ca8",cabelo:"#30201d",pele:"#d9a17d",tipo:1},
-  {id:"f2",sexo:"feminino",nome:"Camiseta fitness",roupa:"#8d68c8",cabelo:"#211917",pele:"#f0c09c",tipo:2},
-  {id:"f3",sexo:"feminino",nome:"Jaqueta esportiva",roupa:"#43a6a0",cabelo:"#59321e",pele:"#ad7556",tipo:3}
+/* AVATARES ILUSTRADOS — CONTINUA NA PARTE 2 */const avataresPerfil=[
+  {id:"m1",sexo:"masculino",nome:"Atleta vermelho",roupa:"#d9414e",cabelo:"#30201b",pele:"#bd805d",tipo:1},
+  {id:"m2",sexo:"masculino",nome:"Atleta azul",roupa:"#287caa",cabelo:"#211b19",pele:"#e0aa83",tipo:2},
+  {id:"m3",sexo:"masculino",nome:"Atleta grafite",roupa:"#6c7180",cabelo:"#3b2920",pele:"#986447",tipo:3},
+  {id:"f1",sexo:"feminino",nome:"Atleta rosa",roupa:"#d85ca8",cabelo:"#30201d",pele:"#d9a17d",tipo:1},
+  {id:"f2",sexo:"feminino",nome:"Atleta lilás",roupa:"#8d68c8",cabelo:"#211917",pele:"#f0c09c",tipo:2},
+  {id:"f3",sexo:"feminino",nome:"Atleta turquesa",roupa:"#43a6a0",cabelo:"#59321e",pele:"#ad7556",tipo:3}
 ];
 
 function desenhoAvatar(a){
   const feminino=a.sexo==="feminino";
   const cabelo=a.cabelo,pele=a.pele,roupa=a.roupa;
   const cabeloExtra=feminino
-    ? `<path d="M29 48 Q22 10 51 9 Q82 8 76 49 L72 85 Q64 70 67 44 Q50 28 34 45 L34 84 Q24 75 29 48Z" fill="${cabelo}"/>`
+    ? `<path d="M29 49 Q20 9 51 9 Q82 8 76 49 L73 90 Q65 76 68 45 Q51 27 34 45 L34 88 Q24 77 29 49Z" fill="${cabelo}"/>`
     : `<path d="M29 40 Q28 12 51 12 Q76 12 74 40 Q56 27 31 39Z" fill="${cabelo}"/>`;
-  const cabeca=`<ellipse cx="51" cy="48" rx="20" ry="25" fill="${pele}"/>${cabeloExtra}
+
+  const cabeca=`
+    <ellipse cx="51" cy="48" rx="20" ry="25" fill="${pele}"/>
+    ${cabeloExtra}
     <path d="M43 48h3 M57 48h3" stroke="#34231f" stroke-width="2.5" stroke-linecap="round"/>
     <path d="M46 60 Q51 64 57 60" fill="none" stroke="#8b5146" stroke-width="2" stroke-linecap="round"/>`;
-  let tronco;
+
+  const pernas=`
+    <path d="M29 125 L73 125 L69 170 L54 170 L51 140 L47 170 L33 170Z" fill="#222c3a"/>
+    <path d="M32 167 L50 167 L49 181 L26 181Z M54 167 L71 167 L78 181 L53 181Z" fill="#e5e8ee"/>`;
+
+  let tronco="";
   if(a.tipo===1){
-    tronco=`<path d="M35 75 Q51 68 67 75 L78 126 Q51 139 24 126Z" fill="${roupa}"/>
-    <path d="M36 77 L42 91 L51 84 L60 91 L66 77" fill="none" stroke="#f5d7d0" stroke-width="3"/>`;
+    tronco=`
+      <path d="M35 75 Q51 68 67 75 L77 126 Q51 138 25 126Z" fill="${roupa}"/>
+      <path d="M36 77 L42 91 L51 84 L60 91 L66 77" fill="none" stroke="#f5d7d0" stroke-width="3"/>
+      <path d="M31 119 Q51 126 72 119" stroke="#f4d8dc" stroke-width="2" fill="none"/>`;
   }else if(a.tipo===2){
-    tronco=`<path d="M34 74 Q51 67 68 74 L78 129 L24 129Z" fill="${roupa}"/>
-    <path d="M38 79 L51 91 L64 79" fill="none" stroke="#dce8f2" stroke-width="3"/>`;
+    tronco=`
+      <path d="M34 74 Q51 67 68 74 L78 129 L24 129Z" fill="${roupa}"/>
+      <path d="M38 79 L51 91 L64 79" fill="none" stroke="#dce8f2" stroke-width="3"/>
+      <path d="M34 105 H68" stroke="#ffffff" stroke-width="2" opacity=".6"/>`;
   }else{
-    tronco=`<path d="M33 74 Q51 67 69 74 L80 130 L22 130Z" fill="${roupa}"/>
-    <path d="M51 77 V128" stroke="#d8dce5" stroke-width="3"/>
-    <path d="M37 84 L51 96 L65 84" fill="none" stroke="#d8dce5" stroke-width="2"/>`;
+    tronco=`
+      <path d="M33 74 Q51 67 69 74 L80 130 L22 130Z" fill="${roupa}"/>
+      <path d="M51 77 V128" stroke="#d8dce5" stroke-width="3"/>
+      <path d="M37 84 L51 96 L65 84" fill="none" stroke="#d8dce5" stroke-width="2"/>
+      <path d="M28 111 H74" stroke="#ffffff" stroke-width="2" opacity=".5"/>`;
   }
-  const pernas=`<path d="M28 124 L74 124 L70 173 L54 173 L51 139 L47 173 L32 173Z" fill="#222c3a"/>
-    <path d="M32 169 L50 169 L49 181 L27 181Z M54 169 L71 169 L77 181 L53 181Z" fill="#e5e8ee"/>`;
-  const bracos=`<path d="M34 79 L20 116 L29 122 L43 94 M68 79 L82 116 L73 122 L59 94" fill="none" stroke="${pele}" stroke-width="10" stroke-linecap="round"/>`;
-  return `<svg viewBox="0 0 102 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Personagem fitness">
-    <defs><linearGradient id="fundo${a.id}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#424b62"/><stop offset="1" stop-color="#171d2b"/></linearGradient></defs>
+
+  const bracos=`
+    <path d="M35 81 Q23 88 20 105 L14 116" fill="none" stroke="${pele}" stroke-width="10" stroke-linecap="round"/>
+    <path d="M67 81 Q79 88 82 105 L88 116" fill="none" stroke="${pele}" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="14" cy="116" r="5" fill="${pele}"/>
+    <circle cx="88" cy="116" r="5" fill="${pele}"/>`;
+
+  const pesos=`
+    <g stroke="#d8dce5" stroke-width="3" stroke-linecap="round">
+      <path d="M5 116 H23 M79 116 H97"/>
+      <path d="M8 108 V124 M20 108 V124 M82 108 V124 M94 108 V124"/>
+    </g>`;
+
+  const acessorio=feminino
+    ? `<path d="M31 42 Q51 29 71 42" fill="none" stroke="${roupa}" stroke-width="5"/>`
+    : `<path d="M34 34 Q51 25 68 34" fill="none" stroke="${roupa}" stroke-width="3"/>`;
+
+  return `<svg viewBox="0 0 102 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Personagem fitness treinando">
+    <defs>
+      <linearGradient id="fundo${a.id}" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#424b62"/><stop offset="1" stop-color="#171d2b"/>
+      </linearGradient>
+    </defs>
     <rect width="102" height="190" rx="14" fill="url(#fundo${a.id})"/>
-    <circle cx="51" cy="88" r="42" fill="${roupa}" opacity=".13"/>
-    ${pernas}${bracos}${tronco}${cabeca}
+    <circle cx="51" cy="91" r="42" fill="${roupa}" opacity=".13"/>
+    ${pernas}
+    ${bracos}
+    ${pesos}
+    ${tronco}
+    ${cabeca}
+    ${acessorio}
     <path d="M15 184 H87" stroke="#e7bd58" stroke-width="2" opacity=".7"/>
   </svg>`;
 }
@@ -394,23 +429,28 @@ function ceAbrirEscolhaPerfil(){
   $("ceEscolhaPerfil").classList.toggle("hidden");
   montarListaAvatares();
 }
+
 function montarPerfilVisual(){
   if(!$("cePainelPerfil"))return;
   $("ceNomeMostrado").textContent=perfil?perfil.nome:"Meu perfil";
   const foto=ler("ce_foto_perfil","");
   const avatar=ler("ce_avatar_perfil","");
   const area=$("ceFotoMostrada");
+
   if(foto){
     area.innerHTML="";
     const img=document.createElement("img");
-    img.src=foto;img.alt="Foto do perfil";area.appendChild(img);
+    img.src=foto;
+    img.alt="Foto do perfil";
+    area.appendChild(img);
   }else{
-    const escolhido=avataresPerfil.find(a=>a.id===avatar);
+    const escolhido=avataresPerfil.find(a=>a.id===avatar&&a.sexo===perfil?.sexo);
     const padrao=avataresPerfil.find(a=>a.id===(perfil?.sexo==="feminino"?"f1":"m1"));
     area.innerHTML=desenhoAvatar(escolhido||padrao);
   }
   montarListaAvatares();
 }
+
 function montarListaAvatares(){
   const lista=$("ceListaAvatares");
   if(!lista)return;
@@ -419,6 +459,7 @@ function montarListaAvatares(){
   const atual=ler("ce_avatar_perfil","");
   $("ceTituloAvatares").textContent=sexo==="feminino"?"AVATARES FEMININOS":"AVATARES MASCULINOS";
   lista.innerHTML="";
+
   disponiveis.forEach(a=>{
     const b=document.createElement("button");
     b.type="button";
@@ -428,11 +469,15 @@ function montarListaAvatares(){
     lista.appendChild(b);
   });
 }
+
 function ceEscolherAvatar(id){
+  const escolhido=avataresPerfil.find(a=>a.id===id&&a.sexo===perfil?.sexo);
+  if(!escolhido)return;
   gravar("ce_avatar_perfil",id);
   localStorage.removeItem("ce_foto_perfil");
   montarPerfilVisual();
 }
+
 function ceVoltarAvatar(){
   localStorage.removeItem("ce_foto_perfil");
   const atual=ler("ce_avatar_perfil","");
@@ -440,6 +485,7 @@ function ceVoltarAvatar(){
   if(!correto)gravar("ce_avatar_perfil",perfil.sexo==="feminino"?"f1":"m1");
   montarPerfilVisual();
 }
+
 function cePrepararFoto(arquivo){
   if(!arquivo||!arquivo.type||!arquivo.type.startsWith("image/"))return;
   const leitor=new FileReader();
@@ -457,13 +503,16 @@ function cePrepararFoto(arquivo){
         localStorage.removeItem("ce_avatar_perfil");
         montarPerfilVisual();
         alert("Foto de perfil atualizada!");
-      }catch(err){alert("Não foi possível guardar essa foto. Escolha uma imagem menor.");}
+      }catch(err){
+        alert("Não foi possível guardar essa foto. Escolha uma imagem menor.");
+      }
     };
     imagem.onerror=()=>alert("Não foi possível abrir essa imagem.");
     imagem.src=e.target.result;
   };
   leitor.readAsDataURL(arquivo);
 }
+
 document.addEventListener("change",e=>{
   if(e.target&&(e.target.id==="ceFotoArquivo"||e.target.id==="ceFotoCamera")){
     cePrepararFoto(e.target.files&&e.target.files[0]);
@@ -476,6 +525,7 @@ const gruposPorDia=[
   ["Peito","Tríceps"],["Costas","Bíceps"],["Pernas","Panturrilhas"],
   ["Ombros","Abdômen"],["Glúteos","Abdômen"],["Livre"],["Descanso"]
 ];
+
 const exerciciosBase={
 "Peito":[
 ["Supino reto com barra","supino+reto+com+barra"],["Supino inclinado com halteres","supino+inclinado+halteres"],["Supino reto com halteres","supino+reto+halteres"],["Crucifixo com halteres","crucifixo+halteres"],["Crossover na polia","crossover+polia"],["Flexão de braço","flexao+de+braco"],["Peck deck","peck+deck+exercicio"],["Supino declinado","supino+declinado"],["Crucifixo inclinado","crucifixo+inclinado"],["Pullover","pullover+halter"],["Chest press","chest+press+maquina"],["Crossover baixo","crossover+baixo+peito"],["Crossover alto","crossover+alto+peito"],["Supino na máquina","supino+maquina"],["Flexão inclinada","flexao+inclinada"]],
@@ -508,6 +558,7 @@ function montarDias(){
   });
   montarGrupos();
 }
+
 function montarGrupos(){
   const el=$("gruposTreino");
   const grupos=gruposPorDia[diaTreinoAtual]||[];
@@ -525,10 +576,12 @@ function montarGrupos(){
   b.className="btn btn-block";b.textContent="Montar meu treino";b.onclick=gerarTreino;
   el.appendChild(b);$("listaExercicios").innerHTML="";
 }
+
 function alternarGrupo(grupo,marcado){
   const atual=gruposSelecionados[diaTreinoAtual]||[...(gruposPorDia[diaTreinoAtual]||[])];
   gruposSelecionados[diaTreinoAtual]=marcado?[...new Set([...atual,grupo])]:atual.filter(x=>x!==grupo);
 }
+
 function gerarTreino(){
   const grupos=gruposSelecionados[diaTreinoAtual]||gruposPorDia[diaTreinoAtual]||[];
   const el=$("listaExercicios");
@@ -589,7 +642,9 @@ const cardapios={
 ["Pão integral com queijo","Fruta","Frango, arroz e salada","Iogurte","Omelete com legumes","Fruta"],
 ["Ovos e fruta","Iogurte","Arroz, feijão, carne e salada","Fruta","Sopa de legumes","Iogurte"]]
 };
+
 const nomesRefeicoes=["Café da manhã","Lanche da manhã","Almoço","Lanche da tarde","Jantar","Ceia"];
+
 function montarDiasDieta(){
   const el=$("diasDieta");el.innerHTML="";
   diasSemana.forEach((dia,i)=>{
@@ -601,6 +656,7 @@ function montarDiasDieta(){
   });
   mostrarDiaDieta();
 }
+
 function mostrarDiaDieta(){
   const el=$("refeicoesDieta");
   const cardapio=cardapios[perfil?.objetivo]||cardapios.definir;
@@ -611,7 +667,8 @@ function mostrarDiaDieta(){
   itens.forEach((refeicao,i)=>{
     const bloco=document.createElement("div");bloco.className="item";
     const label=document.createElement("label");
-    const cb=document.createElement("input");cb.type="checkbox";cb.className="meal-done";cb.style.width="auto";cb.style.marginRight="8px";cb.checked=concluidas.includes(i);
+    const cb=document.createElement("input");
+    cb.type="checkbox";cb.className="meal-done";cb.style.width="auto";cb.style.marginRight="8px";cb.checked=concluidas.includes(i);
     const strong=document.createElement("strong");strong.textContent=nomesRefeicoes[i];
     label.append(cb,strong);
     const p=document.createElement("p");p.style.margin="8px 0 0";p.textContent=refeicao;
@@ -622,37 +679,63 @@ function mostrarDiaDieta(){
     });
     bloco.append(label,p);el.appendChild(bloco);
   });
-}/* ÁGUA */
+}
+
+/* CONTINUA NA PARTE 3 *//* ÁGUA */
 function metaDiariaAgua(){return Math.round((Number(perfil?.peso)||70)*35);}
+
 function salvarAgua(valor){
   gravar("ce_agua_dia",{data:hoje(),ml:valor});
   const historico=ler("ce_agua_historico",{});
-  historico[hoje()]=valor;gravar("ce_agua_historico",historico);
+  historico[hoje()]=valor;
+  gravar("ce_agua_historico",historico);
 }
+
 function mensagemAleatoria(){
-  const frases=["Muito bem! Continue cuidando de você.","Cada pequeno hábito conta. Continue assim!","Boa! Sua constância faz a diferença.","Mais um passo na sua evolução!"];
+  const frases=[
+    "Muito bem! Continue cuidando de você.",
+    "Cada pequeno hábito conta. Continue assim!",
+    "Boa! Sua constância faz a diferença.",
+    "Mais um passo na sua evolução!"
+  ];
   return frases[Math.floor(Math.random()*frases.length)];
 }
+
 function elogiarAgua(){$("mensagemAgua").textContent=mensagemAleatoria();}
+
 function mostrarNotificacao(titulo,mensagem){
   if("Notification"in window&&Notification.permission==="granted"){
     try{new Notification(titulo,{body:mensagem});}catch(e){}
   }
 }
+
 async function pedirPermissaoNotificacao(){
-  if(!("Notification"in window)){alert("Seu navegador não oferece notificações.");return;}
+  if(!("Notification"in window)){
+    alert("Seu navegador não oferece notificações.");return;
+  }
   const permissao=await Notification.requestPermission();
   if(permissao==="granted"){
     alert("Notificações autorizadas. Os lembretes funcionam enquanto o app estiver aberto.");
     ativarLembretesAgua();
-  }else alert("A permissão de notificações não foi concedida.");
+  }else{
+    alert("A permissão de notificações não foi concedida.");
+  }
 }
-function ativarLembretesAgua(){gravar("ce_agua_notificacoes_meta",true);iniciarVerificacaoLembretes();}
-function ativarDepoisDoPrimeiroRegistro(){if(ler("ce_agua_notificacoes_meta",false))ativarLembretesAgua();}
+
+function ativarLembretesAgua(){
+  gravar("ce_agua_notificacoes_meta",true);
+  iniciarVerificacaoLembretes();
+}
+
+function ativarDepoisDoPrimeiroRegistro(){
+  if(ler("ce_agua_notificacoes_meta",false))ativarLembretesAgua();
+}
+
 function iniciarVerificacaoLembretes(){
   if(lembreteAguaTimer)clearInterval(lembreteAguaTimer);
   lembreteAguaTimer=setInterval(verificarLembreteAgua,60000);
 }
+
 function verificarLembreteAgua(){
   if(!ler("ce_agua_notificacoes_meta",false))return;
   if(!("Notification"in window)||Notification.permission!=="granted")return;
@@ -666,11 +749,17 @@ function verificarLembreteAgua(){
     }
   }
 }
+
 function adicionarAgua(ml){
   const atual=ler("ce_agua_dia",{data:hoje(),ml:0});
   const total=(atual.data===hoje()?Number(atual.ml)||0:0)+ml;
-  salvarAgua(total);atualizarAgua();elogiarAgua();verificarMarcoMeta(total);ativarDepoisDoPrimeiroRegistro();
+  salvarAgua(total);
+  atualizarAgua();
+  elogiarAgua();
+  verificarMarcoMeta(total);
+  ativarDepoisDoPrimeiroRegistro();
 }
+
 function verificarMarcoMeta(total){
   if(total>=metaDiariaAgua()){
     const chave="ce_agua_meta_avisada_"+hoje();
@@ -680,10 +769,13 @@ function verificarMarcoMeta(total){
     }
   }
 }
+
 function zerarAgua(){
   if(!confirm("Deseja zerar o consumo de água de hoje?"))return;
-  salvarAgua(0);atualizarAgua();
+  salvarAgua(0);
+  atualizarAgua();
 }
+
 function atualizarAgua(){
   const registro=ler("ce_agua_dia",{data:hoje(),ml:0});
   const total=registro.data===hoje()?Number(registro.ml)||0:0;
@@ -693,10 +785,12 @@ function atualizarAgua(){
   $("barraAgua").style.width=Math.min(100,total/meta*100)+"%";
   desenharGraficosAgua();
 }
+
 function desenharGraficoBarras(canvas,lista){
   const ctx=canvas.getContext("2d");
   const w=canvas.width=Math.max(300,canvas.clientWidth*2);
-  const h=canvas.height=360;
+  const h=360;
+  canvas.height=h;
   ctx.clearRect(0,0,w,h);
   const max=Math.max(metaDiariaAgua(),...lista.map(x=>x.valor),1);
   const largura=w/lista.length;
@@ -706,11 +800,13 @@ function desenharGraficoBarras(canvas,lista){
     ctx.fillRect(i*largura+largura*.2,h-altura-25,largura*.6,altura);
   });
 }
+
 function desenharGraficosAgua(){
   const historico=ler("ce_agua_historico",{});
   const lista=[];
   for(let i=6;i>=0;i--){
-    const d=new Date();d.setDate(d.getDate()-i);
+    const d=new Date();
+    d.setDate(d.getDate()-i);
     const chave=dataLocal(d);
     lista.push({dia:chave,valor:Number(historico[chave])||0});
   }
@@ -726,27 +822,42 @@ function montarMetas(){
     "<div class='item'><strong>Meta estimada de água:</strong> "+metaDiariaAgua()+" ml por dia</div>"+
     "<div class='notice'>Mantenha uma rotina possível e consistente. Ajuste suas metas conforme sua evolução e orientação profissional.</div>";
 }
+
 function registrarPeso(){
   const peso=Number($("novoPeso").value);
-  if(!peso||peso<=0){alert("Digite um peso válido.");return;}
+  if(!peso||peso<=0){
+    alert("Digite um peso válido.");return;
+  }
   const historico=ler("ce_peso",[]);
-  historico.push({data:hoje(),peso});gravar("ce_peso",historico);
-  perfil.peso=peso;gravar("ce_perfil",perfil);
+  historico.push({data:hoje(),peso});
+  gravar("ce_peso",historico);
+  perfil.peso=peso;
+  gravar("ce_perfil",perfil);
   $("novoPeso").value="";
-  atualizarProgresso();atualizarAgua();montarMetas();
+  atualizarProgresso();
+  atualizarAgua();
+  montarMetas();
   alert("Peso registrado com sucesso!");
 }
+
 function atualizarProgresso(){
   const historico=ler("ce_peso",[]);
   const el=$("historicoPeso");
   if(!el)return;
-  if(!historico.length){el.innerHTML="<p class='muted'>Você ainda não registrou seu progresso.</p>";return;}
+  if(!historico.length){
+    el.innerHTML="<p class='muted'>Você ainda não registrou seu progresso.</p>";
+    return;
+  }
   el.innerHTML="<h3>Registros de peso</h3>";
   historico.slice().reverse().forEach(item=>{
-    const div=document.createElement("div");div.className="item row";
-    const data=document.createElement("span");data.textContent=item.data;
-    const peso=document.createElement("strong");peso.textContent=Number(item.peso).toFixed(1)+" kg";
-    div.append(data,peso);el.appendChild(div);
+    const div=document.createElement("div");
+    div.className="item row";
+    const data=document.createElement("span");
+    data.textContent=item.data;
+    const peso=document.createElement("strong");
+    peso.textContent=Number(item.peso).toFixed(1)+" kg";
+    div.append(data,peso);
+    el.appendChild(div);
   });
 }
 
@@ -804,6 +915,7 @@ function atualizarProgresso(){
 
   function chaveDia(){return "ce_nutri_"+hoje();}
   function registros(){return ler(chaveDia(),[]);}
+
   function cnCalcularMetas(){
     if(!perfil)return {cal:2000,prot:120,carbo:220,gord:65};
     const peso=Number(perfil.peso)||70;
@@ -818,34 +930,57 @@ function atualizarProgresso(){
     const prot=peso*1.8;
     const gord=cal*.27/9;
     const carbo=Math.max(0,(cal-prot*4-gord*9)/4);
-    return {cal:Math.round(cal),prot:Math.round(prot),carbo:Math.round(carbo),gord:Math.round(gord)};
+    return {
+      cal:Math.round(cal),
+      prot:Math.round(prot),
+      carbo:Math.round(carbo),
+      gord:Math.round(gord)
+    };
   }
+
   function metas(){return ler("ce_nutri_metas",cnCalcularMetas());}
+
   function cnAtualizar(){
     const lista=registros();
     const total=lista.reduce((a,x)=>({
-      cal:a.cal+x.cal,prot:a.prot+x.prot,carbo:a.carbo+x.carbo,gord:a.gord+x.gord
+      cal:a.cal+x.cal,
+      prot:a.prot+x.prot,
+      carbo:a.carbo+x.carbo,
+      gord:a.gord+x.gord
     }),{cal:0,prot:0,carbo:0,gord:0});
+
     $("cnTotalCal").textContent=Math.round(total.cal)+" kcal";
     $("cnTotalProt").textContent=Math.round(total.prot)+" g";
     $("cnTotalCarbo").textContent=Math.round(total.carbo)+" g";
     $("cnTotalGord").textContent=Math.round(total.gord)+" g";
     $("cnLista").innerHTML=lista.length?"":"<p class='muted'>Nenhum alimento registrado hoje.</p>";
+
     lista.forEach((x,i)=>{
-      const div=document.createElement("div");div.className="item row";
-      const nome=document.createElement("span");nome.textContent=x.nome+" — "+x.gramas+" g";
-      const excluir=document.createElement("button");excluir.className="btn btn-danger";excluir.textContent="Excluir";
+      const div=document.createElement("div");
+      div.className="item row";
+      const nome=document.createElement("span");
+      nome.textContent=x.nome+" — "+x.gramas+" g";
+      const excluir=document.createElement("button");
+      excluir.className="btn btn-danger";
+      excluir.textContent="Excluir";
       excluir.onclick=()=>{
-        const nova=registros();nova.splice(i,1);gravar(chaveDia(),nova);cnAtualizar();
+        const nova=registros();
+        nova.splice(i,1);
+        gravar(chaveDia(),nova);
+        cnAtualizar();
       };
-      div.append(nome,excluir);$("cnLista").appendChild(div);
+      div.append(nome,excluir);
+      $("cnLista").appendChild(div);
     });
+
     const m=metas();
-    $("cnMetas").innerHTML="Calorias: <strong>"+m.cal+" kcal</strong><br>"+
+    $("cnMetas").innerHTML=
+      "Calorias: <strong>"+m.cal+" kcal</strong><br>"+
       "Proteínas: <strong>"+m.prot+" g</strong><br>"+
       "Carboidratos: <strong>"+m.carbo+" g</strong><br>"+
       "Gorduras: <strong>"+m.gord+" g</strong>";
   }
+
   window.cnAdicionar=function(){
     const nome=$("cnAlimento").value.trim();
     const gramas=Number($("cnGramas").value);
@@ -853,31 +988,44 @@ function atualizarProgresso(){
     const prot=Number($("cnProteina").value)||0;
     const carbo=Number($("cnCarbo").value)||0;
     const gord=Number($("cnGordura").value)||0;
+
     if(!nome||!gramas||gramas<=0||!Number.isFinite(cal)||cal<0){
       alert("Informe alimento, quantidade e calorias.");return;
     }
-    const lista=registros();lista.push({nome,gramas,cal,prot,carbo,gord});
+
+    const lista=registros();
+    lista.push({nome,gramas,cal,prot,carbo,gord});
     gravar(chaveDia(),lista);
+
     ["cnAlimento","cnCalorias","cnProteina","cnCarbo","cnGordura"].forEach(id=>$(id).value="");
-    $("cnGramas").value="100";cnAtualizar();
+    $("cnGramas").value="100";
+    cnAtualizar();
   };
+
   window.cnConsultar=async function(){
     const codigo=$("cnCodigo").value.replace(/\D/g,"");
     if(!codigo){alert("Digite o código de barras.");return;}
     $("cnResultado").textContent="Consultando produto...";
+
     try{
       const resposta=await fetch("https://world.openfoodfacts.org/api/v2/product/"+encodeURIComponent(codigo)+".json");
       const dados=await resposta.json();
+
       if(dados.status!==1||!dados.product){
-        $("cnResultado").textContent="Produto não encontrado. Você pode cadastrar manualmente.";return;
+        $("cnResultado").textContent="Produto não encontrado. Você pode cadastrar manualmente.";
+        return;
       }
+
       const p=dados.product,n=p.nutriments||{};
       let kcal=Number(n["energy-kcal_100g"]);
       if(!Number.isFinite(kcal)||kcal<=0){
-        const kj=Number(n["energy_100g"]);kcal=Number.isFinite(kj)?kj/4.184:0;
+        const kj=Number(n["energy_100g"]);
+        kcal=Number.isFinite(kj)?kj/4.184:0;
       }
+
       $("cnAlimento").value=p.product_name_pt||p.product_name||"Produto consultado";
-      $("cnGramas").value=100;$("cnCalorias").value=Math.round(kcal)||0;
+      $("cnGramas").value=100;
+      $("cnCalorias").value=Math.round(kcal)||0;
       $("cnProteina").value=Number(n.proteins_100g)||0;
       $("cnCarbo").value=Number(n.carbohydrates_100g)||0;
       $("cnGordura").value=Number(n.fat_100g)||0;
@@ -886,16 +1034,23 @@ function atualizarProgresso(){
       $("cnResultado").textContent="Não foi possível consultar agora. Tente novamente ou cadastre manualmente.";
     }
   };
+
   window.cnRestaurarMetas=function(){
-    gravar("ce_nutri_metas",cnCalcularMetas());cnAtualizar();alert("Metas estimadas recalculadas.");
+    gravar("ce_nutri_metas",cnCalcularMetas());
+    cnAtualizar();
+    alert("Metas estimadas recalculadas.");
   };
+
   cnAtualizar();
 })();
 
 /* INICIALIZAÇÃO */
 document.addEventListener("DOMContentLoaded",()=>{
   const salvo=normalizarPerfil(ler("ce_perfil",null));
-  if(salvo){perfil=salvo;iniciarApp();}
+  if(salvo){
+    perfil=salvo;
+    iniciarApp();
+  }
 });
 </script>
 </body>
