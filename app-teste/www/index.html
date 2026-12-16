@@ -116,53 +116,15 @@ function montarGrupos(){
  $('gruposTreino').innerHTML=grupos.map(g=>'<label class="checkline"><input type="checkbox" value="'+g+'" '+(escolhidos.includes(g)?'checked':'')+'> '+g+'</label>').join('');
  $('resultadoTreino').innerHTML='';
 }
-function gerarTreino(){
- const dia=$('diaTreino').value,gs=[...$('gruposTreino').querySelectorAll('input:checked')].map(x=>x.value);
- if(!gs.length){alert('Escolha pelo menos um grupo muscular.');return}
- gravar('ce_grupos_'+dia,gs);
- let html='<p class="muted">Marque quantos exercícios quiser. Todos começam desmarcados; não há mínimo por grupo.</p>';
- gs.forEach(g=>{
-  html+='<div class="card"><h3>'+g+'</h3><p class="muted small">Escolha livremente os exercícios. Sugestão inicial: 3 séries de 10 a 12 repetições.</p>';
-  html+=exercicios[g].map(e=>'<label class="checkline"><input type="checkbox" class="excheck" data-grupo="'+g+'" value="'+e.replace(/"/g,'&quot;')+'"> '+e+'</label>').join('');
-  html+='</div>';
- });
- $('resultadoTreino').innerHTML=html+'<button onclick="salvarSelecaoTreino()">SALVAR TREINO E COMEÇAR</button>';
-}
-function salvarSelecaoTreino(){
- const dia=$('diaTreino').value,gs=[...$('gruposTreino').querySelectorAll('input:checked')].map(x=>x.value);
- const escolhidos=[...document.querySelectorAll('.excheck:checked')].map(x=>({grupo:x.dataset.grupo,nome:x.value}));
- if(!escolhidos.length){alert('Marque pelo menos um exercício para começar.');return}
- const plano={dia,exercicios:escolhidos.map(x=>({grupo:x.grupo,nome:x.nome,series:3,repeticoes:'10 a 12',concluidas:0}))};
- gravar('ce_treino_atual',plano);
- gravar('ce_grupos_'+dia,gs);
- if(ceTimerTreino){clearInterval(ceTimerTreino);ceTimerTreino=null}
- renderizarExecucaoTreino();
-}
-function renderizarExecucaoTreino(){
- const plano=ler('ce_treino_atual',null),el=$('resultadoTreino');
- if(!plano||!plano.exercicios||!plano.exercicios.length){gerarTreino();return}
- let html='<div class="card"><h2>Treino em execução</h2><p class="muted">'+plano.dia+' · '+plano.exercicios.length+' exercícios</p><div class="metric" id="ceContadorSeries">0 séries concluídas</div></div>';
- html+='<div class="card"><h3>Descanso</h3><div class="metric" id="ceCronometro">01:00</div><p id="ceAvisoTimer" class="muted">O descanso de 60 segundos começa ao concluir uma série.</p><button class="secondary" onclick="pularDescansoTreino()">Pular descanso</button></div>';
- plano.exercicios.forEach((ex,i)=>{
-  html+='<div class="card"><h3>'+(i+1)+'. '+ex.nome+'</h3><p class="muted">'+ex.grupo+' · '+ex.series+' séries · '+ex.repeticoes+' repetições</p><p>Séries concluídas: '+ex.concluidas+' de '+ex.series+'</p><button '+(ex.concluidas>=ex.series?'disabled':'')+' onclick="concluirSerieTreino('+i+')">Concluir série '+Math.min(ex.concluidas+1,ex.series)+' de '+ex.series+'</button></div>';
- });
- html+='<button class="secondary" onclick="voltarSelecaoTreino()">Editar exercícios</button>';
- el.innerHTML=html;atualizarContadorSeries();
-}
-function atualizarContadorSeries(){const p=ler('ce_treino_atual',null),e=$('ceContadorSeries');if(p&&e)e.textContent=p.exercicios.reduce((n,x)=>n+x.concluidas,0)+' séries concluídas'}
-function concluirSerieTreino(i){
- const p=ler('ce_treino_atual',null);if(!p||!p.exercicios[i]||p.exercicios[i].concluidas>=p.exercicios[i].series)return;
- p.exercicios[i].concluidas++;gravar('ce_treino_atual',p);renderizarExecucaoTreino();
- const total=p.exercicios.reduce((n,x)=>n+x.series,0),feitas=p.exercicios.reduce((n,x)=>n+x.concluidas,0);
- if(feitas<total)iniciarDescansoTreino(60);else $('ceAvisoTimer').textContent='Parabéns! Você concluiu todas as séries do treino.';
-}
-function iniciarDescansoTreino(segundos){
- if(ceTimerTreino)clearInterval(ceTimerTreino);ceFimTreino=Date.now()+segundos*1000;atualizarCronometro();
- ceTimerTreino=setInterval(()=>{const n=Math.max(0,Math.ceil((ceFimTreino-Date.now())/1000));atualizarCronometro(n);if(n===0)pularDescansoTreino()},250);
-}
-function atualizarCronometro(n){const v=n===undefined?Math.max(0,Math.ceil((ceFimTreino-Date.now())/1000)):n,e=$('ceCronometro');if(e)e.textContent=String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0')}
-function pularDescansoTreino(){if(ceTimerTreino){clearInterval(ceTimerTreino);ceTimerTreino=null}ceFimTreino=0;const e=$('ceCronometro'),a=$('ceAvisoTimer');if(e)e.textContent='00:00';if(a)a.textContent='Descanso finalizado! Hora de continuar a próxima série.'}
-function voltarSelecaoTreino(){if(ceTimerTreino){clearInterval(ceTimerTreino);ceTimerTreino=null}gerarTreino()}
+function gerarTreino(){let dia=$('diaTreino').value,gs=[...$('gruposTreino').querySelectorAll('input:checked')].map(x=>x.value);if(!gs.length){alert('Escolha pelo menos um grupo muscular.');return}gravar('ce_grupos_'+dia,gs);$('execucaoTreino').innerHTML='';let html='';gs.forEach(g=>{let escolhidos=ler('ce_ex_'+dia+'_'+g,exercicios[g].slice(0,4));html+=`<div class="card"><h3>${g}</h3><p class="muted small">Marque quantos exercícios quiser para este grupo.</p>${exercicios[g].map(e=>`<div class="row" style="justify-content:space-between;gap:8px"><label class="checkline"><input type="checkbox" class="excheck" data-grupo="${g}" value="${e}" ${escolhidos.includes(e)?'checked':''}> ${e}</label><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(e+' execução correta')}" target="_blank" rel="noopener" class="small" style="color:var(--gold)">Ver demonstração</a></div>`).join('')}</div>`});$('resultadoTreino').innerHTML=html+`<button onclick="salvarTreinoEIniciar()">SALVAR TREINO E COMEÇAR</button>`}
+let treinoAtivo=null,descansoIntervalo=null,descansoRestante=0;
+function salvarTreinoEIniciar(){let dia=$('diaTreino').value,gs=[...$('gruposTreino').querySelectorAll('input:checked')].map(x=>x.value);if(!gs.length){alert('Escolha pelo menos um grupo muscular.');return}let lista=[];for(let g of gs){let arr=[...document.querySelectorAll('.excheck[data-grupo="'+g+'"]:checked')].map(x=>x.value);arr.forEach(nome=>lista.push({grupo:g,nome,series:3,repeticoes:'10–12',feitas:0}))}if(!lista.length){alert('Selecione pelo menos um exercício para começar.');return}gs.forEach(g=>gravar('ce_ex_'+dia+'_'+g,lista.filter(x=>x.grupo===g).map(x=>x.nome)));gravar('ce_grupos_'+dia,gs);treinoAtivo={dia,lista,inicio:Date.now()};gravar('ce_treino_ativo',treinoAtivo);renderizarExecucao();$('execucaoTreino').scrollIntoView({behavior:'smooth',block:'start'})}
+function renderizarExecucao(){if(!treinoAtivo)return;let html=`<div class="card"><h2>Treino em andamento</h2><p class="muted">${treinoAtivo.dia} · ${treinoAtivo.lista.length} exercício(s)</p>`;treinoAtivo.lista.forEach((e,i)=>{html+=`<div class="card"><h3>${e.grupo} — ${e.nome}</h3><p class="muted small">${e.series} séries · ${e.repeticoes} repetições</p><p>Séries concluídas: <b>${e.feitas}/${e.series}</b></p><button onclick="concluirSerieTreino(${i})" ${e.feitas>=e.series?'disabled':''}>Concluir série</button></div>`});html+=`<div class="card"><h3>Descanso</h3><div class="metric" id="relogioDescanso">${formatarTempo(descansoRestante)}</div><button class="secondary" onclick="iniciarDescanso(60)">Iniciar 60 segundos</button><button class="secondary" onclick="pularDescanso()">Pular descanso</button></div><button onclick="finalizarTreino()">Finalizar treino</button></div>`;$('execucaoTreino').innerHTML=html}
+function concluirSerieTreino(i){if(!treinoAtivo||!treinoAtivo.lista[i]||treinoAtivo.lista[i].feitas>=treinoAtivo.lista[i].series)return;treinoAtivo.lista[i].feitas++;gravar('ce_treino_ativo',treinoAtivo);renderizarExecucao();iniciarDescanso(60)}
+function formatarTempo(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function iniciarDescanso(seg){if(descansoIntervalo)clearInterval(descansoIntervalo);descansoRestante=seg;let el=$('relogioDescanso');if(el)el.textContent=formatarTempo(descansoRestante);descansoIntervalo=setInterval(()=>{descansoRestante=Math.max(0,descansoRestante-1);let relogio=$('relogioDescanso');if(relogio)relogio.textContent=formatarTempo(descansoRestante);if(descansoRestante===0){clearInterval(descansoIntervalo);descansoIntervalo=null}},1000)}
+function pularDescanso(){if(descansoIntervalo)clearInterval(descansoIntervalo);descansoIntervalo=null;descansoRestante=0;let el=$('relogioDescanso');if(el)el.textContent='00:00'}
+function finalizarTreino(){if(!treinoAtivo)return;pularDescanso();let total=treinoAtivo.lista.reduce((n,e)=>n+e.feitas,0);gravar('ce_treino_ultimo',{dia:treinoAtivo.dia,lista:treinoAtivo.lista,finalizado:new Date().toISOString()});localStorage.removeItem('ce_treino_ativo');$('execucaoTreino').innerHTML=`<div class="card"><h2>Treino finalizado!</h2><p>Você concluiu ${total} série(s) em ${treinoAtivo.lista.length} exercício(s).</p><button onclick="document.getElementById('execucaoTreino').innerHTML=''">Voltar aos treinos</button></div>`;treinoAtivo=null}
 
 const cardapios=[
 ['Ovos mexidos, pão integral e banana','Iogurte natural e aveia','Arroz, feijão, frango e salada','Banana com pasta de amendoim','Omelete com batata e legumes','Leite ou iogurte'],
