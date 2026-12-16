@@ -1,0 +1,6 @@
+{
+  "appId": "com.corpoevolucao.app",
+  "appName": "Corpo & Evolução",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
