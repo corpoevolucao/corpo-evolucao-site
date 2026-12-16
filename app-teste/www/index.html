@@ -52,9 +52,9 @@ body.tema-f{--gold:#e78acb;--accent:#c58be8;--line:#49334e}
 <button class="active" onclick="abrirAba('treinos',this)">Treinos</button><button onclick="abrirAba('dieta',this)">Dieta</button><button onclick="abrirAba('agua',this)">Água</button><button onclick="abrirAba('metas',this)">Metas</button><button onclick="abrirAba('progresso',this)">Progresso</button>
 </nav>
 <section id="treinos" class="aba">
-<div class="card"><h2>Monte seu treino</h2><p class="muted">Escolha o dia e os grupos musculares. Selecione quatro exercícios por grupo.</p>
+<div class="card"><h2>Monte seu treino</h2><p class="muted">Escolha o dia, os grupos musculares e quantos exercícios quiser. Não existe quantidade obrigatória.</p>
 <label>Dia da semana</label><select id="diaTreino" onchange="montarGrupos()"><option>Segunda-feira</option><option>Terça-feira</option><option>Quarta-feira</option><option>Quinta-feira</option><option>Sexta-feira</option><option>Sábado</option><option>Domingo</option></select>
-<div id="gruposTreino" class="grid"></div><button onclick="gerarTreino()">Mostrar exercícios selecionados</button><div id="resultadoTreino"></div></div>
+<div id="gruposTreino" class="grid"></div><button onclick="gerarTreino()">ESCOLHER EXERCÍCIOS</button><div id="resultadoTreino"></div></div>
 </section>
 <section id="dieta" class="aba hidden">
 <div class="card"><h2>Alimentação do dia</h2><p class="muted">Sugestões econômicas e registro do que você realmente comeu.</p><div class="row"><div><label>Dia do cardápio</label><select id="diaDieta" onchange="mostrarCardapio()"></select></div><div><label>Data do registro</label><input type="date" id="dataDieta" onchange="atualizarDieta()"></div></div><div id="cardapio"></div></div>
@@ -108,9 +108,61 @@ function editarPerfil(){if(!perfil)return;$('app').classList.add('hidden');$('ca
 let lembreteTimer=null;
 function iniciarApp(){$('boasVindas').textContent=perfil.nome;atualizarPerfilVisual();$('objetivoTag').textContent={ganhar:'Ganho de massa',definir:'Definição',emagrecer:'Emagrecimento'}[perfil.objetivo];$('fraseObjetivo').textContent='Vamos trabalhar pelo seu objetivo!';montarGrupos();montarCardapio();$('dataDieta').value=hoje();calcularMetas();atualizarDieta();atualizarAgua();atualizarProgresso();painelMetas();montarLembretes();if(lembreteTimer)clearInterval(lembreteTimer);lembreteTimer=setInterval(verificarLembretes,30000)}
 function abrirAba(id,btn){document.querySelectorAll('.aba').forEach(x=>x.classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');if(id==='agua')atualizarAgua();if(id==='dieta')atualizarDieta()}
-function montarGrupos(){let dia=$('diaTreino').value;let padrao={'Segunda-feira':['Peito','Tríceps'],'Terça-feira':['Costas','Bíceps'],'Quarta-feira':['Quadríceps','Posterior de coxa','Panturrilhas'],'Quinta-feira':['Ombros','Abdômen'],'Sexta-feira':['Glúteos','Abdômen'],'Sábado':[],'Domingo':[]};let escolhidos=ler('ce_grupos_'+dia,padrao[dia]||[]);$('gruposTreino').innerHTML=grupos.map(g=>`<label class="checkline"><input type="checkbox" value="${g}" ${escolhidos.includes(g)?'checked':''}> ${g}</label>`).join('')}
-function gerarTreino(){let dia=$('diaTreino').value,gs=[...$('gruposTreino').querySelectorAll('input:checked')].map(x=>x.value);if(!gs.length){alert('Escolha pelo menos um grupo muscular.');return}gravar('ce_grupos_'+dia,gs);let html='';gs.forEach(g=>{let escolhidos=ler('ce_ex_'+dia+'_'+g,exercicios[g].slice(0,4));html+=`<div class="card"><h3>${g}</h3><p class="muted small">Selecione quatro exercícios. Sugestão: 3 séries de 8 a 12 repetições, ajustando à sua capacidade.</p>${exercicios[g].map((e,i)=>`<div class="row" style="justify-content:space-between;gap:8px"><label class="checkline"><input type="checkbox" class="excheck" data-grupo="${g}" value="${e}" ${escolhidos.includes(e)?'checked':''}> ${e}</label><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(e+' execução correta') }" target="_blank" rel="noopener" class="small" style="color:var(--gold)">Ver demonstração</a></div>`).join('')}</div>`});$('resultadoTreino').innerHTML=html+`<button onclick="salvarSelecaoTreino()">Salvar seleção</button>`}
-function salvarSelecaoTreino(){let dia=$('diaTreino').value;let gs=[...$('gruposTreino').querySelectorAll('input:checked')].map(x=>x.value);for(let g of gs){let arr=[...document.querySelectorAll('.excheck[data-grupo="'+g+'"]:checked')].map(x=>x.value);if(arr.length!==4){alert('Escolha exatamente quatro exercícios para '+g+'.');return}gravar('ce_ex_'+dia+'_'+g,arr)}alert('Treino salvo!')}
+let ceTimerTreino=null,ceFimTreino=0;
+function montarGrupos(){
+ const dia=$('diaTreino').value;
+ const padrao={'Segunda-feira':['Peito','Tríceps'],'Terça-feira':['Costas','Bíceps'],'Quarta-feira':['Quadríceps','Posterior de coxa','Panturrilhas'],'Quinta-feira':['Ombros','Abdômen'],'Sexta-feira':['Glúteos','Abdômen'],'Sábado':[],'Domingo':[]};
+ const escolhidos=ler('ce_grupos_'+dia,padrao[dia]||[]);
+ $('gruposTreino').innerHTML=grupos.map(g=>'<label class="checkline"><input type="checkbox" value="'+g+'" '+(escolhidos.includes(g)?'checked':'')+'> '+g+'</label>').join('');
+ $('resultadoTreino').innerHTML='';
+}
+function gerarTreino(){
+ const dia=$('diaTreino').value,gs=[...$('gruposTreino').querySelectorAll('input:checked')].map(x=>x.value);
+ if(!gs.length){alert('Escolha pelo menos um grupo muscular.');return}
+ gravar('ce_grupos_'+dia,gs);
+ let html='<p class="muted">Marque quantos exercícios quiser. Todos começam desmarcados; não há mínimo por grupo.</p>';
+ gs.forEach(g=>{
+  html+='<div class="card"><h3>'+g+'</h3><p class="muted small">Escolha livremente os exercícios. Sugestão inicial: 3 séries de 10 a 12 repetições.</p>';
+  html+=exercicios[g].map(e=>'<label class="checkline"><input type="checkbox" class="excheck" data-grupo="'+g+'" value="'+e.replace(/"/g,'&quot;')+'"> '+e+'</label>').join('');
+  html+='</div>';
+ });
+ $('resultadoTreino').innerHTML=html+'<button onclick="salvarSelecaoTreino()">SALVAR TREINO E COMEÇAR</button>';
+}
+function salvarSelecaoTreino(){
+ const dia=$('diaTreino').value,gs=[...$('gruposTreino').querySelectorAll('input:checked')].map(x=>x.value);
+ const escolhidos=[...document.querySelectorAll('.excheck:checked')].map(x=>({grupo:x.dataset.grupo,nome:x.value}));
+ if(!escolhidos.length){alert('Marque pelo menos um exercício para começar.');return}
+ const plano={dia,exercicios:escolhidos.map(x=>({grupo:x.grupo,nome:x.nome,series:3,repeticoes:'10 a 12',concluidas:0}))};
+ gravar('ce_treino_atual',plano);
+ gravar('ce_grupos_'+dia,gs);
+ if(ceTimerTreino){clearInterval(ceTimerTreino);ceTimerTreino=null}
+ renderizarExecucaoTreino();
+}
+function renderizarExecucaoTreino(){
+ const plano=ler('ce_treino_atual',null),el=$('resultadoTreino');
+ if(!plano||!plano.exercicios||!plano.exercicios.length){gerarTreino();return}
+ let html='<div class="card"><h2>Treino em execução</h2><p class="muted">'+plano.dia+' · '+plano.exercicios.length+' exercícios</p><div class="metric" id="ceContadorSeries">0 séries concluídas</div></div>';
+ html+='<div class="card"><h3>Descanso</h3><div class="metric" id="ceCronometro">01:00</div><p id="ceAvisoTimer" class="muted">O descanso de 60 segundos começa ao concluir uma série.</p><button class="secondary" onclick="pularDescansoTreino()">Pular descanso</button></div>';
+ plano.exercicios.forEach((ex,i)=>{
+  html+='<div class="card"><h3>'+(i+1)+'. '+ex.nome+'</h3><p class="muted">'+ex.grupo+' · '+ex.series+' séries · '+ex.repeticoes+' repetições</p><p>Séries concluídas: '+ex.concluidas+' de '+ex.series+'</p><button '+(ex.concluidas>=ex.series?'disabled':'')+' onclick="concluirSerieTreino('+i+')">Concluir série '+Math.min(ex.concluidas+1,ex.series)+' de '+ex.series+'</button></div>';
+ });
+ html+='<button class="secondary" onclick="voltarSelecaoTreino()">Editar exercícios</button>';
+ el.innerHTML=html;atualizarContadorSeries();
+}
+function atualizarContadorSeries(){const p=ler('ce_treino_atual',null),e=$('ceContadorSeries');if(p&&e)e.textContent=p.exercicios.reduce((n,x)=>n+x.concluidas,0)+' séries concluídas'}
+function concluirSerieTreino(i){
+ const p=ler('ce_treino_atual',null);if(!p||!p.exercicios[i]||p.exercicios[i].concluidas>=p.exercicios[i].series)return;
+ p.exercicios[i].concluidas++;gravar('ce_treino_atual',p);renderizarExecucaoTreino();
+ const total=p.exercicios.reduce((n,x)=>n+x.series,0),feitas=p.exercicios.reduce((n,x)=>n+x.concluidas,0);
+ if(feitas<total)iniciarDescansoTreino(60);else $('ceAvisoTimer').textContent='Parabéns! Você concluiu todas as séries do treino.';
+}
+function iniciarDescansoTreino(segundos){
+ if(ceTimerTreino)clearInterval(ceTimerTreino);ceFimTreino=Date.now()+segundos*1000;atualizarCronometro();
+ ceTimerTreino=setInterval(()=>{const n=Math.max(0,Math.ceil((ceFimTreino-Date.now())/1000));atualizarCronometro(n);if(n===0)pularDescansoTreino()},250);
+}
+function atualizarCronometro(n){const v=n===undefined?Math.max(0,Math.ceil((ceFimTreino-Date.now())/1000)):n,e=$('ceCronometro');if(e)e.textContent=String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0')}
+function pularDescansoTreino(){if(ceTimerTreino){clearInterval(ceTimerTreino);ceTimerTreino=null}ceFimTreino=0;const e=$('ceCronometro'),a=$('ceAvisoTimer');if(e)e.textContent='00:00';if(a)a.textContent='Descanso finalizado! Hora de continuar a próxima série.'}
+function voltarSelecaoTreino(){if(ceTimerTreino){clearInterval(ceTimerTreino);ceTimerTreino=null}gerarTreino()}
 
 const cardapios=[
 ['Ovos mexidos, pão integral e banana','Iogurte natural e aveia','Arroz, feijão, frango e salada','Banana com pasta de amendoim','Omelete com batata e legumes','Leite ou iogurte'],
