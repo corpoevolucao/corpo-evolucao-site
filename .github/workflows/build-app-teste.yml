@@ -23,16 +23,23 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Validar HTML e funcionalidades do app completo
+        run: |
+          test -s app-teste/www/index.html
+          grep -q 'id="cadastro"' app-teste/www/index.html
+          grep -q 'id="dieta"' app-teste/www/index.html
+          grep -q 'id="agua"' app-teste/www/index.html
+          grep -q 'id="progresso"' app-teste/www/index.html
+          grep -q 'function salvarTreinoEIniciar' app-teste/www/index.html
+          grep -q 'function concluirSerieTreino' app-teste/www/index.html
+          grep -q 'function iniciarDescanso' app-teste/www/index.html
+          ! grep -q 'Escolha exatamente quatro exercícios' app-teste/www/index.html
+          ! grep -q 'Mercado Pago' app-teste/www/index.html
+          node -e "const fs=require('fs');const s=fs.readFileSync('app-teste/www/index.html','utf8');const m=s.match(/<script[^>]*>([\\s\\S]*?)<\\/script>/);if(!m)process.exit(2);fs.writeFileSync('/tmp/app.js',m[1])"
+          node --check /tmp/app.js
       - name: Instalar dependências
         working-directory: app-teste
         run: npm install
-      - name: Copiar versão corrigida para o aplicativo
-        run: |
-          mkdir -p app-teste/www
-          cp index.html app-teste/www/index.html
-          cp avatar_*.png app-teste/www/
-          grep -q "SALVAR TREINO E COMEÇAR" app-teste/www/index.html
-          ! grep -q "Escolha exatamente quatro exercícios" app-teste/www/index.html
       - name: Gerar projeto Android
         working-directory: app-teste
         run: npx cap add android
@@ -46,10 +53,13 @@ jobs:
         working-directory: app-teste
         run: |
           unzip -p android/app/build/outputs/apk/debug/app-debug.apk assets/public/index.html > /tmp/apk-index.html
-          grep -q "SALVAR TREINO E COMEÇAR" /tmp/apk-index.html
-          ! grep -q "Escolha exatamente quatro exercícios" /tmp/apk-index.html
-          grep -q "function salvarTreinoEIniciar" /tmp/apk-index.html
-          grep -q "function concluirSerieTreino" /tmp/apk-index.html
+          grep -q 'Vamos começar?' /tmp/apk-index.html
+          grep -q 'SALVAR TREINO E COMEÇAR' /tmp/apk-index.html
+          grep -q 'function salvarTreinoEIniciar' /tmp/apk-index.html
+          grep -q 'function concluirSerieTreino' /tmp/apk-index.html
+          grep -q 'function iniciarDescanso' /tmp/apk-index.html
+          ! grep -q 'Escolha exatamente quatro exercícios' /tmp/apk-index.html
+          ! grep -q 'Mercado Pago' /tmp/apk-index.html
       - name: Disponibilizar APK
         uses: actions/upload-artifact@v4
         with:
