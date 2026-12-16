@@ -1,0 +1,43 @@
+name: Gerar APK de teste - Corpo & Evolução
+
+on:
+  push:
+    branches:
+      - app-teste-apk
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Instalar dependências
+        working-directory: app-teste
+        run: npm install
+      - name: Gerar projeto Android
+        working-directory: app-teste
+        run: npx cap add android
+      - name: Sincronizar aplicativo
+        working-directory: app-teste
+        run: npx cap sync android
+      - name: Compilar APK de teste
+        working-directory: app-teste/android
+        run: ./gradlew assembleDebug
+      - name: Disponibilizar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: corpo-evolucao-apk-teste
+          path: app-teste/android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
