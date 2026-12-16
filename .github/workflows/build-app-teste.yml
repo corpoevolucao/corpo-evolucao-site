@@ -26,10 +26,13 @@ jobs:
       - name: Instalar dependências
         working-directory: app-teste
         run: npm install
-      - name: Preparar arquivos do aplicativo
+      - name: Copiar versão corrigida para o aplicativo
         run: |
+          mkdir -p app-teste/www
           cp index.html app-teste/www/index.html
           cp avatar_*.png app-teste/www/
+          grep -q "SALVAR TREINO E COMEÇAR" app-teste/www/index.html
+          ! grep -q "Escolha exatamente quatro exercícios" app-teste/www/index.html
       - name: Gerar projeto Android
         working-directory: app-teste
         run: npx cap add android
@@ -39,6 +42,14 @@ jobs:
       - name: Compilar APK de teste
         working-directory: app-teste/android
         run: ./gradlew assembleDebug
+      - name: Conferir conteúdo real do APK
+        working-directory: app-teste
+        run: |
+          unzip -p android/app/build/outputs/apk/debug/app-debug.apk assets/public/index.html > /tmp/apk-index.html
+          grep -q "SALVAR TREINO E COMEÇAR" /tmp/apk-index.html
+          ! grep -q "Escolha exatamente quatro exercícios" /tmp/apk-index.html
+          grep -q "function salvarTreinoEIniciar" /tmp/apk-index.html
+          grep -q "function concluirSerieTreino" /tmp/apk-index.html
       - name: Disponibilizar APK
         uses: actions/upload-artifact@v4
         with:
