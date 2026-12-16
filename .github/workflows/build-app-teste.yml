@@ -66,3 +66,5 @@ jobs:
           name: corpo-evolucao-apk-teste
           path: app-teste/android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
+
+# Workflow atualizado para usar o HTML completo do aplicativo em app-teste/www.
