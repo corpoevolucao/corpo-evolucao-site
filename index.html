@@ -757,109 +757,253 @@ function montarGrupos(){
 
   el.innerHTML=
     "<h3>Grupos musculares de "+diasUteis[diaTreinoAtual]+"</h3>"+
-    "<p class='muted small'>Marque os grupos que deseja treinar neste dia. Você pode personalizar cada dia da semana.</p>";
+    "<p class='muted small'>Escolha os grupos que deseja treinar. Você pode selecionar quantos quiser e mudar a divisão em cada dia.</p>";
 
   gruposDisponiveis.forEach(grupo=>{
     const linha=document.createElement("label");
     const cb=document.createElement("input");
-
     cb.type="checkbox";
     cb.className="meal-done";
     cb.style.width="auto";
     cb.style.marginRight="8px";
     cb.checked=selecionados.includes(grupo);
-
     cb.addEventListener("change",()=>{
       const atual=obterGruposDoDia();
-      const nova=cb.checked
-        ?[...new Set([...atual,grupo])]
-        :atual.filter(x=>x!==grupo);
-
+      const nova=cb.checked?[...new Set([...atual,grupo])]:atual.filter(x=>x!==grupo);
       salvarGruposDoDia(nova);
-      $("listaExercicios").innerHTML="";
+      montarEscolhaExercicios();
     });
-
     linha.append(cb,document.createTextNode(grupo));
     el.appendChild(linha);
   });
 
-  const b=document.createElement("button");
-  b.className="btn btn-block";
-  b.textContent="Montar meu treino";
-  b.onclick=gerarTreino;
-  el.appendChild(b);
+  const abrir=document.createElement("button");
+  abrir.className="btn btn-block";
+  abrir.textContent="Escolher exercícios";
+  abrir.onclick=montarEscolhaExercicios;
+  el.appendChild(abrir);
 
-  $("listaExercicios").innerHTML="";
+  const salvo=ler("ce_treino_dia_"+diaTreinoAtual,null);
+  if(salvo&&Array.isArray(salvo.exercicios)&&salvo.exercicios.length){
+    renderizarTreinoExecutavel();
+  }else{
+    $("listaExercicios").innerHTML="";
+  }
 }
 
-function gerarTreino(){
+function montarEscolhaExercicios(){
   const grupos=obterGruposDoDia();
   const el=$("listaExercicios");
-
-  el.innerHTML="<h3>Escolha exatamente 4 exercícios por grupo</h3>";
+  el.innerHTML="";
 
   if(!grupos.length){
-    el.innerHTML="<p class='muted'>Você ainda não selecionou grupos musculares para este dia. Marque os grupos acima para montar seu treino.</p>";
+    el.innerHTML="<p class='notice'>Escolha pelo menos um grupo muscular acima para montar seu treino.</p>";
     return;
   }
+
+  const titulo=document.createElement("h3");
+  titulo.textContent="Escolha os exercícios";
+  el.appendChild(titulo);
+  const explicacao=document.createElement("p");
+  explicacao.className="muted small";
+  explicacao.textContent="Você decide quantos exercícios quer fazer. As quantidades sugeridas são apenas uma referência.";
+  el.appendChild(explicacao);
 
   grupos.forEach(grupo=>{
     const lista=exerciciosBase[grupo]||[];
     if(!lista.length)return;
-
     const bloco=document.createElement("div");
     bloco.className="item";
-
-    const titulo=document.createElement("h3");
-    titulo.textContent=grupo;
-    bloco.appendChild(titulo);
+    const h=document.createElement("h3");
+    h.textContent=grupo;
+    bloco.appendChild(h);
 
     const chave="ce_exercicios_"+diaTreinoAtual+"_"+grupo;
     const selecionados=ler(chave,[]);
-
     lista.forEach((ex,i)=>{
       const label=document.createElement("label");
       const cb=document.createElement("input");
-
       cb.type="checkbox";
-      cb.className="meal-done";
+      cb.className="meal-done ce-exercicio-selecao";
       cb.style.width="auto";
       cb.style.marginRight="8px";
       cb.checked=selecionados.includes(i);
-      cb.dataset.indice=i;
+      cb.dataset.grupo=grupo;
+      cb.dataset.indice=String(i);
 
       const link=document.createElement("a");
       link.href="https://www.youtube.com/results?search_query="+ex[1];
       link.target="_blank";
       link.rel="noopener noreferrer";
-      link.textContent=" Ver demonstração";
+      link.textContent=" Demonstração";
       link.style.color="var(--gold)";
-
       label.append(cb,document.createTextNode(ex[0]+" "),link);
       bloco.appendChild(label);
     });
-
-    const salvar=document.createElement("button");
-    salvar.className="btn btn-sec btn-block";
-    salvar.textContent="Salvar seleção de "+grupo;
-
-    salvar.onclick=()=>{
-      const marcados=[...bloco.querySelectorAll("input:checked")];
-
-      if(marcados.length!==4){
-        alert("Selecione exatamente 4 exercícios para "+grupo+".");
-        return;
-      }
-
-      gravar(chave,marcados.map(x=>Number(x.dataset.indice)));
-      alert("Seleção de "+grupo+" salva com sucesso!");
-    };
-
-    bloco.appendChild(salvar);
     el.appendChild(bloco);
   });
+
+  const salvar=document.createElement("button");
+  salvar.className="btn btn-green btn-block";
+  salvar.textContent="SALVAR TREINO E COMEÇAR";
+  salvar.onclick=salvarTreinoEIniciar;
+  el.appendChild(salvar);
 }
 
+function salvarTreinoEIniciar(){
+  const marcados=[...$("listaExercicios").querySelectorAll(".ce-exercicio-selecao:checked")];
+  if(!marcados.length){
+    alert("Escolha pelo menos um exercício. Você decide a quantidade.");
+    return;
+  }
+
+  const exercicios=marcados.map(cb=>{
+    const grupo=cb.dataset.grupo;
+    const indice=Number(cb.dataset.indice);
+    const base=(exerciciosBase[grupo]||[])[indice];
+    return {
+      grupo,
+      indice,
+      nome:base?base[0]:"Exercício",
+      busca:base?base[1]:"",
+      series:3,
+      repeticoes:"10 a 12",
+      concluidas:0
+    };
+  });
+
+  const plano={dia:diaTreinoAtual,atualizadoEm:new Date().toISOString(),exercicios};
+  if(!gravar("ce_treino_dia_"+diaTreinoAtual,plano))return;
+  renderizarTreinoExecutavel();
+}
+
+function renderizarTreinoExecutavel(){
+  const el=$("listaExercicios");
+  const plano=ler("ce_treino_dia_"+diaTreinoAtual,null);
+  if(!plano||!Array.isArray(plano.exercicios)||!plano.exercicios.length){
+    montarEscolhaExercicios();
+    return;
+  }
+
+  el.innerHTML="";
+  const topo=document.createElement("div");
+  topo.className="item";
+  topo.innerHTML="<h3>Seu treino de "+diasUteis[diaTreinoAtual]+"</h3><p class='muted small'>Sugestão inicial: 3 séries de 10 a 12 repetições por exercício. Você pode ajustar conforme sua capacidade e orientação profissional.</p>";
+  const progresso=document.createElement("p");
+  progresso.id="ceProgressoTreino";
+  progresso.className="gold";
+  topo.appendChild(progresso);
+  el.appendChild(topo);
+
+  const descanso=document.createElement("div");
+  descanso.className="item";
+  descanso.id="cePainelDescanso";
+  descanso.innerHTML="<strong>Descanso entre séries</strong><div id='ceTimerTexto' style='font-size:30px;font-weight:900;color:var(--gold);margin:6px 0'>01:00</div><p id='ceTimerAviso' class='muted small'>Ao concluir uma série, o descanso de 60 segundos começa automaticamente.</p><button type='button' class='btn btn-sec' id='cePularDescanso'>Pular descanso</button>";
+  el.appendChild(descanso);
+  $("cePularDescanso").onclick=()=>finalizarDescansoTreino();
+
+  plano.exercicios.forEach((ex,i)=>{
+    const card=document.createElement("div");
+    card.className="item";
+    const h=document.createElement("h3");
+    h.textContent=(i+1)+". "+ex.nome;
+    const meta=document.createElement("p");
+    meta.className="muted small";
+    meta.textContent=ex.grupo+" • "+ex.series+" séries • "+ex.repeticoes+" repetições";
+    const link=document.createElement("a");
+    link.href="https://www.youtube.com/results?search_query="+(ex.busca||encodeURIComponent(ex.nome));
+    link.target="_blank";
+    link.rel="noopener noreferrer";
+    link.textContent="Ver demonstração do exercício";
+    link.style.color="var(--gold)";
+    const status=document.createElement("p");
+    status.className="small";
+    status.textContent="Séries concluídas: "+ex.concluidas+" de "+ex.series;
+    const botao=document.createElement("button");
+    botao.className="btn "+(ex.concluidas>=ex.series?"btn-sec":"btn-green")+" btn-block";
+    botao.disabled=ex.concluidas>=ex.series;
+    botao.textContent=ex.concluidas>=ex.series?"Exercício concluído":"Concluir série "+(ex.concluidas+1)+" de "+ex.series;
+    botao.onclick=()=>concluirSerieTreino(i);
+    card.append(h,meta,link,status,botao);
+    el.appendChild(card);
+  });
+
+  const editar=document.createElement("button");
+  editar.className="btn btn-sec btn-block";
+  editar.textContent="Editar lista de exercícios";
+  editar.onclick=montarEscolhaExercicios;
+  el.appendChild(editar);
+  atualizarProgressoTreino();
+  atualizarVisualTimerTreino();
+}
+
+function atualizarProgressoTreino(){
+  const plano=ler("ce_treino_dia_"+diaTreinoAtual,null);
+  const alvo=$("ceProgressoTreino");
+  if(!plano||!alvo)return;
+  const total=plano.exercicios.reduce((n,x)=>n+(Number(x.series)||3),0);
+  const feitas=plano.exercicios.reduce((n,x)=>n+(Number(x.concluidas)||0),0);
+  alvo.textContent="Progresso: "+feitas+" de "+total+" séries concluídas";
+}
+
+function concluirSerieTreino(indice){
+  const chave="ce_treino_dia_"+diaTreinoAtual;
+  const plano=ler(chave,null);
+  if(!plano||!plano.exercicios[indice])return;
+  const ex=plano.exercicios[indice];
+  if(ex.concluidas>=ex.series)return;
+  ex.concluidas++;
+  gravar(chave,plano);
+  const total=plano.exercicios.reduce((n,x)=>n+Number(x.series||3),0);
+  const feitas=plano.exercicios.reduce((n,x)=>n+Number(x.concluidas||0),0);
+  renderizarTreinoExecutavel();
+  if(feitas<total){
+    iniciarDescansoTreino(60);
+  }else{
+    const aviso=$("ceTimerAviso");
+    const texto=$("ceTimerTexto");
+    if(texto)texto.textContent="00:00";
+    if(aviso)aviso.textContent="Parabéns! Você concluiu todas as séries deste treino.";
+    if("Notification"in window&&Notification.permission==="granted"){
+      try{new Notification("Treino concluído!",{body:"Parabéns por finalizar seu treino de hoje."});}catch(e){}
+    }
+  }
+}
+
+let ceIntervaloDescanso=null;
+let ceFimDescanso=0;
+
+function iniciarDescansoTreino(segundos){
+  if(ceIntervaloDescanso)clearInterval(ceIntervaloDescanso);
+  ceFimDescanso=Date.now()+segundos*1000;
+  atualizarVisualTimerTreino();
+  ceIntervaloDescanso=setInterval(()=>{
+    const restante=Math.max(0,Math.ceil((ceFimDescanso-Date.now())/1000));
+    atualizarVisualTimerTreino(restante);
+    if(restante<=0)finalizarDescansoTreino();
+  },250);
+}
+
+function atualizarVisualTimerTreino(valor){
+  const restante=valor===undefined?Math.max(0,Math.ceil((ceFimDescanso-Date.now())/1000)):valor;
+  const texto=$("ceTimerTexto");
+  if(texto)texto.textContent=String(Math.floor(restante/60)).padStart(2,"0")+":"+String(restante%60).padStart(2,"0");
+}
+
+function finalizarDescansoTreino(){
+  if(ceIntervaloDescanso){
+    clearInterval(ceIntervaloDescanso);
+    ceIntervaloDescanso=null;
+  }
+  ceFimDescanso=0;
+  const texto=$("ceTimerTexto");
+  const aviso=$("ceTimerAviso");
+  if(texto)texto.textContent="00:00";
+  if(aviso)aviso.textContent="Descanso finalizado! Pode continuar sua próxima série.";
+  if("Notification"in window&&Notification.permission==="granted"){
+    try{new Notification("Descanso finalizado!",{body:"Hora de continuar seu treino."});}catch(e){}
+  }
+}
 /* DIETA SEMANAL */
 
 const cardapios={
