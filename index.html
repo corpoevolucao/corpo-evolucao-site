@@ -83,6 +83,12 @@ canvas{max-width:100%}
 .ce-perfil-acoes button{flex:1;min-width:130px}
 .ce-separador{border:0;border-top:1px solid var(--border);margin:17px 0}
 .ce-etiqueta{font-size:12px;color:var(--gold);font-weight:bold;letter-spacing:1px;margin-top:16px}
+
+.ce-compra{border:1px solid rgba(231,189,88,.45);background:linear-gradient(135deg,#22283a,#171c29)}
+.ce-compra h1{margin-bottom:6px}
+.ce-compra .preco{font-size:30px;font-weight:900;color:var(--gold);margin:8px 0}
+.ce-compra .muted{margin-bottom:8px}
+
 @media(max-width:520px){
   .grid{grid-template-columns:1fr}
   .panel{padding:14px}
@@ -100,6 +106,17 @@ canvas{max-width:100%}
     <small>SUA MELHOR VERSÃO COMEÇA AQUI</small>
   </div>
 </header>
+
+<section id="ceCompra" class="panel ce-compra">
+  <h1>Corpo & Evolução</h1>
+  <p class="muted">Seu planejamento de treino e alimentação em um só lugar.</p>
+  <div class="preco">R$ 29,90</div>
+  <label for="ceEmailCompra">Seu e-mail para a compra</label>
+  <input id="ceEmailCompra" type="email" autocomplete="email" placeholder="voce@exemplo.com">
+  <button id="ceBotaoComprar" class="btn btn-block" onclick="iniciarCompra()">COMPRAR PELO MERCADO PAGO</button>
+  <p id="ceCompraStatus" class="muted small" role="status" aria-live="polite" style="margin-top:10px"></p>
+  <p class="muted small">O pagamento será processado no ambiente seguro do Mercado Pago. Não informe dados do cartão neste site.</p>
+</section>
 
 <section id="cadastro" class="panel">
   <h1>Vamos começar?</h1>
@@ -1521,6 +1538,47 @@ function atualizarProgresso(){
 
   cnAtualizar();
 })();
+
+/* COMPRA - CHECKOUT MERCADO PAGO */
+async function iniciarCompra(){
+  const email = $("ceEmailCompra").value.trim();
+  const botao = $("ceBotaoComprar");
+  const status = $("ceCompraStatus");
+
+  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){
+    status.textContent = "Digite um e-mail válido para continuar.";
+    $("ceEmailCompra").focus();
+    return;
+  }
+
+  botao.disabled = true;
+  botao.textContent = "PREPARANDO PAGAMENTO...";
+  status.textContent = "Conectando ao Mercado Pago...";
+
+  try{
+    const resposta = await fetch(
+      "https://corpo-evolucao-pagamentos.danncbjr.workers.dev/create-preference",
+      {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({email})
+      }
+    );
+
+    const dados = await resposta.json();
+
+    if(!resposta.ok || !dados.checkout_url){
+      throw new Error(dados.error || "Não foi possível criar o pagamento.");
+    }
+
+    status.textContent = "Pagamento preparado. Abrindo Mercado Pago...";
+    window.location.href = dados.checkout_url;
+  }catch(erro){
+    status.textContent = erro.message || "Falha ao conectar. Tente novamente.";
+    botao.disabled = false;
+    botao.textContent = "COMPRAR PELO MERCADO PAGO";
+  }
+}
 
 /* INICIALIZAÇÃO */
 
