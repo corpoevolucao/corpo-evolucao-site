@@ -26,6 +26,10 @@ jobs:
       - name: Instalar dependências
         working-directory: app-teste
         run: npm install
+      - name: Preparar arquivos do aplicativo
+        run: |
+          cp index.html app-teste/www/index.html
+          cp avatar_*.png app-teste/www/
       - name: Gerar projeto Android
         working-directory: app-teste
         run: npx cap add android
